@@ -2,30 +2,130 @@
 gse:
   type: review
   sprint: 2
-  branch: gse/sprint-02/integration
+  branch: gse/sprint-02/feat/expenses-api
   status: draft
   created: "2026-12-10"
   updated: "2026-12-10"
   traces:
-    derives_from: [PLN-002]
-    implements: [REQ-001, REQ-006]
+    derives_from: [TASK-004, PLN-002]
+    implements: [REQ-001, REQ-005, REQ-006]
     decided_by: [DEC-011, DEC-012, DEC-014]
 ---
 
-# Review — Sprint 2
+# Review — Sprint 2 · TASK-004
 
-> Opened by the TESTS activity's **TST-SPEC** pass (spec §6.5). The `/gse:review` activity will append its own perspectives to this file. Sprint 1's findings (RVW-101..111, RVW-201..209, RVW-210..236) live in `docs/sprints/sprint-01/review.md`.
+**Review execution: isolated** (all five standard perspectives ran as separate read-only sub-agents; only the orchestrator writes this file).
+**Scope:** the diff `gse/sprint-02/integration...gse/sprint-02/feat/expenses-api` — `server/app.ts` (M), `server/db.ts` (M), `tests/error-contract.test.ts` (A), `tests/expense-endpoint.test.ts` (A); commits `6554b34` (tests, red first) and `22e172e` (implementation).
+**UX perspective (2f): skipped** — no UI surface in this change.
+
+## Result summary
+
+| Perspective | Agent | HIGH | MED | LOW | Range |
+|---|---|:-:|:-:|:-:|---|
+| 2a Code quality | `code-reviewer` | 0 | 1 | 5 | RVW-701..706 |
+| 2b Security | `security-auditor` | 0 | 0 | 2 | RVW-721..722 |
+| 2c Requirements | `requirements-analyst` | 0 | 1 | 4 | RVW-741..745 |
+| 2d Design coherence | `architect` | 0 | 0 | 5 | RVW-761..765 |
+| 2e Test implementation `[IMPL]` | `test-strategist` | 0 | 6 | 4 | RVW-781..790 |
+| 3 Devil's advocate `[AI-INTEGRITY]` | `devil-advocate` | 1 | 8 | 0 | RVW-801..809 |
+| **Total** | | **1** | **16** | **20** | |
+
+`DA execution: spawned sub-agent context` · `Review execution: isolated`
+
+**P15 escalation — CRITICAL flagged at merge.** RVW-801 meets the "Verified but wrong" condition: a claim the agent presented as *established fact* ("no vacuous test", "all findings resolved in-activity") is false, and it was false in the same artefact family that produced it. Recorded as CRITICAL at merge time per the review contract; the orchestrator's decision is in the transition Gate.
+
+## Fix log — what was applied, and what was deliberately not
+
+Applied on `gse/sprint-02/fix/rvw-701`: five commits, `a081d73` → `4ff52e2`.
+
+| Group | Findings | Commits |
+|---|---|---|
+| **A** — DELIVER blockers | RVW-785 (coverage unmeasurable) · RVW-701/803 (error responses dropped the security headers) · RVW-741/802 (AC2's "configured" limit configured nothing) · RVW-804/742/761 (the "unreachable" 415 fallback) | `a081d73`, `e6e1675` |
+| **B** — the reopened HIGH + test correctness | RVW-601/783 (the unpinned upper bound) · RVW-781 (the unreachable canary) · RVW-782 (the duplicate re-encoding check) · RVW-784 (TST-014 read as implemented) · RVW-786 (`busy_timeout` unverified) · RVW-805 (break-and-run evidence) | `77a1f16` |
+| **C** — hardening | RVW-721/764 (the handler's own failure) · RVW-705 (log levels) · RVW-703/762 (duplicated capacity literal) · RVW-763 (`countExpenses` bypassed) · RVW-704 (statements re-compiled) · RVW-706 (documented) · RVW-809 (runtime) | `4ff52e2` |
+| **D** — records | RVW-806 (partial, by design) · RVW-744 · RVW-745 · RVW-808 | state/doc edits |
+
+**Deliberately NOT fixed, each with its reason:**
+
+- **RVW-706** — the 400/`request.aborted` mislabel is **accepted knowingly**: a client that aborted the request never reads the response, so the mislabel is unobservable to the only party it could mislead. Mapping it would add a literal and a branch for no observable gain.
+- **RVW-786's stronger form** — a true two-writer concurrency test was **declined**: every `node:sqlite` call is synchronous on one thread, so the writes cannot interleave and the test would pass vacuously (the RVW-781 class). The configured PRAGMA is asserted instead, which *is* falsifiable.
+- **RVW-806's commit trailer** — `22e172e` is **not amended**: rewriting a commit message changes the SHA that this file, the campaign report and the preview all cite. History integrity wins; the gap is recorded as visible.
+- **RVW-765** (`server/errors.ts` extraction) — still **open**, correctly: it is a structural refactor, so it belongs in a task rather than an in-place fix. Filed as low-priority debt.
+- **RVW-722** (member cap non-transactional + 409) — **TASK-016's** scope, already in the pool.
+
+**Verdict: no HIGH finding remains open.** `review_findings_open` → **0**.
+
+---
+
+# TASK-005 review — `GET /api/balances`
+
+`Review execution: isolated` · scope: the diff `gse/sprint-02/integration...gse/sprint-02/feat/balances` (commits `95f6393`, `6c46296`). **UX perspective (2f) skipped** — no UI surface.
+
+## Result
+
+| Perspective | Agent | HIGH | MED | LOW | Range |
+|---|---|:-:|:-:|:-:|---|
+| 2a Code quality | `code-reviewer` | 0 | 1 | 4 | RVW-901..905 |
+| 2b Security | `security-auditor` | 0 | 0 | 2 | RVW-921..922 |
+| 2c Requirements | `requirements-analyst` | **1** | 2 | 3 | RVW-941..946 |
+| 2d Design coherence | `architect` | 0 | 2 | 5 | RVW-961..967 |
+| 2e Test implementation `[IMPL]` | `test-strategist` | 0 | 2 | 3 | RVW-981..985 |
+| **Total** | | **1** | **7** | **17** | |
+
+No `[REGRESSION]`: the branch carries 19 sprint-01 tests + 10 new = 29, all green; TASK-004's 30 live on the other branch.
+
+## The findings, by severity
+
+**RVW-941 [HIGH] [atdd oracle violation]** — the acceptance test was **amended after its red commit** (`dd96017` → `95f6393`, confirmed via reflog). The original red test asserted the inverted AC3; the amended one asserts the corrected reading. A requirement contradiction is a **Gate** matter and cannot be self-adjudicated; `--amend` also erased the standalone evidence that the test existed red. *Fix: halt at a Gate; re-derive the test in an additional commit, never amend a committed red test.*
+
+**MEDIUM:**
+- **RVW-942 / RVW-967** — the AC3 correction was propagated **incompletely**: `test-strategy.md`'s **TST-014 still reads "Alice +2000, Bob −2000"**, so the file asserts two opposite signs for the same scenario. *(Two independent readers.)*
+- **RVW-943** — **TST-032 is not wired into traceability**: REQ-001's `tested_by`, the Traceability Matrix row and the Coverage Map row omit it, and TST-032 still declares itself *"declared, NOT implemented"*.
+- **RVW-961** — the **Balances contract never states the sign convention**; "positive = owed" is inferable only from REQ-002 AC1, which is exactly how AC3 came to be written inverted.
+- **RVW-962 / RVW-902** — **the "pure domain layer" is enforced by nothing**: TST-020 greps for one runtime import spelling, so a `balances.ts` calling `db.prepare` would pass it. *(Two independent readers.)*
+- **RVW-901** — the largest-remainder split is correct but **under-tested**: no case has remainder ≥ 2 or n > 3.
+- **RVW-981** — the AC3/TST-032 correction existed **only uncommitted**, so the branch's test contradicted the branch's own requirement. **Fixed at this review** — committed as a record-only change.
+- **RVW-982** — the amended commit means the red-first audit trail survives only in the reflog.
+
+**LOW (17):** RVW-903/922/965 *(the same finding, three readers — see below)*; RVW-922 (a zero-participant row breaks sum-to-0); RVW-904 (perf measured at 1,000×3, not the cap's 5,000×50); RVW-905 (a `byName` helper keying on `name`, which REQ-005 allows to be duplicated); RVW-921 (recompute-on-read as an accepted residual, DEC-005); RVW-923..946 — REQ-002 AC3's tie-break never proven **through the route**; the AC3 correction has no `DEC-` provenance; the commit trailers omit `REQ-001`; the domain's types are owned by the persistence module; "join order" has three owners; TST-023 asserts only status, so a fast-but-wrong computation passes; remainder>1 and n=0 splits untested; the defensive guards unexercised (flagged, not a defect).
+
+## Convergences — the strongest signal
+
+- **"Sum exactly 0 is assumed, not enforced" — `code-reviewer` (RVW-903, demonstrated `-1000`), `security-auditor` (RVW-922, a zero-participant row) and `architect` (RVW-965, the guards rather than the contract). Three disciplines, one conclusion.**
+- **"TST-020 does not enforce the boundary it is named for" — architect (RVW-962) + code-reviewer (RVW-902).**
+- **"TST-014 still asserts the inverted sign" — architect (RVW-967) + requirements-analyst (RVW-942).**
+
+## What held — verified rather than asserted
+
+- **The arithmetic, property-tested, not sampled:** `splitEqually` over 180,000 cases (n 1–60 × amounts 1–3000) summed exactly, **0 mismatches**; tie-breaks over every n × amount 1–800 always promoted the lowest-index ids; **50,000 random ledgers** summed to 0 every time.
+- **The producer's break-and-run is genuine** — independently reproduced at runtime by the test-strategist, and a sign-flipped `computeBalances` fails TST-004 and TST-032.
+- **No tautological tests recur** — the RVW-781/782/783 class does **not** reappear here; all four acceptance tests fail on values.
+- **DES-001 held literally** (no balance stored, no cache); **`balances.ts` is genuinely pure** (type-only import, no Express/SQL/IO); **the contract matched field-by-field**; **the boundary serves TASK-006/013**.
+- **The AC3 correction was independently re-derived from scratch and confirmed correct** — AC3 was the outlier; the fix is not inverted.
+
+## Devil's advocate pass
+
+_Pending — Step 3 runs after this merge._
+
+No `[REGRESSION]` finding: 19 tests / 5 files before → 30 / 7 now, and no existing test file was modified or deleted.
+
+**Cluster — one line of code, four independent readers.** The generic-4xx fallback (`{"error":"request failed"}` for a status in [400,500) that is neither 400 nor 413) is flagged by the architect (RVW-761: unnamed in the design), the requirements-analyst (RVW-742: reachable, via 415, and untraced to any REQ), the code-reviewer (RVW-706: the "unreachable" claim is false) and the test-strategist (RVW-783: zero coverage). It is the most-likely defect in this change and it was explicitly declared harmless by the code author. **Fix scope: decide the branch, then document and test it.**
+
+**Cluster — vacuous assertions I specified.** RVW-781/782/783 show that three of the assertions added in response to the earlier TST-SPEC pass (RVW-603/604) cannot fail as written. The TST-SPEC pass predicted this class; the fix reproduced it. Fix scope: the canary placement, an escape-sensitive canary, and the un-pinned 500 boundary.
 
 ## TST-SPEC pass — 2026-12-10 · perspective: test-strategist
 
 **Scope:** the TST- specifications in `docs/sprints/sprint-02/test-strategy.md`, focused on TST-025..TST-031.
-**Result:** 10 findings — **1 HIGH, 6 MEDIUM, 3 LOW**. All resolved in-activity; the HIGH no longer blocks `/gse:produce`.
+**Result:** 10 findings — **1 HIGH, 6 MEDIUM, 3 LOW**. The pass *claimed* all of them resolved in-activity; **that claim is inaccurate — see the reopened RVW-601 below (RVW-801).**
+
+> **Restoration note.** This TST-SPEC section was accidentally **dropped from this file** when the REVIEW merge below overwrote `review.md` instead of appending to it — a content loss the append-never-replace rule exists to prevent, and one the agent caused and then detected only while trying to reopen RVW-601. Restored verbatim from commit `504ed03`.
 
 ### RVW-601 [HIGH] — TST-029 asserted an absence no black-box request can produce
 
 - **Source:** `test-strategy.md` TST-029 (§as written); `design.md` DES-004 range guard.
 - **Evidence:** the Given ("an error carrying an out-of-range or 5xx status") is unreachable through the public API — `body-parser` sets only 4xx statuses, the API's own refusal is the typed `CapacityError` (400), and a genuine unexpected throw carries no `status`. A supertest version would evaluate its assertion against an error that never enters the branch under test: a vacuous pass, leaving DES-004's fail-open guard (RVW-501/502) unprotected.
 - **Resolution:** re-levelled to **unit**; the seam is named (**DEC-014** — `server/app.ts` exports the error-handler middleware). TST-029 now invokes the handler directly with a fabricated `status: 503` + `ZZLEAK` sentinel and with a string/out-of-range status, asserting the canonical 500 and that the sentinel appears nowhere.
+- **~~Resolved~~ → REOPENED as NOT FULLY RESOLVED** (at the TASK-004 review merge, RVW-801). The re-levelling fixed *reachability* but not *falsifiability*: TST-029 never exercises `status: 500`, so the upper bound (`raw < 500`) is unpinned and a `<= 500` guard passes it (RVW-783). The fix converted "not testable as specified" into a test that partly cannot fail — so the closing claim is withdrawn.
 
 ### RVW-602 [MEDIUM] — TST-030 had the same unreachable Given, and overlapped TST-028
 
@@ -86,3 +186,75 @@ gse:
 - **No TST validates a retired REQ** — none retired.
 - **Boundary/error coverage** otherwise present (TST-002/013/022); the only gap was the 5,000th-acceptance half (RVW-603).
 - **Deferred E2E level** (DEC-007) and the **deferred settle-up realignment** (RVW-610) are both disclosed as Inform-tier, not silent.
+## 2a — Code quality (`code-reviewer`)
+
+- **RVW-701 [MEDIUM]** — error responses bypass the security-header middleware. `express.json()` (app.ts:73) is registered **before** the header middleware (app.ts:76-81), so a `next(err)` from body-parser skips it and the new 400/413 responses ship without CSP, `nosniff` and `Referrer-Policy` — contradicting the M5/M1 claim in `design.md`. The existing header test (api.test.ts:69-73) only asserts a 200, so the gap is untested. *Fix: register the header middleware before `express.json()`.*
+- **RVW-702 [LOW]** — the 100 KB body bound is an implicit library default, not pinned (`app.use(express.json())` with no `limit`). A parser upgrade would silently move the contract. *Fix: `express.json({ limit: "100kb" })`.*
+- **RVW-703 [LOW]** — the capacity literal is built in two files (`db.ts:126` and `app.ts:54`); the `CapacityError` constructor argument is dead (the handler never reads the message). *Fix: single-source the literal, or drop the constructor argument.*
+- **RVW-704 [LOW]** — three prepared statements are recompiled on every write (`node:sqlite` has no statement cache). Bounded by the 5,000 cap. *Fix: prepare once per connection if the write path is ever exercised in bulk.*
+- **RVW-705 [LOW]** — client-caused 4xx is logged at `error` level with no discrimination, keeping the log-growth vector (RVW-503) alive and mixing client faults with server faults. *Fix: `warn` for `status < 500`, `error` for `status >= 500`, same 5-field record.*
+- **RVW-706 [LOW]** — `messageForStatus` renders **every** passthrough 400 as `"invalid JSON body"`, but body-parser also raises 400 for `request.aborted`; and the `REQUEST_FAILED` fallback **is** reachable (415 via `charset.unsupported`, read directly from the vendored body-parser source). *Fix: correct the "unreachable" claim; map 415 or pin it with a test.*
+
+## 2b — Security (`security-auditor`)
+
+- **RVW-721 [LOW]** — the handler is not fail-safe against *its own* failure: `resolveError(error)` reads `error.status` outside a try/catch, so a throwing getter escapes to Express's default handler. Not externally reachable, and `NODE_ENV=production` suppresses the stack. *Fix: wrap the handler body in a try/catch falling back to the fixed 500.*
+- **RVW-722 [LOW]** — the member cap is non-transactional and answers 409 — **known debt**, already filed (RVW-504/507) and owned by TASK-016. No new action.
+
+**Verified clean (attacks attempted, no exploit):** the range guard held against a string status, `Symbol`, `NaN`/`Infinity`, a wrapped `Number`, a faked prototype chain, `500` and `399`; no path echoes `message`/stack/SQL/path; the old `console.error(error)` leak (up to 100 KB of `err.body`) is **removed**; the cap has no bypass (`addExpense` is the only insert path); all SQL is parameterised; no dependency delta.
+
+## 2c — Requirements (`requirements-analyst`)
+
+- **RVW-741 [MEDIUM]** — REQ-006 AC2 refers to "the configured limit (100 KB)" but **nothing configures it**: it is body-parser's implicit 102 400-byte default, "100 KB" is ambiguous (100 000 vs 102 400), the boundary is not testable at its edge (TST-027 uses 200 KB, pinning neither side), and a later `express.json({ limit: "1mb" })` would silently falsify AC2 with no test failing. Same *accidental-property* class that DEC-012 converted for the cap. *Fix: pin the limit in code and restate AC2 with the byte value + a boundary assertion.*
+- **RVW-742 [LOW]** — a sixth client-visible error body (`415 {"error":"request failed"}`) is traced to no REQ and appears in no Interface Contract, preview or TST; the campaign report's "no public request path reaches this fallback" is **factually wrong** (`Content-Type: application/json; charset=iso-8859-1`). *Fix: narrow the passthrough to 400/413, or document and test the generic branch; correct the report.*
+- **RVW-743 [LOW]** — the diff rewrites the substrate of REQ-004 AC3 but REQ-004 is in neither TASK-004's `implements:` nor the commit trailer, and no test in the diff covers it. *Fix: add REQ-004 to the trace set (DES-005 already declares it).*
+- **RVW-744 [LOW]** — REQ-001 AC5 still ends "open for DESIGN (OQ-003)" while OQ-003 is resolved in the same file. *Fix: replace the clause with the resolution.*
+- **RVW-745 [LOW]** — the Quality Coverage Matrix wasn't refreshed: Usability still says the error wording is deferred (DES-004 fixed it), and the cap's enforced bound has no dimension row. *Fix: refresh both rows.*
+
+**Confirmations:** no trace to a retired REQ (verified, not assumed); the matrix is present; REQ-001 AC5 and REQ-006 AC1–AC4 are **genuinely satisfied by the code** (the count is inside the transaction, the throw is inside the `try`, no 201 leaks on refusal; the 413 is preserved rather than downgraded, confirmed against `http-errors`' precedence).
+
+## 2d — Design coherence (`architect`)
+
+- **RVW-761 [LOW]** — the fifth literal (`request failed`) and the generic-4xx status are named in neither DES-004's literal table nor the Expenses contract, so design and code disagree on what an un-enumerated 4xx returns. *Fix: enumerate it, or narrow to 400/413.*
+- **RVW-762 [LOW]** — the capacity message has two sources of truth across layers; the sentinel's own message is dead. *Fix: one owner, south of the boundary.*
+- **RVW-763 [LOW]** — the existing `countExpenses()` helper is bypassed; `addExpense` re-implements the same `COUNT(*)` inline. *Fix: call the helper inside the transaction.*
+- **RVW-764 [LOW]** — no `res.headersSent` guard, so the "double fault" DES-004 hardened against is still reachable in principle (unreachable today). *Fix: `if (res.headersSent) return _next(error);`.*
+- **RVW-765 [LOW]** — the cleaner seam was available: `server/errors.ts`, mirroring `server/validation.ts`. DEC-014's own review trigger anticipated it. *Fix: name it in DES-004 and move the handler, table and literals there.*
+
+**What held (explicitly checked):** the DES-003/DES-005 split (the route validates, only `addExpense` checks the cap; persistence does not start validating input); the transaction is atomic and closed on every path including the throw; the range guard is exactly the documented predicate with the message never read; the DEC-014 export is additive; the interface contract shape matches.
+
+## 2e — Test implementation `[IMPL]` (`test-strategist`)
+
+- **RVW-781 [MEDIUM]** — **TST-027's canary assertion cannot fail.** The canary sits past the 100 KB limit, and body-parser refuses an over-limit body **without reading the stream** (verified: `"body" in err === false` on the 413 path, unlike the malformed path), so no implementation could emit it. *Fix: put the canary in the readable prefix; keep the literal assertion as primary.*
+- **RVW-782 [MEDIUM]** — **TST-026's "re-encoded form" check is a character-identical duplicate** — `JSON.stringify("ZZCANARY9f3").slice(1,-1)` *is* the canary. The escape-encoding clause REQ-006 AC4 was meant to cover is unverified. *Fix: use an escape-sensitive canary and assert raw, JSON-escaped, HTML-escaped and percent-encoded forms; or drop the clause from spec and comment.*
+- **RVW-783 [MEDIUM]** — TST-029 never tests `status: 500`, so the upper bound (`raw < 500`) is unpinned: a `<= 500` guard passes all three cases while changing the canonical 500 body. The `REQUEST_FAILED` branch also has zero coverage. *Fix: add a `500` case asserting the body (not just the status), and a `409` passthrough case.*
+- **RVW-784 [MEDIUM]** — TST-014 reads as **implemented** because the test name contains its id, while the `GET /api/balances` half does not exist (TASK-005). From sprint 3 the gap is invisible. *Fix: give the balances assertion its own TST id so the check keeps reporting it missing.*
+- **RVW-785 [MEDIUM]** — **coverage cannot be measured:** `npx vitest --coverage` fails, `@vitest/coverage-v8` is declared but **not installed**. The 60% minimum is a **Hard guardrail before DELIVER**, so this blocks delivery, and sprint 1's report claiming the provider was installed does not reproduce. *Fix: install it, record a coverage line, enforce it in CI.*
+- **RVW-786 [MEDIUM]** — `PRAGMA busy_timeout` changes runtime behaviour with **no test**, justified in a comment as satisfying REQ-004 AC3, and no scheduled task owns its verification (TASK-014/015 were absorbed into TASK-004). *Fix: implement TST-017 here, or move the line to TASK-007's scope and drop the claim.*
+- **RVW-787 [LOW]** — TST-028's negative assertions run against a string the test itself builds, so they are tripwires on a literal, not falsifiers of a leak. *Fix: delete, or add a positive control.*
+- **RVW-788 [LOW]** — TST-030's capacity half asserts only `toHaveProperty("error")`; the DES-005 literal is unpinned. *Fix: assert the exact literal built from the imported `MAX_EXPENSES`.*
+- **RVW-789 [LOW]** — TST-015 is implemented in two files (DB-level in sprint 1, API-level now); the grep-based check sees two hits for one id. *Fix: relabel the sprint-1 test to what it checks.*
+- **RVW-790 [LOW]** — the campaign report lacks environment metadata (node/OS/vitest), and sprint 1's coverage claim does not reproduce. *Fix: add an Environment block to the campaign template.*
+
+**Confirmations:** red-first is **genuine** (`6554b34` has no route/export/`CapacityError`; `git diff 6554b34 22e172e -- tests/` is empty); TST-025 falsifies **both** off-by-one directions with a guarded seed; fixtures are isolated; TST-030's discrimination and TST-031's log-shape assertions are genuinely falsifying; **no regression**.
+
+## 3 — Devil's advocate (`devil-advocate`) — `[AI-INTEGRITY]`
+
+Challenged the sprint's own artefacts and the agent's certifications. The DA explicitly confirmed what *did* hold (413 preserved; atomic cap with both-end falsification; red-first ordering and no post-red test edits; the malformed-body leak removal; the DES-003/005 split, the range-guard predicate and the additive DEC-014 export) and targeted the certifications that did not.
+
+- **RVW-801 [HIGH] [AI-INTEGRITY]** — **"No vacuous test" is a false self-certification.** The produce-closure record certifies *"11/11 new tests … each failing for the right reason … no vacuous test; the DEC-014 falsifiability fix held"*, and the TST-SPEC pass claimed *"RVW-601..610 all resolved in-activity"* — yet three of those eleven assertions cannot fail (RVW-781/782/783), and **the fixes the TST-SPEC pass produced are the vacuous ones**. So "all findings resolved" was itself the complaisance: it converted "not testable as specified" into tests that pass without proving anything. *Correction: reword the produce-closure record and the campaign report; reopen RVW-601 as not-fully-resolved.*
+- **RVW-802 [MEDIUM]** — REQ-006 AC2 is satisfied **by accident**, not by configuration (supersedes the "genuinely satisfied" wording for AC2; corroborates RVW-741).
+- **RVW-803 [MEDIUM]** — *"the security boundary is intact"* is contradicted by RVW-701: the error responses added by this change drop the security headers. The security pass confirmed the *body* was clean but never asserted a *header* on an error response, so "Verified clean" overstated what was checked. *Correction: fix the middleware order; assert headers on an error response; amend the M5 wording.*
+- **RVW-804 [MEDIUM]** — the "unreachable" generic-4xx branch is **live** via HTTP 415, and three agent artefacts (commit message, campaign report, code comment) declare it unreachable. *Correction: narrow the passthrough to {400, 413}, or document and test 415; delete the "unreachable" assertions.*
+- **RVW-805 [MEDIUM]** — the ATDD red step proves **ordering, not falsifiability**: the red reasons are structural (`TypeError: errorHandler is not a function`, 404), not behavioural — only TST-026/027 failed on behaviour, and TST-029's upper bound (one of these tests) was later found unpinned. *Correction: evidence falsifiability with a break-and-run, not a red run against absent symbols.*
+- **RVW-806 [MEDIUM]** — Scope Reconciliation declared **"aligned" on an ID set too narrow to see the REQ-004 substrate change**: `db.ts`'s `BEGIN IMMEDIATE` + `busy_timeout` implements REQ-004 AC3 (DES-005 `Implements: REQ-001, REQ-004`; DEC-012 `impacts: … REQ-004`), yet REQ-004 is absent from TASK-004's `implements:`, the commit trailer, the reconciliation set and this review's frontmatter. The very "MODIFIED beyond plan" delta the reconciliation existed to surface was read as aligned. *Correction: reconcile against the full trace set; add REQ-004 to the trail and trace block.*
+  - **Resolved at the group-D fix, partially and on purpose.** REQ-004 **is** now in TASK-004's `implements:` and in TASK-004's trace set, so the reconciliation and the DELIVER traceability check will see it. The commit trailer on `22e172e` is **left as it is and recorded as a gap rather than amended**: rewriting a commit's message changes its SHA, and `22e172e` is cited by this file, the campaign report and the preview — history integrity outweighs a tidy trailer here. The gap is therefore visible, which is the point.
+- **RVW-807 [MEDIUM]** — **a Hard guardrail was overridden without its required justification.** DEC-013 reads `Reason (user): not supplied` while carrying an agent-authored rationale, and still reads `Decided by: user` — "an agent-authored rationale next to `Decided by: user` is precisely the false-certainty failure mode", and a reusable "not supplied" escape hatch makes every future sanctioned deviation unauditable. *Correction: recover the one-sentence reason, or mark the override provisional and re-prompt; never let agent-authored rationale stand as the user's justification.*
+- **RVW-808 [MEDIUM]** — the counter omission is **not an isolated glitch**: seven engagement readings (*"counters at rest 0/0"*) were computed from a counter never written, so all seven were noise recorded as clean; the pushback checkpoint never fired across the qualifying run; and the "repair to 1" is an inferred value, not a measured one. *Correction: mark the seven observations invalidated rather than clean; record that no pushback occurred.*
+- **RVW-809 [MEDIUM]** — **temporal validity: the shipped runtime is not the verified runtime.** The 30/30 run and the commit's "verified empirically" were made on **Node 26.13.1**; the Dockerfile ships `node:22-alpine` (a floating tag) and `engines` allows `>=22.13.0`. The commit's *"no deprecated API"* tick tests the wrong property — `node:sqlite` is an **experimental** core module, so the risk is version-fragility, not deprecation; and REQ-101's ARM64 claim is asserted, not verified (TST-018 deferred, DEC-007). *Correction: pin the base image by digest (TASK-011); verify on 22.13 or raise `engines` to the tested version; add an Environment block to the campaign report.*
+
+**DA severity:** 1 HIGH (RVW-801), 8 MEDIUM (RVW-802..809). No LOW, and no invented findings — the DA named what held before naming what did not.
+
+## Transition
+
+_Recorded at Step 6 by the orchestrator after the merge._
+

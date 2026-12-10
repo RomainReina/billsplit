@@ -19,7 +19,7 @@ dimensions:
   team_context: solo
   learning_goals:
     - "AI-assisted engineering"
-  contextual_tips: true
+  contextual_tips: false
   emoji: true
 inferred:
   it_expertise: true

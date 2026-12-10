@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # stamped by /gse:hug from VERSION registry at project init
 current_sprint: 2                      # PLAN promoted sprint 2 at 2026-12-10T13:03:05Z
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 (new sprint → discovery/planning)
+current_phase: LC02                    # LC00 | LC01 | LC02 | LC03 (first LC02 activity closed → engineering)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 8.5
+  score: 8.3
   dimensions:
     requirements_coverage: 6
     test_pass_rate: 10
     design_debt: 8
     review_findings: 9
-    complexity_budget: 10
+    complexity_budget: 8
     traceability: 8
     git_hygiene: 9
     ai_integrity: 8
-  last_computed: "2026-12-10T11:25:00Z"
+  last_computed: "2026-12-10T14:15:49Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -33,7 +33,7 @@ health:
 # Incremented: Gate decision accepted without modification, single-word confirmation of artefact
 # Reset to 0: user selects Discuss, asks why, modifies proposal, rejects option, or checkpoint triggers
 # Writes go through tools/counters.py (incr/reset) — never hand-edit (see counters_last_write below)
-consecutive_acceptances: 0             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
+consecutive_acceptances: 1             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
 pushback_dismissed: 0                  # times user chose "Everything looks good" — if >=2, suppress for rest of sprint
 
 # P16 root-cause discipline — see spec P16 "Root-Cause Discipline before patching" for rules
@@ -45,12 +45,12 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: ""                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-10T14:15:36.336045Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: ""                 # HEAD SHA at the start of the current creator activity
+activity_start_sha: "d528e4515be0abfd0e5caaca69244c699ed9ebaf"   # HEAD at the start of TASK-005 (the balances worktree's baseline)
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.
@@ -763,9 +763,243 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-10T14:02:53Z"
     sprint: 2
     summarized: false
+  # --- /gse:produce closure (TASK-004) — coach invocation ---
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "The /gse:tests-close advise is RESOLVED, not escalated: TASK-004 landed at exactly its 3-pt re-estimate, the red->green revealed no further scope, and the 4-pt envelope holds (3 consumed + 1 for TASK-005)."
+    evidence: "budget {total: 4, consumed: 3, remaining: 1}; TASK-004 complexity 3 unchanged; health complexity_budget 10 -> 8 (mechanical cost of DEC-013)"
+    severity: low
+    timestamp: "2026-12-10T14:15:49Z"
+    closed_at: "2026-12-10T14:15:49Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "No trend possible (n=1). Single-sprint signal — RESTATED at /gse:review (RVW-801) because the original certification was false. 11/11 new tests were committed red-first, but the red failures were STRUCTURAL (a missing export, a 404), which evidences ordering, not falsifiability; and three of those eleven assertions cannot fail at all (RVW-781/782/783). The RVW-213 leak was genuinely reproduced with a canary, and that part stands. DEC-014's falsifiability claim is only PARTIALLY established."
+    evidence: "campaign-task-004.md red-step table; TCP-005 30/30 across 7 files"
+    severity: low
+    timestamp: "2026-12-10T14:15:49Z"
+    closed_at: "2026-12-10T14:15:49Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "Flow canonical; scope reconciliation aligned (both modified files and both added tests trace REQ-001/REQ-006, no OMITTED, no out-of-scope) so the closure Gate was correctly skipped. The sprint-1 DELIVER-finalize watch item shows no recurrence."
+    evidence: "workflow.completed ends at tests, active: produce; reconciliation aligned on d528e45..22e172e"
+    severity: low
+    timestamp: "2026-12-10T14:15:49Z"
+    closed_at: "2026-12-10T14:15:49Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "No new deviation; carried items not re-raised. The four production assumptions are Inform-tier decisions belonging to the closure Inform-Tier Summary Gate, not a sanctioned-activity bypass."
+    evidence: "methodology-deviation DECs [DEC-007, DEC-013]; campaign-task-004.md notes"
+    severity: low
+    timestamp: "2026-12-10T14:15:49Z"
+    closed_at: "2026-12-10T14:15:49Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "No cadence drift — sprint 2 ran ~1h40 across eight activities to its first produced task, consistent with the 1 pt ~= 1h anchor."
+    evidence: "span 12:35:30Z -> 14:15:49Z; sessions_without_progress 0 (reset on TASK-004 progress)"
+    severity: low
+    timestamp: "2026-12-10T14:15:49Z"
+    closed_at: "2026-12-10T14:15:49Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "No new signal — the low-ceremony drift signals were resolved this session by /gse:hug --update. Carried, not repeated."
+    evidence: "profile_drift_signals: {}; profile.yaml updated 2026-12-10"
+    severity: low
+    timestamp: "2026-12-10T14:15:49Z"
+    closed_at: "2026-12-10T14:15:49Z"
+    sprint: 2
+    summarized: false
+  # --- /gse:go after recovery check (post-PRODUCE) — coach invocation ---
+  - axis: engagement_pattern
+    moment: "/gse:go after recovery check"
+    decision: advise
+    observation: "The P16 pushback mechanism silently failed to fire: the run of consecutive acceptances reached the intermediate threshold (5) before a modification reset it, yet the integrity counter was never written all sprint — so no acceptance was recorded and no pushback checkpoint triggered. Every coach engagement reading this sprint ('counters at rest 0/0') was therefore reading a stale zero, which is why the axis read clean at each close. The deterministic backstop caught it; the counter was repaired to 1."
+    evidence: "counters.py health stale true, 5 transitions vs threshold 5; counters_last_write repaired 2026-12-10T14:15:36Z; consecutive_acceptances now 1"
+    severity: medium
+    timestamp: "2026-12-10T14:20:00Z"
+    closed_at: "2026-12-10T14:20:00Z"
+    sprint: 2
+    summarized: false
+  - axis: pedagogy
+    moment: "/gse:go after recovery check"
+    decision: disabled
+    observation: "Axis disabled by user choice (config.yaml coach.axes.pedagogy: false, 2026-12-10); no preamble evaluated. /gse:learn remains available on explicit request."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-10T14:20:00Z"
+    closed_at: "2026-12-10T14:20:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No new signal — the /gse:tests-close advise is resolved at the produce close; the forward runway concern stays carried from sprint promotion."
+    evidence: "budget {total: 4, consumed: 3, remaining: 1}"
+    severity: low
+    timestamp: "2026-12-10T14:20:00Z"
+    closed_at: "2026-12-10T14:20:00Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "Flow canonical and TASK-004 progressed (planned -> review), so sessions_without_progress reset to 0 — no mid-sprint stall. The counter-write gap is a mechanism-integrity issue reported on engagement_pattern, not a flow anomaly. NOTE: the user has chosen to run REVIEW on TASK-004 before producing TASK-005 — a deliberate out-of-sequence step, recorded as an Inform."
+    evidence: "workflow.active: produce (TASK-005 planned); sessions_without_progress 0"
+    severity: low
+    timestamp: "2026-12-10T14:20:00Z"
+    closed_at: "2026-12-10T14:20:00Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No recurring USER deviation; carried items not re-raised. The sprint-wide omission of integrity-counter writes is a mechanism-integrity failure reported on engagement_pattern, not a DEC-typed methodology deviation."
+    evidence: "methodology-deviation DECs [DEC-007, DEC-013]; no new entry"
+    severity: low
+    timestamp: "2026-12-10T14:20:00Z"
+    closed_at: "2026-12-10T14:20:00Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No trend possible (n=1; needs >= 3). Single-sprint signals already recorded at the produce close; health holds at 8.3 with test_pass_rate 10 and review_findings_open 1 (RVW-218, carried)."
+    evidence: "health.score 8.3; review archives: sprint 1 only"
+    severity: low
+    timestamp: "2026-12-10T14:20:00Z"
+    closed_at: "2026-12-10T14:20:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No cadence drift — sessions_without_progress 0; sprint 2 within its accepted 4-pt envelope. Runway carried, not repeated."
+    evidence: "sessions_without_progress 0; budget_per_sprint 3 vs accepted 4"
+    severity: low
+    timestamp: "2026-12-10T14:20:00Z"
+    closed_at: "2026-12-10T14:20:00Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No drift — the three low-ceremony signals were resolved by /gse:hug --update this session; profile_drift_signals empty. Carried."
+    evidence: "profile_drift_signals: {}; profile.yaml updated 2026-12-10"
+    severity: low
+    timestamp: "2026-12-10T14:20:00Z"
+    closed_at: "2026-12-10T14:20:00Z"
+    sprint: 2
+    summarized: false
+  # --- RECORD CORRECTION (RVW-808, applied at the group-D fix) ---
+  - axis: engagement_pattern
+    moment: "record-correction:/gse:fix (RVW-808)"
+    decision: advise
+    observation: "INVALIDATION NOTICE for the SEVEN engagement_pattern observations recorded at the sprint-2 activity closes (reqs, design, preview, tests, produce, and the two /gse:go runs). Every one concludes 'no streak concern — counters at rest (0/0)'. They are INVALID, not clean: the integrity counters had never been written all sprint (counters_last_write was null), so each of those seven readings computed from a counter that did not exist. The intermediate threshold (5) WAS crossed and no pushback check fired. The repair to 1 is an INFERRED value, not a measured one. Treat this notice, not the seven entries, as the record."
+    evidence: "counters.py health stale=true, 5 transitions vs threshold 5; repair written 2026-12-10T14:15:36Z; the seven entries carry closed_at values 13:23:57Z, 13:49:01Z, 13:58:37Z, 14:02:53Z, 14:15:49Z, 14:20:00Z (x2)"
+    severity: medium
+    timestamp: "2026-12-10T14:20:00Z"
+    closed_at: "2026-12-10T14:20:00Z"
+    sprint: 2
+    summarized: false
+  # --- /gse:fix closure (sprint 2) — coach invocation ---
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:fix"
+    decision: advise
+    observation: "Two new facts. (1) The sprint-3/sprint-4 re-sequencing moves the over-budget condition from exception to STRUCTURE: sprint 4 is 4 pts against a 3-pt policy (5 if TASK-013 chooses an unbounded settle-up rule) — the DEC-013 trade repeated by design rather than absorbed. (2) The FIX cycle consumed a full activity (4 groups, 5 commits, one branch) and records ZERO complexity points, so plan.yaml 'consumed 3/4' understates the effort and will bias the cross-sprint velocity trend this axis computes."
+    evidence: "budget {total: 4, consumed: 3, remaining: 1}; TASK-004 closed at exactly its 3-pt re-estimate; risks[1] on TASK-006's conditional estimate; sprint 4 = TASK-013 + TASK-006 after the swap"
+    severity: medium
+    timestamp: "2026-12-10T15:04:39Z"
+    closed_at: "2026-12-10T15:04:39Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:fix"
+    decision: advise
+    observation: "The sprint-3/sprint-4 re-sequencing was decided OUT OF BAND: no /gse:plan --tactical ran, coherence.scope_changes has no entry for it, and risks[2] still records the previous order — so plan.yaml, docs/plan.md and the user's decision describe three different sprint sequences, and the next strategic PLAN would adopt a seeded folder contradicting the decision. T08's exact trigger (a mid-sprint priority change) with the sanctioned entry point unused."
+    evidence: "risks[2] still says the Product sprint became sprint 4; last scope_changes entry 14:20:00Z is operator-choice, not the re-sequencing; TASK-006/008/009/013 all sprint: null"
+    severity: medium
+    timestamp: "2026-12-10T15:04:39Z"
+    closed_at: "2026-12-10T15:04:39Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:fix"
+    decision: advise
+    observation: "A second sprint of review archives now exists (n=2 of 3). Carry this signal: the finding count ROSE (sprint 1: 27 findings on 3 pts; sprint 2: 37 on a single task), and the one HIGH was not a coding defect but a false self-certification (RVW-801) — the same failure class as RVW-808's seven invalid readings in the same activity. The end state is strong (36/36, 98.8%/92.85%, both server modules 100% stmts); what is weak is what the agent CERTIFIED about its own work, not what it shipped. DEC-013's review trigger — 'a rising finding count is the signal that this trade was mispriced' — has now FIRED."
+    evidence: "review.md 1 HIGH/16 MED/20 LOW = 37 vs sprint 1's 27; DEC-013 consequence horizon (Now) predicted exactly this; campaign restated as ordering-not-falsifiability; RVW-808 invalidation notice"
+    severity: medium
+    timestamp: "2026-12-10T15:04:39Z"
+    closed_at: "2026-12-10T15:04:39Z"
+    sprint: 2
+    summarized: false
+  - axis: pedagogy
+    moment: "activity_close:/gse:fix"
+    decision: disabled
+    observation: "Axis disabled by user choice (config coach.axes.pedagogy: false). No preamble evaluated; /gse:learn remains available on explicit request."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-10T15:04:39Z"
+    closed_at: "2026-12-10T15:04:39Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "No new drift, and the direction REVERSED: the three low-ceremony signals were resolved by /gse:hug --update during PRODUCE, and REVIEW/FIX showed the opposite pattern — deliberate, reasoned dispositions rather than blanket acceptance (RVW-706 accepted knowingly, RVW-786's stronger test declined with a stated reason, RVW-806's trailer left unamended for history integrity)."
+    evidence: "profile_drift_signals: {}; profile.yaml updated 2026-12-10; review.md 'Deliberately NOT fixed, each with its reason'"
+    severity: low
+    timestamp: "2026-12-10T15:04:39Z"
+    closed_at: "2026-12-10T15:04:39Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "Flow is canonical given the operator's recorded choice: both order deviations are sanctioned and documented (fix inserted at the head of pending after REVIEW per Step 1.2; the out-of-sequence REVIEW recorded as an operator-choice scope_change). Carried items show no recurrence. The re-sequencing consequence is reported on process_deviation."
+    evidence: "workflow.completed ends at fix; active: produce; pending: [review, deliver]; scope_changes[3] trigger operator-choice"
+    severity: low
+    timestamp: "2026-12-10T15:04:39Z"
+    closed_at: "2026-12-10T15:04:39Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "No new independent reading; the counter-integrity failure is already recorded twice and the seven affected readings are marked INVALID. One factual flag for /gse:audit rather than a re-advise: counters_last_write still reads 14:15:36Z, EARLIER than the REVIEW (14:25:00Z) and FIX (15:04:39Z) closes — whether writes resumed after the repair is unresolved."
+    evidence: "consecutive_acceptances: 1 (inferred repair); counters_last_write 2026-12-10T14:15:36.336045Z; record-correction entry closed_at 14:20:00Z"
+    severity: low
+    timestamp: "2026-12-10T15:04:39Z"
+    closed_at: "2026-12-10T15:04:39Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "No session-boundary signal and no cadence drift beyond the anchor: sprint 2 spans 12:35:30Z -> 15:04:39Z (~2h29) for 3 pts consumed plus one fix cycle — consistent with 1 pt ~= 1h once the fix cycle is counted. The unbudgeted FIX effort is reported on sprint_velocity."
+    evidence: "sessions_without_progress: 0; budget_per_sprint 3 vs accepted 4"
+    severity: low
+    timestamp: "2026-12-10T15:04:39Z"
+    closed_at: "2026-12-10T15:04:39Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:tests"                   # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T14:02:53Z"            # ISO 8601 timestamp
+last_activity: "/gse:fix"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T15:04:39Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -775,14 +1009,17 @@ activity_history:                      # list of { activity, completed_at, sprin
   - {activity: /gse:reqs, completed_at: "2026-12-10T13:23:57Z", sprint: 2, notes: "REQ-001 modified (cap boundary, AC5), REQ-006 added (api-errors, 4 ACs), REQ-003 -> reviewed pending TASK-013; requirements-analyst pass cleared (RVW-401..411: 0 HIGH, 2 MEDIUM resolved, 3 OQs to DESIGN)"}
   - {activity: /gse:design, completed_at: "2026-12-10T13:49:01Z", sprint: 2, notes: "OQ-003/004/005 resolved; DES-004 + DES-005 (DEC-011/012); security pass RVW-501..507 (0 HIGH, 4 MEDIUM amended into DES-004/005, 2 LOW to Security Notes, TASK-016 filed); REQ-006 spine wired into design.md + test-strategy.md; design approved"}
   - {activity: /gse:preview, completed_at: "2026-12-10T13:58:37Z", sprint: 2, notes: "static API + data preview (no UI surface); variant Gate skipped silently, UX pass skipped (Inform note); error contract + cap refusal previewed as the literal test contract; approved"}
-  - {activity: /gse:tests, completed_at: "2026-12-10T14:02:53Z", sprint: 2, notes: "TST-025..031 added (7); TST-SPEC pass fired -> RVW-601..610 (1 HIGH blocking, 6 MEDIUM, 3 LOW) all resolved: TST-029/030/031 re-levelled to unit with the DEC-014 seam, TST-025 both-ends boundary, TST-026/027 canary, traces wired"}
+  - {activity: /gse:tests, completed_at: "2026-12-10T14:02:53Z", sprint: 2, notes: "TST-025..031 added (7); TST-SPEC pass fired -> RVW-601..610 (1 HIGH blocking, 6 MEDIUM, 3 LOW). RESOLUTION LATER FOUND PARTIAL (RVW-801, /gse:review): TST-029/030/031 re-levelled to unit with the DEC-014 seam, TST-025 both-ends boundary, TST-026/027 canary — but three of those assertions cannot fail (RVW-781/782/783). Traces wired."}
+  - {activity: /gse:produce, completed_at: "2026-12-10T14:15:49Z", sprint: 2, notes: "TASK-004 produced (atdd): red tests 6554b34, code 22e172e; 30/30 tests pass across 7 files (11 new); atomic cap + typed sentinel, bounded 4xx contract, minimal log; scope reconciliation aligned; TASK-004 -> review"}
+  - {activity: /gse:review, completed_at: "2026-12-10T14:25:00Z", sprint: 2, notes: "TASK-004 only (out-of-sequence, operator choice): 5 isolated perspectives + devil's advocate -> 37 findings (1 HIGH RVW-801, 16 MEDIUM, 20 LOW); no regression; TASK-004 -> fixing; fix inserted at the head of workflow.pending"}
+  - {activity: /gse:fix, completed_at: "2026-12-10T15:04:39Z", sprint: 2, notes: "groups A/B/C/D on gse/sprint-02/fix/rvw-701 (a081d73, e6e1675, 77a1f16, 4ff52e2): the 1 HIGH + all 16 MEDIUM resolved; 36/36 tests, coverage 98.8%/92.85%; no HIGH remains -> TASK-004 done"}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 1           # no TASK status transition since the PLAN snapshot (TASK-016 was added, which is not a status change)
-task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: planned, TASK-005: planned, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open}
+sessions_without_progress: 0           # TASK-004 progressed planned -> in-progress (PRODUCE start), so the counter resets
+task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: in-progress, TASK-005: planned, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open}
 
 # Review findings counter (used by hooks)
-review_findings_open: 1
+review_findings_open: 0               # all TASK-004 findings resolved in fix groups A/B/C/D; RVW-765 (the errors.ts extraction) is deferred as a task, RVW-722 belongs to TASK-016
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

@@ -20,8 +20,8 @@ tasks:
 
 budget:
   total: 4
-  consumed: 0
-  remaining: 4
+  consumed: 3
+  remaining: 1
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -32,24 +32,32 @@ workflow:
     - {activity: reqs, completed_at: "2026-12-10T13:23:57Z", notes: "REQ-001 modified (cap boundary, AC5); REQ-006 added (API error contract, new slug api-errors); REQ-003 demoted to reviewed pending TASK-013; 11 analyst findings routed (2 MEDIUM resolved, OQ-003..005 to DESIGN)"}
     - {activity: design, completed_at: "2026-12-10T13:49:01Z", notes: "OQ-003/004/005 resolved; DES-004 (413 + bounded 4xx passthrough) + DES-005 (atomic cap) with DEC-011/012; security pass RVW-501..507 (0 HIGH, 4 MEDIUM amended into the design, TASK-016 filed); design approved"}
     - {activity: preview, completed_at: "2026-12-10T13:58:37Z", notes: "static API + data preview (no UI surface); Step 1.5 variant Gate skipped silently, Step 2.5 UX pass skipped with Inform; error contract (400/413/500) and the 5,001st-expense refusal previewed as the test contract; approved"}
-    - {activity: tests, completed_at: "2026-12-10T14:02:53Z", notes: "strategy updated: TST-025..031 (7 new); STRATEGY pass skipped (no trigger), TST-SPEC pass fired (TST-023 quality_gap) -> RVW-601..610 (1 HIGH, 6 MEDIUM, 3 LOW) all resolved in-activity; DEC-014 test seam; reqs/design tested_by filled"}
-  active: produce
-  pending: [review, deliver]
+    - {activity: tests, completed_at: "2026-12-10T14:02:53Z", notes: "strategy updated: TST-025..031 (7 new); STRATEGY pass skipped (no trigger), TST-SPEC pass fired (TST-023 quality_gap) -> RVW-601..610 (1 HIGH, 6 MEDIUM, 3 LOW). The 'all resolved' claim was later found INACCURATE (RVW-801): three of the assertions the fixes produced cannot fail (RVW-781/782/783). DEC-014 test seam; reqs/design tested_by filled"}
+    - {activity: produce, completed_at: "2026-12-10T15:20:00Z", notes: "BOTH tasks: TASK-004 (red 6554b34, code 22e172e — atomic cap + typed sentinel, bounded 4xx contract, minimal log) and TASK-005 (red 95f6393, code 6c46296 — pure balances module, largest-remainder splits, TST-023 perf 5x green); both -> review"}
+    - {activity: review, completed_at: "2026-12-10T14:25:00Z", notes: "TASK-004 only — NOT the canonical position (operator chose review before producing TASK-005). 5 isolated perspectives + devil's advocate: 37 findings (1 HIGH RVW-801, 16 MEDIUM, 20 LOW); no regression; a second review pass follows TASK-005"}
+    - {activity: fix, completed_at: "2026-12-10T15:04:39Z", notes: "groups A/B/C/D applied on gse/sprint-02/fix/rvw-701 (5 commits): the 1 HIGH + all 16 MEDIUM resolved; 36/36 tests, coverage 98.8%/92.85%; TASK-004 -> done"}
+  active: review
+  pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T14:02:53Z"
+  last_evaluated: "2026-12-10T15:04:39Z"
   scope_changes:
     - {timestamp: "2026-12-10T12:44:41Z", trigger: assess, description: "gap analysis — 0 new tasks; 4 backlog-hygiene defects flagged (TASK-004..009 traces.implements, TASK-010 artefact_type, RVW-218 anchor)", budget_impact: "0"}
     - {timestamp: "2026-12-10T13:03:05Z", trigger: advisor-tickets, description: "3 advisor tickets accepted into the sprint plan (TASK-013/014/015, 4 pts); sprint 2 split in two — TASK-004 (2 pts, absorbs TASK-014 + TASK-015) + TASK-005 (1 pt) now; TASK-013 (2 pts) + TASK-006 deferred to sprint 3", budget_impact: "+4"}
     - {timestamp: "2026-12-10T13:55:24Z", trigger: tactical-replan, description: "TASK-004 re-estimated 2 -> 3 pts (atomic cap guard, typed capacity sentinel, busy_timeout, the DES-004 error-contract hardening and the REQ-006 TSTs); sprint 2 ACCEPTED OVER BUDGET -> 4/3 (Hard-guardrail option 3, DEC-013)", budget_impact: "+1"}
+    - {timestamp: "2026-12-10T14:20:00Z", trigger: operator-choice, description: "REVIEW of TASK-004 runs BEFORE PRODUCE of TASK-005 — the user's explicit choice; the canonical order is produce-all then review. TASK-005 stays planned and will need its own review pass afterwards (two passes for this sprint).", budget_impact: "0"}
+    - {timestamp: "2026-12-10T14:25:00Z", trigger: review, description: "37 findings (1 HIGH, 16 MEDIUM, 20 LOW) -> fix inserted at the head of workflow.pending (Sprint Plan Maintenance Step 1.2). TASK-004 -> fixing.", budget_impact: "0"}
+    - {timestamp: "2026-12-10T15:04:39Z", trigger: tactical-replan, description: "LATE-RECORDED re-sequencing (decided 2026-12-10 mid-sprint, unrecorded until now; flagged by the coach at the fix close, T08's trigger). Sprint 3 = TASK-008 UI + TASK-009 README/demo (2 pts); TASK-013 + TASK-006 settle-up move to sprint 4. Consequence: sprint 4 = 4 pts against the 3-pt policy (5 if TASK-013 picks an unbounded rule) — sprint 4 must size itself AFTER that rule is chosen.", budget_impact: "+1 (sprint 4)"}
   alerts: ["over-budget: sprint 2 planned at 4 pts against budget_per_sprint 3 (DEC-013, accepted by the user at the /gse:design close)"]
 
 risks:
   - "Runway: the backlog grew from the course's declared 9 pts to ~14 pts (3 advisor tickets + 4 pts `could` tech debt), i.e. ~5 sprints at 3 pts/sprint. Decide at sprint-4 planning whether the course allows the extra sprints, or trim/defer TASK-010..012 (4 pts)."
   - "TASK-006's 1-pt estimate holds only if TASK-013's re-taken decision chooses a bounded settle-up rule (exact up to N non-zero balances, greedy fallback). Unbounded exact would push TASK-006 to 2-3 pts and re-open the sprint-3 budget."
-  - "docs/plan.md still labels the course's 'Sprint 3 — Product' (TASK-007 persistence, TASK-008 UI, TASK-009 README) as sprint 3; after the split it is sprint 4."
+  - "docs/plan.md labels the Product work (TASK-007 persistence, TASK-008 UI, TASK-009 README) as sprint 3. **SUPERSEDED by the re-sequencing recorded 2026-12-10T15:04:39Z:** sprint 3 is now TASK-008 (UI) + TASK-009 (README/demo); TASK-013 + TASK-006 settle-up are sprint 4; TASK-007 moves to sprint 5 or later. docs/plan.md must be updated at the next plan run."
+  - "Sprint 4 = TASK-013 (2 pts) + TASK-006, i.e. 3 pts — and 4 if TASK-013's re-taken decision chooses an unbounded settle-up rule. Size sprint 4 only AFTER that rule is chosen; otherwise the DEC-013 over-budget trade is repeated rather than absorbed (coach, fix close)."
+  - "Recorded FIX effort: the TASK-004 fix cycle consumed a full activity (4 finding groups, 5 commits, one branch) and 0 complexity points, so plan.yaml's 'consumed' understates this sprint's real cost. Note it in plan-summary at DELIVER so a 37-finding fix cycle is not later read as a clean 3-pt sprint (coach, fix close)."
   - "TASK-008 (UI) and TASK-009 (README) have no REQ-side reference at all (no REQ traces to them) — the UI's requirement trace must be established at the sprint-4 REQS."
 
 created: "2026-12-10T13:03:05Z"
-updated: "2026-12-10T14:02:53Z"
+updated: "2026-12-10T14:25:00Z"

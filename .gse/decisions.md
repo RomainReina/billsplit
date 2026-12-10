@@ -294,6 +294,7 @@
 - **Options considered:** accept over budget (chosen) · re-split TASK-004 and defer TASK-005 (balances) to sprint 3 · keep TASK-004 at 2 pts and measure at PRODUCE
 - **Chosen:** accept over budget (4/3)
 - **Reason (user):** *not supplied* — the user dismissed the reason prompt presented at the /gse:design close. Recorded here as absent rather than invented, per P15 state integrity. The deviation stays visible in `/gse:status`, the dashboard and the DELIVER release notes; the field can be amended at any time if the user supplies a rationale.
+- **PROVISIONAL (RVW-807, flagged at /gse:review):** the one-sentence justification the Hard-guardrail exit requires is **still outstanding**, so this override is unauditable as it stands. The "agent-observed context" rationale below is explicitly **not** the user's reason and must never be presented as one. Status: re-prompt at the next Gate; if the user declines again, the override stays provisional and the gap is stated in the DELIVER release notes.
 - **Excluded alternative:** re-splitting TASK-004 again — excluded because REQ-006 (the API error contract) is a `must` requirement of sprint 2 and is indivisible from the endpoint it belongs to, so deferring balances would not reduce TASK-004's cost.
 - **Rationale (agent-observed context, explicitly *not* a user statement):** the corrective scope is indivisible from a must requirement of this sprint, and the 3-point budget is a config default rather than an external constraint.
 - **Consequence horizon:**

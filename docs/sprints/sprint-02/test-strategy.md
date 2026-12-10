@@ -136,12 +136,17 @@ gse:
 - **Level:** integration · **Implements:** DES-005, DEC-012
 
 ### TST-026 — Malformed JSON body answers 400, with the fixed literal and no echoed input
-- **Validates:** REQ-006 (AC1, AC4) · **Given** a malformed JSON body containing the canary `ZZCANARY9f3`, **When** it is posted to an `/api` route, **Then** the response is exactly `400 {"error":"invalid JSON body"}` **and** the whole response body contains neither the canary nor any re-encoded form of it (raw, JSON-escaped or HTML-escaped) (RVW-604).
+- **Validates:** REQ-006 (AC1, AC4) · **Given** a malformed JSON body containing the canary `ZZCANARY9f3`, **When** it is posted to an `/api` route, **Then** the response is exactly `400 {"error":"invalid JSON body"}` — **the exact literal is what satisfies AC4 on this path**, and it is the assertion that falsifies (an implementation echoing `err.message` fails it). The former "no re-encoded form" clause was **removed at RVW-782**: it compared the canary to its own JSON-escaped form, which for this canary is character-identical, so it could not fail independently.
 - **Level:** integration · **Implements:** DES-004, DEC-011
 
 ### TST-027 — Oversized body answers 413 with the fixed literal and no echoed input
-- **Validates:** REQ-006 (AC2, AC4) · **Given** a request body larger than the configured 100 KB limit containing the canary, **When** it is posted, **Then** the response is exactly `413 {"error":"request body too large"}` **and** AC4 holds on this path too — no canary, no stack, no SQL, no path. The fixed literal is what satisfies AC4 on this path (RVW-604).
+- **Validates:** REQ-006 (AC2, AC4) · **Given** a request body larger than the pinned 102 400-byte limit containing the canary, **When** it is posted, **Then** the response is exactly `413 {"error":"request body too large"}` — **the fixed literal is what satisfies AC4 here.** **Restated at RVW-781:** the canary now sits in the readable prefix (it was appended *past* the limit, where no implementation could ever emit it), but body-parser refuses on the declared Content-Length without reading the stream, so the literal remains the real assertion — the test does **not** claim to prove an echo is impossible on this path.
 - **Level:** integration · **Implements:** DES-004, DEC-011
+
+### TST-032 — Repayment reflected in the balances (declared; blocked on TASK-005)
+- **Validates:** REQ-001 (AC3, balances half) · **Given** a repayment stored as an ordinary expense (payer Bob, sole participant Alice), **When** `GET /api/balances` runs, **Then** **Bob is `+2000` and Alice is `-2000`** — the debtor's balance rises and the creditor's falls. *(Corrected alongside REQ-001 AC3 at TASK-005: the expectation previously had the two members' signs swapped.)*
+- **Level:** integration · **Implements:** DES-001, DEC-002
+- **Status:** **declared, NOT implemented** — the endpoint is TASK-005. Split out of TST-014 at RVW-784, because TST-014's balances half did not exist while the test name made the deterministic implementation check report TST-014 as done; TST-032 now stays visible as missing until TASK-005 lands.
 
 ## E2E Tests
 

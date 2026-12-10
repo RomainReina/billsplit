@@ -115,22 +115,29 @@ items:
     priority: must
     complexity: 3
     traces:
-      implements: [REQ-001, REQ-005, REQ-006]
+      implements: [REQ-001, REQ-004, REQ-005, REQ-006]
       derives_from: [INT-001, RVW-218, RVW-210, RVW-213, DEC-009, DEC-010]
     acceptance_criteria: "POST /api/expenses stores a valid expense and returns 400 for each invalid case; a repayment (Bob pays Alice 20.00) is stored as an ordinary expense; the 5,000th expense is accepted and the 5,001st refused with 400; a malformed JSON body returns 400 and an oversized body 413 (not 500)."
-    status: planned
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T15:04:39Z"
     origin: plan
     origin_ref: "docs/plan.md#T4"
     git:
       branch: "gse/sprint-02/feat/expenses-api"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-02-feat-expenses-api"
+      worktree_status: active
+      last_commit: "2026-12-10T14:15:00Z"
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-02/test-reports/campaign-task-004.md"
+      timestamp: "2026-12-10T14:15:49Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "30/30 tests pass (7 files); 11 new — TST-013/014/015-api/022/025/026/027/028/029/030/031, red first under atdd"
     github_issue: null
   - id: TASK-005
     title: "Net balances"
@@ -143,7 +150,7 @@ items:
       implements: [REQ-001, REQ-002, REQ-102]
       derives_from: [INT-001]
     acceptance_criteria: "GET /api/balances for 90.00 (Alice) + 15.00 (Bob), both equal split -> Alice +55.00, Bob -20.00, Carol -35.00, sum 0.00."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -151,11 +158,18 @@ items:
     origin_ref: "docs/plan.md#T5"
     git:
       branch: "gse/sprint-02/feat/balances"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-02-feat-balances"
+      worktree_status: active
+      last_commit: "2026-12-10T15:20:00Z"
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-02/test-reports/campaign-task-005.md"
+      timestamp: "2026-12-10T15:20:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "29/29 tests pass (8 files); TST-023 perf run 5x green; red evidenced at VALUE level and by break-and-run, not by an absent symbol"
     github_issue: null
   - id: TASK-006
     title: "Settle-up (rule to be confirmed by TASK-013 — title still says greedy)"

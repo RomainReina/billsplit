@@ -142,7 +142,8 @@ coach:
                                        # hesitations, explicit confusion) to infer competency gaps.
                                        # Set false for pure explicit-goals pedagogy.
   axes:                                # Per-axis toggles. Disabled axes are never invoked.
-    pedagogy: true                     # 1. Explicit learning_goals + inferred gaps → 5-option P14 preambles
+    pedagogy: false                    # 1. Explicit learning_goals + inferred gaps → 5-option P14 preambles
+                                       #    (disabled by user choice 2026-12-10 — the axis still records a skip with decision: disabled)
     profile_calibration: true          # 2. Drift between declared HUG profile and observed behavior
     sprint_velocity: true              # 3. Pace vs complexity budget; stall detection
     workflow_health: true              # 4. Broken flow sequences, uncompleted transitions
