@@ -7,8 +7,8 @@ current_sprint: 2                      # PLAN promoted sprint 2 at 2026-12-10T13
 current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — LC02 -> LC03 on /gse:deliver closure with plan.yaml.status: completed (both conditions met 2026-12-10T19:46:05Z; sprint 2 transitions to capitalization)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: false                  # true between /gse:pause and /gse:resume
-pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: true                   # true between /gse:pause and /gse:resume
+pause_checkpoint: "checkpoint-2026-12-10-2225.yaml"   # filename of the active checkpoint
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -1462,6 +1462,87 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     severity: low
     timestamp: "2026-12-10T21:25:07Z"
     closed_at: "2026-12-10T21:25:07Z"
+    sprint: 2
+    summarized: false
+  # --- /gse:pause end-of-session check — coach invocation ---
+  - axis: sustainability
+    moment: "/gse:pause"
+    decision: advise
+    observation: "NEW at this moment: the first real end-of-session boundary since 11:34Z exposes a session-length/cadence signal no earlier sustainability reading could see (all of them said 'the session continues'). Session 2 is a single unbroken ~9h50 block against session 1's ~1h49, and wall-clock per complexity point moved ~4x (~36 min/pt -> ~148 min/pt) while the point total stayed small. The cost is not in the budget, it is in the sitting. Largest unbudgeted sub-block: the TASK-005 fix pass 15:26:21Z -> 18:25:22Z (3h) with no pause."
+    evidence: "session 2: 12:35:30Z -> 22:25:44Z = 9h50m, 14 activity closes with zero user-facing pause; session 1: 09:45:57Z -> 11:34:39Z = 1h49m (ratio 5.4x); only 2 pause checkpoints exist for the whole project; budget.total 4 vs spec section 8 feature guidance 12; sprint 1 was 3 pts in 1h49"
+    severity: medium
+    timestamp: "2026-12-10T22:25:55Z"
+    closed_at: "2026-12-10T22:25:55Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    decision: skip
+    observation: "No default-acceptance problem to report, and no new measurement either: the counter still reads 1 behind a stamp frozen at 14:15:36Z, while the session's own artefacts record several genuine interventions — so the answer at pause is 'not a rubber-stamp session'. The open HIGH is the counter's invalidity, already pending the user's decision, not re-raised here."
+    evidence: "consecutive_acceptances 1 (inferred); counters_last_write 2026-12-10T14:15:36.336045Z, earlier than all 10 subsequent closes; real interventions on record: DEC-013 accepted only after a reduction to 3, DEC-016 (modifying decline, reset never captured), the Axe-2 route Gate answered as a deliberate local-export choice, and the closing scope directive not to open sprint 3"
+    severity: high
+    timestamp: "2026-12-10T22:25:55Z"
+    closed_at: "2026-12-10T22:25:55Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:pause"
+    decision: advise
+    observation: "NEW pause-mechanics defect, and it contradicted what the pause commit itself asserted: `.gse/checkpoints/` is gitignored, so the checkpoint FILE was never in the commit whose message listed it — only the 2-line pointer in status.yaml travels, and resume is machine-local in practice. [ORCHESTRATOR: advice ACCEPTED — the commit message was amended (safe: the sha was unpushed and cited nowhere) to state that checkpoints are a machine-local safety net by design and that only the pointer is versioned. The ignore rule is the methodology's own shipped default, not a project defect.]"
+    evidence: ".gitignore:14 '.gse/checkpoints/'; git ls-files .gse/checkpoints/ empty; git status --ignored -> '!! .gse/checkpoints/'; the pause commit changed 1 file (.gse/status.yaml +2/-2) while naming the checkpoint; main was ahead 1 (unpushed) at the time"
+    severity: low
+    timestamp: "2026-12-10T22:25:55Z"
+    closed_at: "2026-12-10T22:25:55Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "/gse:pause"
+    decision: skip
+    observation: "Checked declared-vs-observed drift across the whole session and found none warranting an update: collaborative/normal/intermediate/abstract-first all match how the session actually ran. The only candidate inconsistency (learning_goals non-empty while coach.axes.pedagogy is false) is already carried as the unanswered LEARN item."
+    evidence: "profile_drift_signals: {} (empty); declared collaborative / normal / intermediate / abstract-first; /gse:hug --update already ran once during PRODUCE for the three low-ceremony signals"
+    severity: low
+    timestamp: "2026-12-10T22:25:55Z"
+    closed_at: "2026-12-10T22:25:55Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    decision: skip
+    observation: "Carried, not re-advised — sprint 2 is closed and frozen (plan.yaml completed, budget 4/4), no estimate or budget field moved between the integrate close and this pause, and the two readings that matter are already in the sprint_velocity summaries at the fix closes, DELIVER and integrate."
+    evidence: "plan.yaml status completed, budget {4/4/0}; last close before pause 21:25:07Z; activity_history unchanged since; sprint 3 deliberately not opened"
+    severity: low
+    timestamp: "2026-12-10T22:25:55Z"
+    closed_at: "2026-12-10T22:25:55Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:pause"
+    decision: skip
+    observation: "Nothing new to trend — no review pass, test campaign or audit ran after the integrate close (and none may run inside a frozen, delivered sprint), so the archive count is still n=2 against the 3-sprint threshold and the sprint-2 reading stands as recorded at DELIVER."
+    evidence: "review archives: 2; last campaign 51/51 at v0.2.0; health.test_pass_rate 10, ai_integrity 8.5; audit ran once during sprint 2 and not since"
+    severity: low
+    timestamp: "2026-12-10T22:25:55Z"
+    closed_at: "2026-12-10T22:25:55Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:pause"
+    decision: skip
+    observation: "No deviation at this boundary — pause is Sprint-Freeze exempt, it wrote no TASK and no sprint artefact, and the session's deviation journal is closed at DEC-013/DEC-017 plus the methodology-feedback addenda; the deliberate non-opening of sprint 3 is a sanctioned user scope decision."
+    evidence: "no activity skipped or bypassed 21:25:07Z -> 22:25:44Z; workflow.skipped [] (sprint 2); no new DEC- since DEC-017; pause touched only .gse/status.yaml + .gse/checkpoints/ (gitignored)"
+    severity: low
+    timestamp: "2026-12-10T22:25:55Z"
+    closed_at: "2026-12-10T22:25:55Z"
+    sprint: 2
+    summarized: false
+  - axis: pedagogy
+    moment: "/gse:pause"
+    decision: skip
+    observation: "Axis disabled — config.yaml coach.axes.pedagogy: false (user choice), so no preamble was evaluated and no inferred-gap scan ran."
+    evidence: "config.yaml coach.axes.pedagogy: false; learning_preambles: 2 entries; detected_gaps: []"
+    severity: low
+    timestamp: "2026-12-10T22:25:55Z"
+    closed_at: "2026-12-10T22:25:55Z"
     sprint: 2
     summarized: false
 
