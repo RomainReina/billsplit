@@ -38,7 +38,7 @@ gse:
   3. Given a repayment (Bob pays Alice 20.00) recorded as an expense (payer Bob, sole participant Alice), then Alice is +20.00 and Bob is -20.00.
   4. Given Alice pays 30.00 shared only by Bob and Carol, then Alice is +30.00, Bob -15.00, Carol -15.00.
   5. Given 5,000 expenses already stored, when a 5,001st expense is submitted, then it is refused with 400 and nothing is stored (the declared `MAX_EXPENSES` cap is enforced on the write path, not merely declared). 400 is the DES-003 uniform refusal for a known, client-visible failure; whether a bounded-cap refusal deserves a more precise code (409/422/507) is open for DESIGN (OQ-003).
-- **Traces:** derives_from (TASK-001, TASK-002, TASK-003, TASK-004, TASK-005) | tested_by (TST-001, TST-002, TST-003, TST-014, TST-015, TST-022) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-001, TASK-002, TASK-003, TASK-004, TASK-005) | tested_by (TST-001, TST-002, TST-003, TST-014, TST-015, TST-022, TST-025) | supersedes (—) | superseded_by (—)
 
 ### REQ-002 — See each member's net balance
 
@@ -124,7 +124,7 @@ gse:
   2. Given a request body larger than the configured limit (100 KB), when it is submitted, then the response is 413 `{error}` (never 500).
   3. Given an unexpected internal failure, when it occurs, then the response is 500 `{"error":"internal error"}`.
   4. Given each of the above, when the response is returned, then its body carries only a safe message — no raw input echoed, no stack trace, no SQL, no file path.
-- **Traces:** derives_from (TASK-004) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-004) | tested_by (TST-026, TST-027, TST-028, TST-029, TST-030, TST-031) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -164,12 +164,12 @@ _None yet._
 
 | Req ID  | Feature     | Since    | Design | Tests | Status | Superseded by |
 |---------|-------------|----------|--------|-------|--------|---------------|
-| REQ-001 | add-expense | sprint 1 | DES-003 | TST-001, 002, 003, 014, 015, 022 | approved | — |
+| REQ-001 | add-expense | sprint 1 | DES-003, DES-005 | TST-001, 002, 003, 014, 015, 022, 025 | approved | — |
 | REQ-002 | balances    | sprint 1 | DES-001 | TST-004, 005, 006 | approved | — |
 | REQ-003 | settle-up   | sprint 1 | DES-001 | TST-007, 008, 009 | reviewed | — |
 | REQ-004 | persistence | sprint 1 | DES-002 | TST-016, 017, 024 | approved | — |
 | REQ-005 | members     | sprint 1 | DES-003 | TST-010, 011, 012, 013 | approved | — |
-| REQ-006 | api-errors  | sprint 2 | DES-003 | pending (TESTS, sprint 2) | approved | — |
+| REQ-006 | api-errors  | sprint 2 | DES-003, DES-004 | TST-026, 027, 028, 029, 030, 031 | approved | — |
 | REQ-101 | deployment  | sprint 1 | DES-002 | TST-018 | approved | — |
 | REQ-102 | balances    | sprint 1 | DES-001 | TST-023 | approved | — |
 

@@ -6,14 +6,14 @@ gse:
   traces:
     derives_from: [PLN-002]
     implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-101, REQ-102]
-    decided_by: [DEC-001, DEC-003, DEC-011, DEC-012]
-  status: draft
+    decided_by: [DEC-001, DEC-003, DEC-009, DEC-010, DEC-011, DEC-012, DEC-014]
+  status: approved
   carried_from: 1
   created: "2026-12-10"
   updated: "2026-12-10"
 ---
 
-# Test Definitions — Sprint 1
+# Test Definitions — Sprint 2
 
 > TST ids are project-unique and never reused. Each TST names the REQ it checks in `**Validates:**`.
 > Validation tests derive from REQS acceptance criteria; verification tests from DESIGN; policy tests from DEC/design rules.
@@ -30,6 +30,7 @@ gse:
 - **Revisit when:** a security-sensitive module appears (auth/crypto), a new sub-domain is added, a HIGH quality gap is found, or the mode changes.
 - **CI:** all levels run in the Docker build (`TEST_CMD = npm run test:run`) — a failing test stops the deployment; unit + integration + policy run on every push.
 - **Level note (Inform):** E2E is under the 15% target and Policy over 5% this sprint (no UI tasks). The missing E2E weight is picked up by TST-024; deviation is intentional for a foundation sprint.
+- **Sprint 2 delta (Inform):** six integration TSTs are added — TST-025 (the expense-cap boundary, REQ-001 AC5) and TST-026..030 (the API error contract from REQ-006: the 400 malformed-body path with no input echoed, the 413 oversized path, the canonical 500, the bounded 4xx range guard, and the typed capacity sentinel). No pyramid change; the E2E level stays deferred (DEC-007) since sprint 2 has no UI and nothing to deploy.
 
 ## Unit Tests
 
@@ -76,6 +77,24 @@ gse:
 - **Validates:** REQ-005 (AC2) · **Given/When:** name "" and 61 chars · **Then:** rejected; 60 chars accepted
 - **Level:** unit
 
+> **Sprint-2 additions (TST-028..TST-031) — `unit`, not `integration`.** Each of these needs a fabricated error or a mocked dependency, because **no public request path can produce its Given**: `body-parser` only ever sets 4xx statuses, the API's own refusal is the typed `CapacityError` (400), a genuine throw carries no `status`, and FK/CHECK violations are prevented upstream by DES-003 validation. Written as black-box HTTP tests they would pass vacuously (TST-SPEC RVW-601/602/606). The seam is **DEC-014**: `server/app.ts` exports its error-handler middleware, and the persistence module is mocked with `vi.mock`.
+
+### TST-028 — A forced unexpected failure answers the canonical 500
+- **Validates:** REQ-006 (AC3) · **Given** the error handler receives a bare `Error` carrying no `status`, **When** it handles it, **Then** the response is `500 {"error":"internal error"}` and the body carries no stack, no SQL and no file path. **Forcing:** call the exported handler directly (DEC-014) — no HTTP round-trip.
+- **Level:** unit · **Implements:** DES-004, DEC-011, DEC-014
+
+### TST-029 — The 4xx passthrough is bounded (range guard)
+- **Validates:** DES-004 (range guard) — contributes to REQ-006 (AC3) · **Given** the error handler receives a fabricated error carrying the sentinel message `ZZLEAK` with `status: 503`, and separately one whose status is the string `"400"` or the number `399`, **When** it handles each, **Then** every response is the canonical `500 {"error":"internal error"}` and `ZZLEAK` appears nowhere in it — a 5xx-typed, non-integer or out-of-range error is never passed through (RVW-601, RVW-608)
+- **Level:** unit · **Implements:** DES-004 (range guard), DEC-011, DEC-014
+
+### TST-030 — A non-capacity throw from the write path is a 500, not a 400
+- **Validates:** DES-005 (typed sentinel) — contributes to REQ-006 (AC3) · **Given** `addExpense` is mocked (DEC-014) to throw a bare `Error("boom")`, **When** `POST /api/expenses` runs, **Then** the answer is the canonical `500`; **and Given** it throws the typed `CapacityError`, **Then** the answer is `400`. The discriminator is the error **type**, not the fact of throwing (RVW-602, RVW-608)
+- **Level:** unit · **Implements:** DES-005 (typed sentinel), DEC-012, DEC-014
+
+### TST-031 — The error log carries no request body (DES-004's logging clause)
+- **Validates:** DES-004 (minimal structured logging) — contributes to REQ-006 (AC4) · **Given** the error handler handles an error whose attached body contains the canary `ZZCANARY9f3` (as `body-parser` attaches `err.body`), **When** the logger is spied on, **Then** the logged record carries only `{timestamp, method, path, status, errorName}` and the canary appears nowhere in it (RVW-607)
+- **Level:** unit · **Implements:** DES-004 (logging clause), DEC-011, DEC-014
+
 ## Integration Tests
 
 ### TST-011 — Members API round-trip
@@ -109,6 +128,20 @@ gse:
 ### TST-022 — Expense API rejects invalid input and stores nothing
 - **Validates:** REQ-001 (AC2) · POST /api/expenses {amount_cents:0} → 400 {error}; then GET /api/expenses unchanged
 - **Level:** integration
+
+> **Sprint-2 additions (TST-025..TST-031).** Black-box HTTP tests stay `integration` here (TST-025/026/027); the tests that need a fault-injection seam are `unit` and live in the Unit Tests section (TST-028..031), because no public request path can produce their Given (TST-SPEC RVW-601/602/606). The seam is **DEC-014**.
+
+### TST-025 — Expense cap boundary: the 5,000th accepted, the 5,001st refused
+- **Validates:** REQ-001 (AC5) · **Given** 4,999 expenses are stored, **When** the 5,000th is submitted, **Then** it is accepted with `201` and the stored count becomes 5,000; **and Given** 5,000 stored, **When** a 5,001st is submitted, **Then** it is refused with `400 {error}` and the count stays 5,000. **Both ends are asserted** — a bound written off-by-one (`>=` instead of `>`) must fail this test rather than pass it (RVW-603).
+- **Level:** integration · **Implements:** DES-005, DEC-012
+
+### TST-026 — Malformed JSON body answers 400, with the fixed literal and no echoed input
+- **Validates:** REQ-006 (AC1, AC4) · **Given** a malformed JSON body containing the canary `ZZCANARY9f3`, **When** it is posted to an `/api` route, **Then** the response is exactly `400 {"error":"invalid JSON body"}` **and** the whole response body contains neither the canary nor any re-encoded form of it (raw, JSON-escaped or HTML-escaped) (RVW-604).
+- **Level:** integration · **Implements:** DES-004, DEC-011
+
+### TST-027 — Oversized body answers 413 with the fixed literal and no echoed input
+- **Validates:** REQ-006 (AC2, AC4) · **Given** a request body larger than the configured 100 KB limit containing the canary, **When** it is posted, **Then** the response is exactly `413 {"error":"request body too large"}` **and** AC4 holds on this path too — no canary, no stack, no SQL, no path. The fixed literal is what satisfies AC4 on this path (RVW-604).
+- **Level:** integration · **Implements:** DES-004, DEC-011
 
 ## E2E Tests
 
@@ -151,12 +184,12 @@ gse:
 
 | Requirement | Unit | Integration | E2E | Performance | Risk |
 |-------------|------|-------------|-----|-------------|------|
-| REQ-001 | TST-001, TST-002, TST-003 | TST-014, TST-015, TST-022 | — | — | high |
+| REQ-001 | TST-001, TST-002, TST-003 | TST-014, TST-015, TST-022, TST-025 | — | — | high |
 | REQ-002 | TST-004, TST-005, TST-006 | — | — | — | high |
 | REQ-003 | TST-007, TST-008, TST-009 | — | — | — | high |
 | REQ-004 | — | TST-016, TST-017 | TST-024 | — | high |
 | REQ-005 | TST-010 | TST-011, TST-012, TST-013 | — | — | medium |
-| REQ-006 | — | — (TST to add at /gse:tests) | — | — | high |
+| REQ-006 | TST-028, TST-029, TST-030, TST-031 | TST-026, TST-027 | — | — | high |
 | REQ-101 | — | — | TST-018 | — | medium |
 | REQ-102 | — | — | — | TST-023 | medium |
 
@@ -165,4 +198,5 @@ gse:
 - **Sprint 1 produced:** TST-001/002/010 (validation), TST-011/012 (members), TST-015 (expense storage at the DB layer), plus the policy suite TST-019/020/021. TST-003/004–009 (balances/settle-up) and TST-013/014/016–018/022–024 execute when their implementing tasks (TASK-004..009) are produced; TST-015's API form lands with TASK-004.
 - `testing.strategy: auto` → acceptance test first for tasks with acceptance criteria (TDD red→green).
 - TST-023 (REQ-102) is a `quality_gap` test closing the perf gap from the REQS quality checklist.
-- **Sprint-2 spine, wired at `/gse:design` (OQ-004):** two new obligations for `/gse:tests` — a TST for **REQ-006** (API error contract: malformed body → 400, oversized body → 413, forced internal failure → 500, safe body in all three) and a TST for **REQ-001 AC5** (the cap boundary: 5,000th accepted, 5,001st refused with 400, nothing stored). Both trace to TASK-004 (DES-004, DES-005).
+- **Sprint-2 spine (wired at `/gse:design`, OQ-004; TSTs derived at `/gse:tests`):** **TST-025..TST-031** now cover the two obligations. TST-025 pins the cap boundary (both ends); TST-026/027 are the black-box integration tests of the 400 and 413 paths; TST-028..031 are `unit` tests exercising the exported error handler and a mocked persistence module (DEC-014) — the canonical 500, the bounded range guard, the capacity-vs-generic discriminator, and the logging clause. All seven are implemented by TASK-004 under `atdd` (acceptance test first, run and seen failing, then the code); until then they are *declared but not implemented* and the deterministic TST-implementation check reports them as such.
+- **Pending realignment (RVW-610):** TST-007/TST-008 assert the *greedy* walk while REQ-003's capability (status `reviewed`) states the *exact* minimum — a live contradiction inherited from sprint 1. They execute only when TASK-006 is built; TASK-013 (sprint 3, DEC-008) realigns REQ-003, the design, TST-007/008 and TASK-006 together. Left visible here rather than latent.

@@ -6,7 +6,7 @@ gse:
   traces:
     derives_from: [TASK-004, TASK-005]
     implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-101, REQ-102]
-    tested_by: []
+    tested_by: [TST-025, TST-026, TST-027, TST-028, TST-029, TST-030, TST-031]
     decided_by: [DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-011, DEC-012]
   status: approved
   carried_from: 1
@@ -92,6 +92,7 @@ reachable by any anonymous client. It runs on the course server over platform TL
   - **The passthrough carries the status only, never the upstream message.** Each path returns a *fixed* generic message: malformed body → `400 {"error":"invalid JSON body"}`; oversized body → `413 {"error":"request body too large"}`; capacity → `400 {"error":"<safe capacity message>"}`; anything else → `500 {"error":"internal error"}`. Reason: `body-parser`'s parse error embeds a fragment of the offending input, so echoing `err.message` on the 400 path would reflect raw client bytes back into the response — a direct breach of REQ-006 AC4.
   - **The range guard is explicit:** pass through only when `Number.isInteger(status) && status >= 400 && status < 500`; otherwise fall to the canonical `500`. Without it the passthrough is *fail-open*: a truthy `err.status` on a future 5xx-typed error would leak its internal message, and a non-integer status would make `res.status(...)` throw *inside* the error handler (double fault).
   - **Logging is a minimal structured record:** `{timestamp, method, path, status, errorName}` — never the raw error object and never `err.body`. `body-parser` attaches the raw request body to parse errors, so the current `console.error(error)` writes up to 100 KB of attacker-supplied content per request; M6 forbids request-body logging, and the same path is a log-growth vector that DEC-005's row caps do not bound.
+  - **Verification seam (DEC-014):** no public request path can produce a 5xx-typed or out-of-range error, so the error-handler middleware is **exported** from `server/app.ts` and the tests that need a fabricated error invoke it directly (TST-028/029/031); the persistence module is mocked for TST-030. Without the seam those tests would pass vacuously — which is why they are `unit`, not `integration`.
 - **Rationale:** every client-visible failure path becomes explicit while the contract stays small enough to hold in one's head; the SPA renders the `{error}` message and has no use for a capacity-specific code.
 - **Trade-offs:** `400` conflates "you sent nonsense" with "the store is full" — distinguishable only by message; accepted deliberately (see DEC-011's excluded alternative).
 - **Implements:** REQ-006, REQ-001

@@ -11,7 +11,7 @@ goal: "Sprint 2 — write path and balances: the add-expense endpoint (enforcing
 tasks:
   - id: TASK-004
     order: 1
-    complexity: 2
+    complexity: 3
     branch: gse/sprint-02/feat/expenses-api
   - id: TASK-005
     order: 2
@@ -19,9 +19,9 @@ tasks:
     branch: gse/sprint-02/feat/balances
 
 budget:
-  total: 3
+  total: 4
   consumed: 0
-  remaining: 3
+  remaining: 4
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -31,16 +31,19 @@ workflow:
     - {activity: plan, completed_at: "2026-12-10T13:03:05Z", notes: "PLN-002; 3 advisor tickets accepted (TASK-013..015); sprint 2 split in two (Split A)"}
     - {activity: reqs, completed_at: "2026-12-10T13:23:57Z", notes: "REQ-001 modified (cap boundary, AC5); REQ-006 added (API error contract, new slug api-errors); REQ-003 demoted to reviewed pending TASK-013; 11 analyst findings routed (2 MEDIUM resolved, OQ-003..005 to DESIGN)"}
     - {activity: design, completed_at: "2026-12-10T13:49:01Z", notes: "OQ-003/004/005 resolved; DES-004 (413 + bounded 4xx passthrough) + DES-005 (atomic cap) with DEC-011/012; security pass RVW-501..507 (0 HIGH, 4 MEDIUM amended into the design, TASK-016 filed); design approved"}
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - {activity: preview, completed_at: "2026-12-10T13:58:37Z", notes: "static API + data preview (no UI surface); Step 1.5 variant Gate skipped silently, Step 2.5 UX pass skipped with Inform; error contract (400/413/500) and the 5,001st-expense refusal previewed as the test contract; approved"}
+    - {activity: tests, completed_at: "2026-12-10T14:02:53Z", notes: "strategy updated: TST-025..031 (7 new); STRATEGY pass skipped (no trigger), TST-SPEC pass fired (TST-023 quality_gap) -> RVW-601..610 (1 HIGH, 6 MEDIUM, 3 LOW) all resolved in-activity; DEC-014 test seam; reqs/design tested_by filled"}
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T13:49:01Z"
+  last_evaluated: "2026-12-10T14:02:53Z"
   scope_changes:
     - {timestamp: "2026-12-10T12:44:41Z", trigger: assess, description: "gap analysis — 0 new tasks; 4 backlog-hygiene defects flagged (TASK-004..009 traces.implements, TASK-010 artefact_type, RVW-218 anchor)", budget_impact: "0"}
     - {timestamp: "2026-12-10T13:03:05Z", trigger: advisor-tickets, description: "3 advisor tickets accepted into the sprint plan (TASK-013/014/015, 4 pts); sprint 2 split in two — TASK-004 (2 pts, absorbs TASK-014 + TASK-015) + TASK-005 (1 pt) now; TASK-013 (2 pts) + TASK-006 deferred to sprint 3", budget_impact: "+4"}
-  alerts: []
+    - {timestamp: "2026-12-10T13:55:24Z", trigger: tactical-replan, description: "TASK-004 re-estimated 2 -> 3 pts (atomic cap guard, typed capacity sentinel, busy_timeout, the DES-004 error-contract hardening and the REQ-006 TSTs); sprint 2 ACCEPTED OVER BUDGET -> 4/3 (Hard-guardrail option 3, DEC-013)", budget_impact: "+1"}
+  alerts: ["over-budget: sprint 2 planned at 4 pts against budget_per_sprint 3 (DEC-013, accepted by the user at the /gse:design close)"]
 
 risks:
   - "Runway: the backlog grew from the course's declared 9 pts to ~14 pts (3 advisor tickets + 4 pts `could` tech debt), i.e. ~5 sprints at 3 pts/sprint. Decide at sprint-4 planning whether the course allows the extra sprints, or trim/defer TASK-010..012 (4 pts)."
@@ -49,4 +52,4 @@ risks:
   - "TASK-008 (UI) and TASK-009 (README) have no REQ-side reference at all (no REQ traces to them) — the UI's requirement trace must be established at the sprint-4 REQS."
 
 created: "2026-12-10T13:03:05Z"
-updated: "2026-12-10T13:49:01Z"
+updated: "2026-12-10T14:02:53Z"

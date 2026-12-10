@@ -550,9 +550,222 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-10T13:49:01Z"
     sprint: 2
     summarized: false
+  # --- /gse:go after recovery check (sprint 2) — coach invocation, Step 2.8 ---
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "Second low-ceremony signal (the guardrail-override reason prompt was dismissed, so DEC-013 records 'not supplied') alongside the earlier abstract-first-vs-quick-preamble choice; still below the 3-signal threshold, and the profile remains actively engaged."
+    evidence: "profile_drift_signals: {} (empty); learning_preambles[0].response: accepted-quick; DEC-013 reason 'not supplied'"
+    severity: low
+    timestamp: "2026-12-10T13:55:24Z"
+    closed_at: "2026-12-10T13:55:24Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:go after recovery check"
+    decision: advise
+    observation: "The over-budget envelope accepted at the DESIGN close is not reflected in the plan: budget.total reads 3 and TASK-004 reads 2 pts while the accepted envelope is 4/3 with TASK-004 at ~3 pts. Until the tactical replan is written, the coherence budget check and the health complexity_budget dimension compute against stale numbers and the accepted over-run stays invisible."
+    evidence: "plan.yaml budget {total: 3, consumed: 0, remaining: 3}; plan.yaml/backlog.yaml TASK-004 complexity: 2; Hard-guardrail override (accept 4/3) chosen at /gse:design close"
+    severity: medium
+    timestamp: "2026-12-10T13:55:24Z"
+    closed_at: "2026-12-10T13:55:24Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "Flow is canonical — collect -> assess -> plan -> reqs -> design -> preview, nothing skipped or re-run; the sprint-1 DELIVER-finalize watch item has no recurrence. The plan.yaml-vs-decision integrity gap is reported on sprint_velocity to avoid duplication."
+    evidence: "workflow.completed: [collect, assess, plan, reqs, design]; skipped: []; active: preview"
+    severity: low
+    timestamp: "2026-12-10T13:55:24Z"
+    closed_at: "2026-12-10T13:55:24Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No trend possible (n=1; needs >= 3 sprints of review archives). Single-sprint signals remain healthy."
+    evidence: "review archives: sprint 1 only; health.score 8.5; review_findings_open: 1"
+    severity: low
+    timestamp: "2026-12-10T13:55:24Z"
+    closed_at: "2026-12-10T13:55:24Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No streak concern — P16 counters at rest; the DESIGN Gate was actively dispositioned (a non-default Hard-guardrail option was chosen rather than the default)."
+    evidence: "consecutive_acceptances: 0; pushback_dismissed: 0"
+    severity: low
+    timestamp: "2026-12-10T13:55:24Z"
+    closed_at: "2026-12-10T13:55:24Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    decision: advise
+    observation: "The Hard-guardrail Override accepted at the DESIGN close is being recorded without its required one-sentence justification — the reason prompt was dismissed, so DEC-013 reads 'not supplied'. The justification is the auditable part of a sanctioned deviation (consumed by /gse:compound Axe 2 and /gse:audit). The missing TESTS target in the Open Questions enum is already advised at the reqs/design closes and carried to COMPOUND, so it is not repeated."
+    evidence: "guardrail Override (budget 3 -> 4) at /gse:design close, reason prompt dismissed; decisions.md DEC-013 written with reason 'not supplied'"
+    severity: low
+    timestamp: "2026-12-10T13:55:24Z"
+    closed_at: "2026-12-10T13:55:24Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No cadence drift — sessions_without_progress 1 (below the 2-stall trigger); the forward runway concern (~14 pts against ~3 pts/sprint) was advised at sprint promotion and stays carried."
+    evidence: "budget_per_sprint 3; sprint-2 span 12:35:30Z -> 13:49:01Z; sessions_without_progress 1"
+    severity: low
+    timestamp: "2026-12-10T13:55:24Z"
+    closed_at: "2026-12-10T13:55:24Z"
+    sprint: 2
+    summarized: false
+  # --- /gse:preview closure (sprint 2) — coach invocation ---
+  - axis: workflow_health
+    moment: "activity_close:/gse:preview"
+    decision: advise
+    observation: "The sprint-2 flow is clean, but a documentation commit the sprint plan itself depends on dangles outside the integration path: main's docs/plan.md still shows the pre-split labelling that plan.yaml risks[] flags, while the commit that fixes it sits unmerged on an ad-hoc branch tracked by no TASK, DEC or workflow entry — and that branch is already stale (T4 at 2 pts, DEC-013 absent)."
+    evidence: "gse/sprint-02/docs/plan-refresh = 48d323d (unmerged); main/docs/plan.md still reads 'Sprint 3 — Product'; plan.yaml risks[2] records the same; branch version says T4 'raised from 1 pt to 2 pts' vs TASK-004 = 3 pts and budget.total = 4; 7 local branches (P11 Soft threshold >5), 4 merged leftovers"
+    severity: medium
+    timestamp: "2026-12-10T13:58:37Z"
+    closed_at: "2026-12-10T13:58:37Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:preview"
+    decision: advise
+    observation: "Third low-ceremony signal on the same dimension, so the threshold the earlier entries said was not yet reached is now reached, and the direction is consistent rather than scattered: the preview's Inform-tier list was accepted as-is, on top of the 'quick' preamble over the abstract-first default and the dismissed guardrail-override reason prompt."
+    evidence: "preferred_verbosity: normal; decision_involvement: collaborative; abstraction_capability: abstract-first; signal 1 learning_preambles[0].response accepted-quick; signal 2 DEC-013 reason 'not supplied'; signal 3 preview.md Inform-tier accepted as-is; profile_drift_signals: {} still empty"
+    severity: low
+    timestamp: "2026-12-10T13:58:37Z"
+    closed_at: "2026-12-10T13:58:37Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:preview"
+    decision: skip
+    observation: "No new signal, and the /gse:go advise is resolved: the accepted 4/3 envelope is now written where the coherence and health checks read it (budget.total 4, TASK-004 3 pts, tactical-replan scope_changes entry, over-budget alert), so the sprint no longer computes against stale numbers. Consumption 0/4 with production ahead is the deliberate DEC-013 choice."
+    evidence: "plan.yaml budget {total: 4, consumed: 0, remaining: 4}; TASK-004 complexity 3; scope_changes[2] trigger tactical-replan"
+    severity: low
+    timestamp: "2026-12-10T13:58:37Z"
+    closed_at: "2026-12-10T13:58:37Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:preview"
+    decision: skip
+    observation: "No trend possible (n=1 sprint of review archives; needs >= 3). preview.md is a static contract-level artefact with no UX surface, so it adds no new quality measurement this sprint."
+    evidence: "review archives: sprint 1 only; health.score 8.5; review_findings_open: 1; preview_variant: static"
+    severity: low
+    timestamp: "2026-12-10T13:58:37Z"
+    closed_at: "2026-12-10T13:58:37Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:preview"
+    decision: skip
+    observation: "No streak concern — both P16 counters at rest (0/0, far below the intermediate threshold of 5); the preview closed through an explicit approval Gate, and the single blanket acceptance is counted on profile_calibration rather than here."
+    evidence: "consecutive_acceptances: 0; pushback_dismissed: 0; preview.md status approved"
+    severity: low
+    timestamp: "2026-12-10T13:58:37Z"
+    closed_at: "2026-12-10T13:58:37Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:preview"
+    decision: skip
+    observation: "No new methodology deviation. The preview's two skips are its sanctioned paths (Step 1.5 variant Gate silent; Step 2.5 UX pass with Inform), matching sprint 1; the Hard-guardrail Override is sanctioned by DEC-013 and its missing reason was advised at /gse:go; the resolves_in TESTS-target gap has its two advised manifestations and stays carried; the dangling refresh branch is reported on workflow_health."
+    evidence: "preview.md Variant + UX Notes; workflow.skipped: []; DEC-013 present"
+    severity: low
+    timestamp: "2026-12-10T13:58:37Z"
+    closed_at: "2026-12-10T13:58:37Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:preview"
+    decision: skip
+    observation: "No cadence drift: sessions_without_progress 1 (below the 2-stall trigger); ~1h23 on six planning/design/preview activities with no production yet, consistent with the 1 pt ~= 1h anchor. The longer session the 4-pt envelope may require is the deliberate DEC-013 choice."
+    evidence: "sessions_without_progress 1; sprint-2 span 12:35:30Z -> 13:58:37Z; budget_per_sprint 3 vs accepted 4"
+    severity: low
+    timestamp: "2026-12-10T13:58:37Z"
+    closed_at: "2026-12-10T13:58:37Z"
+    sprint: 2
+    summarized: false
+  # --- /gse:tests closure (sprint 2) — coach invocation ---
+  - axis: profile_calibration
+    moment: "activity_close:/gse:tests"
+    decision: skip
+    observation: "No new independent signal, and the third-signal offer made at the preview close is still pending an answer — re-raising it now would be repetition. TESTS produced activity-driven dispositions only (the test-strategist pass resolving its own output; DEC-014 decided by the agent)."
+    evidence: "profile_drift_signals: {} (empty); signal 3 offered 2026-12-10T13:58:37Z and not yet answered; DEC-014 Decided by: agent; RVW-601..610 resolved in-activity"
+    severity: low
+    timestamp: "2026-12-10T14:02:53Z"
+    closed_at: "2026-12-10T14:02:53Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:tests"
+    decision: advise
+    observation: "Material change since the DESIGN-close advise: TASK-004's verification surface is now concretely specified and is heavier than the 3-pt re-estimate assumed — all seven new TSTs are bound to TASK-004, four of them `unit` under DEC-014 requiring an additive server/app.ts export plus a vi.mock'ed persistence module, on top of the endpoint, the atomic cap and DES-004's three hardening clauses. With the sprint at 4/3 and 0/4 consumed, TASK-005 (balances, 1 pt) is the likely slip if the atdd red->green reveals further scope at PRODUCE."
+    evidence: "plan budget {total: 4, consumed: 0}; TASK-004 complexity 3; test-strategy.md 'All seven are implemented by TASK-004'; DEC-014"
+    severity: low
+    timestamp: "2026-12-10T14:02:53Z"
+    closed_at: "2026-12-10T14:02:53Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:tests"
+    decision: skip
+    observation: "Flow is canonical — collect -> assess -> plan -> reqs -> design -> preview -> tests, nothing skipped or re-run; the STRATEGY pass was conditionally skipped (no trigger) and the TST-SPEC pass fired on TST-023's quality_gap flag, both sanctioned paths. The dangling docs/plan-refresh branch stays carried, not repeated."
+    evidence: "workflow.completed [collect, assess, plan, reqs, design, preview, tests]; active: produce; skipped: []"
+    severity: low
+    timestamp: "2026-12-10T14:02:53Z"
+    closed_at: "2026-12-10T14:02:53Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:tests"
+    decision: skip
+    observation: "No trend possible (n=1; needs >= 3). Single-sprint signal for the ledger: the TST-SPEC pass returned 1 HIGH / 6 MEDIUM / 3 LOW, the HIGH being a falsifiability defect — a test that would have passed vacuously and reported coverage it did not have."
+    evidence: "review archives: sprint 1 only; RVW-601 [HIGH]; RVW-602/RVW-606 same class; health.score 8.5"
+    severity: low
+    timestamp: "2026-12-10T14:02:53Z"
+    closed_at: "2026-12-10T14:02:53Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:tests"
+    decision: skip
+    observation: "No streak concern — both P16 counters at rest. TESTS ran no user Gate: the TST-SPEC findings were resolved in-activity and DEC-014 was decided by the agent, so there is no acceptance run to weigh."
+    evidence: "consecutive_acceptances: 0; pushback_dismissed: 0"
+    severity: low
+    timestamp: "2026-12-10T14:02:53Z"
+    closed_at: "2026-12-10T14:02:53Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:tests"
+    decision: skip
+    observation: "No new manifestation; the two carried items stay carried and are not re-raised. The journal holds one methodology-deviation DEC per sprint (DEC-007, DEC-013), and DEC-014 is Type: architectural, not a deviation."
+    evidence: "decisions.md methodology-deviation entries [DEC-007, DEC-013]; DEC-014 Type: architectural; resolves_in workaround documented in reqs.md"
+    severity: low
+    timestamp: "2026-12-10T14:02:53Z"
+    closed_at: "2026-12-10T14:02:53Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:tests"
+    decision: skip
+    observation: "No cadence drift — sessions_without_progress 1 (below the 2-stall trigger); sprint-2 span ~1h27 across seven planning/design/preview/tests activities with production ahead, consistent with the 1 pt ~= 1h anchor. The runway concern stays carried from sprint promotion."
+    evidence: "sessions_without_progress 1; budget_per_sprint 3 vs accepted 4; sprint-2 span 12:35:30Z -> 14:02:53Z"
+    severity: low
+    timestamp: "2026-12-10T14:02:53Z"
+    closed_at: "2026-12-10T14:02:53Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:design"                  # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T13:49:01Z"            # ISO 8601 timestamp
+last_activity: "/gse:tests"                   # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T14:02:53Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -561,6 +774,8 @@ activity_history:                      # list of { activity, completed_at, sprin
   - {activity: /gse:plan, completed_at: "2026-12-10T13:03:05Z", sprint: 2, notes: "PLN-002 active; TASK-004 (2 pts) + TASK-005 (1 pt) planned; 3 advisor tickets accepted (TASK-013..015); sprint 2 split in two — TASK-013/TASK-006 deferred to sprint 3"}
   - {activity: /gse:reqs, completed_at: "2026-12-10T13:23:57Z", sprint: 2, notes: "REQ-001 modified (cap boundary, AC5), REQ-006 added (api-errors, 4 ACs), REQ-003 -> reviewed pending TASK-013; requirements-analyst pass cleared (RVW-401..411: 0 HIGH, 2 MEDIUM resolved, 3 OQs to DESIGN)"}
   - {activity: /gse:design, completed_at: "2026-12-10T13:49:01Z", sprint: 2, notes: "OQ-003/004/005 resolved; DES-004 + DES-005 (DEC-011/012); security pass RVW-501..507 (0 HIGH, 4 MEDIUM amended into DES-004/005, 2 LOW to Security Notes, TASK-016 filed); REQ-006 spine wired into design.md + test-strategy.md; design approved"}
+  - {activity: /gse:preview, completed_at: "2026-12-10T13:58:37Z", sprint: 2, notes: "static API + data preview (no UI surface); variant Gate skipped silently, UX pass skipped (Inform note); error contract + cap refusal previewed as the literal test contract; approved"}
+  - {activity: /gse:tests, completed_at: "2026-12-10T14:02:53Z", sprint: 2, notes: "TST-025..031 added (7); TST-SPEC pass fired -> RVW-601..610 (1 HIGH blocking, 6 MEDIUM, 3 LOW) all resolved: TST-029/030/031 re-levelled to unit with the DEC-014 seam, TST-025 both-ends boundary, TST-026/027 canary, traces wired"}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 1           # no TASK status transition since the PLAN snapshot (TASK-016 was added, which is not a status change)

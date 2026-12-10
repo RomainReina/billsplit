@@ -113,7 +113,7 @@ items:
     artefact_type: code
     sprint: 2
     priority: must
-    complexity: 2
+    complexity: 3
     traces:
       implements: [REQ-001, REQ-005, REQ-006]
       derives_from: [INT-001, RVW-218, RVW-210, RVW-213, DEC-009, DEC-010]

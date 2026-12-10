@@ -280,3 +280,58 @@
   - impacts: [DES-002, DES-005, TASK-004]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-013 — Sprint 2 proceeds over its 3-point budget (Hard-guardrail override)
+
+- **Sprint:** 2
+- **Type:** methodology-deviation
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan --tactical (decision taken at the /gse:design close)
+- **Branch:** gse/sprint-02/integration
+- **Decision:** Sprint 2 runs over budget — **4 points planned against `complexity.budget_per_sprint: 3`**. TASK-004 is re-estimated 2 → 3 pts (plan.yaml and backlog.yaml updated); TASK-005 stays at 1 pt.
+- **Guardrail named (spec §9.1):** `/gse:plan` Strategic Step 4 — "Sprint is over budget" Hard guardrail, **option 3 "Accept over-budget (increases defect risk, review will flag it)"**.
+- **Context:** DESIGN resolved OQ-005 toward an atomic cap guard, and the Step 5.5 security pass amended four MEDIUM findings into DES-004/DES-005 — fixed message per failure path, a bounded `[400,500)` status guard, minimal structured logging, a typed capacity sentinel, and `PRAGMA busy_timeout`. Every amendment lands in TASK-004, which also carries the add-expense endpoint and the REQ-006 tests. The coach flagged the estimate drift at the REQS and DESIGN closes (severity medium).
+- **Options considered:** accept over budget (chosen) · re-split TASK-004 and defer TASK-005 (balances) to sprint 3 · keep TASK-004 at 2 pts and measure at PRODUCE
+- **Chosen:** accept over budget (4/3)
+- **Reason (user):** *not supplied* — the user dismissed the reason prompt presented at the /gse:design close. Recorded here as absent rather than invented, per P15 state integrity. The deviation stays visible in `/gse:status`, the dashboard and the DELIVER release notes; the field can be amended at any time if the user supplies a rationale.
+- **Excluded alternative:** re-splitting TASK-004 again — excluded because REQ-006 (the API error contract) is a `must` requirement of sprint 2 and is indivisible from the endpoint it belongs to, so deferring balances would not reduce TASK-004's cost.
+- **Rationale (agent-observed context, explicitly *not* a user statement):** the corrective scope is indivisible from a must requirement of this sprint, and the 3-point budget is a config default rather than an external constraint.
+- **Consequence horizon:**
+  - **Now:** a 4-point sprint against a 3-point policy; review load is likely to rise — sprint 1 produced 27 findings on 3 points.
+  - **3 months:** sprint 3 faces the same ceiling (TASK-005 + TASK-013 + TASK-006 = 4 pts); the runway issue compounds rather than resolves.
+  - **1 year:** not applicable (demo lifetime, DEC-004).
+- **Reversibility:** Medium cost
+- **Review trigger:** at sprint-3 planning; and at `/gse:review` — a rising finding count is the signal that this trade was mispriced.
+- **Traces:**
+  - derives_from: [OQ-005, RVW-501, RVW-502, RVW-503, RVW-505, DEC-012]
+  - impacts: [PLN-002, TASK-004]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-014 — A test seam for the error contract (exported handler + mocked persistence)
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Inform
+- **Date:** 2026-12-10
+- **Activity:** /gse:tests (TST-SPEC pass, RVW-601/602/606)
+- **Branch:** gse/sprint-02/integration
+- **Decision:** `server/app.ts` exports its error-handler middleware, and the sprint-2 error tests that no black-box request can reach are written as `unit` tests against that export (TST-028/029/031) or against a `vi.mock`ed persistence module (TST-030).
+- **Context:** the TST-SPEC pass found TST-029 — and TST-030 — not testable as specified: no public request path yields a 5xx-typed or out-of-range error, because `body-parser` sets only 4xx statuses, the API's own refusal is the typed `CapacityError` (400), a genuine throw carries no `status` at all, and FK/CHECK violations are prevented upstream by DES-003. Written as integration tests they would have evaluated an assertion against an error that never enters the branch under test — passing vacuously.
+- **Options considered:** export the handler and unit-test it (chosen) · add a test-only fault-injection route gated on `NODE_ENV === "test"` · drop the two tests and accept the guard untested
+- **Chosen:** export the handler; unit tests with fabricated errors + a mocked persistence module
+- **Excluded alternative:** a test-only injection route — excluded because it adds a production code path reachable wherever `NODE_ENV` is misconfigured, purely to serve tests; an export is additive and changes no runtime behaviour.
+- **Rationale:** the bounded passthrough (RVW-501/502) and the typed sentinel (RVW-505) are the security-relevant half of this sprint's contract. A test that cannot fail is worse than no test: it reports coverage that does not exist.
+- **Consequence horizon:**
+  - **Now:** one additive export and four unit tests; no production behaviour changes.
+  - **3 months:** the error contract has falsifiable tests, so refactoring the handler breaks them loudly instead of silently.
+  - **1 year:** not applicable (demo lifetime, DEC-004).
+- **Reversibility:** Low cost
+- **Review trigger:** if the error handler is extracted into its own module — the export then becomes its natural interface.
+- **Traces:**
+  - derives_from: [RVW-601, RVW-602, RVW-606, DES-004, DES-005]
+  - impacts: [TST-028, TST-029, TST-030, TST-031, TASK-004]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** agent
