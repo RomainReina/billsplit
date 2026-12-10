@@ -164,3 +164,119 @@
   - impacts: [TST-018, TST-024]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-008 — Advisor ticket #1 (settle-up exact minimum) accepted into sprint 2
+
+- **Sprint:** 2
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Branch:** gse/sprint-02/integration
+- **Decision:** Advisor ticket #1 is accepted into sprint 2 as TASK-013: the settle-up rule is re-taken as a fresh Gate decision, the counterexample is added as an acceptance example, and REQ-003, the sprint-2 design, TST-007/008, TASK-006 and intent.md are aligned before settle-up is built.
+- **Context:** DEC-006 (accepted during sprint-1 FIX, decided by *agent*) requires the exact minimum number of transfers, but the seeded sprint-2 design, test-strategy and backlog still describe greedy — so TASK-006 could ship greedy with all tests green. The exact method is exponential in the number of non-zero balances and was never checked against REQ-102 (300 ms p95, 50-member cap).
+- **Options considered:** accept into this sprint · keep in the pool · decline
+- **Chosen:** accept into this sprint
+- **Excluded alternative:** keep in the pool — excluded because TASK-006 is built in sprint 2, so the divergence would reach the implementation before the documents are fixed.
+- **Rationale:** the ticket identifies a live contradiction affecting a task in this very sprint, and the cost of the chosen rule must be bounded before the code is written.
+- **Reversibility:** Medium cost
+- **Review trigger:** when the re-taken settle-up rule is recorded (TASK-013 / REQ-003).
+- **Traces:**
+  - derives_from: [TASK-013, RVW-211]
+  - impacts: [REQ-003, REQ-102, TASK-006]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-009 — Advisor ticket #2 (5,000-expense cap) accepted into sprint 2
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Branch:** gse/sprint-02/integration
+- **Decision:** Advisor ticket #2 is accepted into sprint 2 as TASK-014: the 5,000-expense cap is enforced on the write path with a boundary test, and RVW-210 / DEC-005 are marked *partially fixed* until that test proves the cap.
+- **Context:** `MAX_EXPENSES = 5_000` is declared and unused; `addExpense` stored 5,001 expenses. DEC-005 justifies the open, unauthenticated API *because* the row caps exist, and `review.md` marks RVW-210 fixed without a test.
+- **Options considered:** accept into this sprint · keep in the pool · decline
+- **Chosen:** accept into this sprint
+- **Excluded alternative:** keep in the pool — excluded because `POST /api/expenses` ships in sprint 2, at which point the unenforced cap becomes reachable by any anonymous client while the decision journal claims the risk is covered.
+- **Rationale:** the cap is the load-bearing mitigation of DEC-005; enforcing it now keeps the decision honest.
+- **Reversibility:** Low cost
+- **Review trigger:** if the member or expense caps are raised.
+- **Traces:**
+  - derives_from: [TASK-014, RVW-210]
+  - impacts: [DEC-005, REQ-001]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-010 — Advisor ticket #3 (error contract) accepted into sprint 2
+
+- **Sprint:** 2
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Branch:** gse/sprint-02/integration
+- **Decision:** Advisor ticket #3 is accepted into sprint 2 as TASK-015: the error handler passes through errors that already carry a 4xx status (400 malformed JSON, 413 oversized body), a genuine unexpected failure still returns 500, and all three paths are covered by API tests.
+- **Context:** the error handler answers every failure with `500 {"error":"internal error"}`; a malformed body and a 200 KB body both returned 500 on `main`. DES-003 promises `400 {error}` for known input failures, and no test covers the error contract — so RVW-213 was marked fixed without evidence.
+- **Options considered:** accept into this sprint · keep in the pool · decline
+- **Chosen:** accept into this sprint
+- **Excluded alternative:** keep in the pool — excluded because sprint 2 ships the expense form, whose client-side mistakes would surface to the user as apparent server crashes.
+- **Rationale:** the contract is already designed (DES-003); the gap is implementation plus the missing test, both cheapest to close while the endpoint is being written.
+- **Reversibility:** Low cost
+- **Review trigger:** none.
+- **Traces:**
+  - derives_from: [TASK-015, RVW-213]
+  - impacts: [DES-003, REQ-001]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-011 — DES-003's error contract gains a 413 path; the capacity refusal stays 400
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-02/integration
+- **Decision:** The uniform API error contract (DES-003, extended by DES-004) covers three paths: a known, safe client-visible refusal → 400 `{error}`; an oversized request body → 413 `{error}`; any unexpected failure → 500 `{"error":"internal error"}`. A bounded-cap refusal (the 5,001st expense) is a *known refusal* and therefore returns 400, not a new semantic branch.
+- **Context:** OQ-003, raised from the sprint-2 REQS pass (RVW-404, RVW-408). REQ-006 AC2 introduces 413, which DES-003 did not name; and REQ-001 AC5 refuses over-capacity writes, which the security-analyst pass flagged as semantically looser than REQ-006's "honest status code" rationale.
+- **Options considered:** add 413 + keep the capacity refusal at 400 · add 413 + give the capacity refusal its own code (409 Conflict / 422 / 507) · keep a two-path contract and express capacity failure as 500
+- **Chosen:** add 413; capacity refusal stays 400
+- **Excluded alternative:** a dedicated 409 Conflict for the capacity refusal — excluded because DES-003's contract is deliberately two-valued (known client-visible refusal vs unexpected failure); a third semantic branch for one call site buys precision the SPA cannot use, since it renders the `{error}` message regardless of code.
+- **Rationale:** every failure path stays explicit, and a client mistake can never be reported as 500 — the property REQ-006 exists to guarantee.
+- **Consequence horizon:**
+  - **Now:** the error handler passes through any error that already carries a 4xx status (400 malformed JSON, 413 too large); the SPA shows a useful message instead of an apparent crash.
+  - **3 months:** one contract, three branches, no drift between design, tests and code.
+  - **1 year:** not applicable (demo lifetime, DEC-004).
+- **Reversibility:** Low cost
+- **Review trigger:** if a client needs to distinguish capacity exhaustion from malformed input programmatically.
+- **Traces:**
+  - derives_from: [OQ-003, REQ-006, RVW-404, RVW-408]
+  - impacts: [DES-003, DES-004, REQ-001, REQ-006]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-012 — The expense cap is enforced atomically with the insert
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-02/integration
+- **Decision:** The 5,000-expense cap is enforced by counting and inserting inside a single write transaction (`BEGIN IMMEDIATE` … `COMMIT`) in `server/db.ts`, so the store can never exceed the cap even if two appends arrive concurrently.
+- **Context:** OQ-005, raised from the sprint-2 REQS pass (RVW-410): REQ-001 AC5 promises "nothing is stored" beyond the cap while REQ-004 AC3 promises two near-simultaneous appends both succeed. A non-atomic count-then-insert satisfies neither under concurrency. Advisor ticket #2 (DEC-009) exists precisely because the cap was declared but never enforced.
+- **Options considered:** count + insert in one transaction · document the current single-process/synchronous assumption with a review trigger · accept a bounded overshoot (relax REQ-001 AC5)
+- **Chosen:** count + insert in one transaction
+- **Excluded alternative:** relying on the current synchrony — excluded because the guarantee would be implicit: `DatabaseSync` is synchronous and the handler has no `await` between the two steps *today*, so the first async DB change or second writer on the same SQLite file would silently break AC5.
+- **Rationale:** converts an accidental property into a stated one for a few lines of code, and keeps both acceptance criteria true by construction.
+- **Consequence horizon:**
+  - **Now:** a negligible serialization on the single write path; the cap holds exactly.
+  - **3 months:** the guard survives an async DB API or a second writer.
+  - **1 year:** not applicable (demo lifetime, DEC-004).
+- **Reversibility:** Low cost
+- **Review trigger:** if the write path moves off the single-process synchronous model, or the caps are raised.
+- **Traces:**
+  - derives_from: [OQ-005, REQ-001, RVW-410]
+  - impacts: [DES-002, DES-005, TASK-004]
+- **Status:** accepted
+- **Decided by:** user

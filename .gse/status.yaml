@@ -3,12 +3,12 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                  # stamped by /gse:hug from VERSION registry at project init
-current_sprint: 1                      # PLAN promoted sprint 1 at 2026-12-10T10:18:49Z
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 (sprint delivered → capitalisation)
+current_sprint: 2                      # PLAN promoted sprint 2 at 2026-12-10T13:03:05Z
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 (new sprint → discovery/planning)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-10-1134.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -56,7 +56,19 @@ activity_start_sha: ""                 # HEAD SHA at the start of the current cr
 # Each entry records a preamble offered by the coach and the user's response.
 # Used to respect `not-interested` (permanent suppress) and `not-now` (activity-scoped).
 # Persists across /gse:pause / /gse:resume.
-learning_preambles: []                 # list of { topic, offered_at, sprint, response, lrn_ref, timestamp }
+learning_preambles:                    # list of { topic, offered_at, sprint, response, lrn_ref, timestamp }
+  - topic: "context-grounding"
+    offered_at: "2026-12-10T12:35:30Z"
+    sprint: 2
+    response: accepted-quick           # accepted-quick | accepted-deep | not-now | not-interested
+    lrn_ref: LRN-001
+    timestamp: "2026-12-10T12:35:30Z"
+  - topic: "acceptance-criteria-as-falsification-instruments"
+    offered_at: "2026-12-10T13:34:20Z"
+    sprint: 2
+    response: not-interested           # permanent topic-level suppress (user's choice at /gse:design start)
+    lrn_ref: null
+    timestamp: "2026-12-10T13:34:20Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -153,28 +165,406 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-10T09:43:36Z"
     sprint: 0
     summarized: false
+  # --- /gse:collect closure (sprint 2 opening sequence) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_start:/gse:collect"
+    decision: propose
+    observation: "Explicit learning goal 'AI-assisted engineering' (cap 0/3); topic proposed: context grounding — why re-inventorying at each sprint start keeps the agent's decisions anchored to the real code."
+    evidence: "profile.yaml → learning_goals: [AI-assisted engineering]; status.yaml → learning_preambles: [] ; docs/learning/: absent; sprint-1 compound.md Axe-3 LEARN item not persisted"
+    severity: low
+    timestamp: "2026-12-10T12:35:30Z"
+    closed_at: "2026-12-10T12:35:30Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No calibration signal — profile created today, one sprint of interaction; declared dimensions never contradicted."
+    evidence: "profile.yaml created/updated 2026-12-10; profile_drift_signals: {} (empty)"
+    severity: low
+    timestamp: "2026-12-10T12:35:30Z"
+    closed_at: "2026-12-10T12:35:30Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:collect"
+    decision: advise
+    observation: "Sprint 1 consumed exactly its budget (3/3 pts). Pool holds 10 pts against a 3-pt/sprint policy — the binding constraint for sprint 2 is the budget, not the observed pace."
+    evidence: "plan.yaml budget 3/3; pool TASK-004..009 (6 pts, must/should) + TASK-010..012 (4 pts, could); config complexity.budget_per_sprint: 3"
+    severity: medium
+    timestamp: "2026-12-10T12:35:30Z"
+    closed_at: "2026-12-10T12:35:30Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:collect"
+    decision: advise
+    observation: "PLN-001 was never finalised: DELIVER closed the sprint but `deliver` was left in workflow.active instead of workflow.completed — plan.yaml and status.yaml.activity_history disagreed about the same event."
+    evidence: "plan.yaml → status: completed, workflow.active: deliver, workflow.completed ends at `fix`; activity_history records /gse:deliver at 2026-12-10T11:25:00Z"
+    severity: medium
+    timestamp: "2026-12-10T12:35:30Z"
+    closed_at: "2026-12-10T12:35:30Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No trend possible (n=1; needs >= 3 sprints). Single-sprint signals healthy: 19/19 tests green, health 6.3 -> 7.9 -> 8.5."
+    evidence: "review.md 27 findings (3 HIGH/12 MEDIUM/12 LOW); review_findings_open: 1; test-reports pass_rate 100"
+    severity: low
+    timestamp: "2026-12-10T12:35:30Z"
+    closed_at: "2026-12-10T12:35:30Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No engagement signal — acceptance counter at rest; sprint 1 shows active involvement (OQ resolved, DEC-003..007, security H1/H2 accepted by decision)."
+    evidence: "consecutive_acceptances: 0; pushback_dismissed: 0"
+    severity: low
+    timestamp: "2026-12-10T12:35:30Z"
+    closed_at: "2026-12-10T12:35:30Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No deviation — sprint 1 ran the full LC01->LC03 sequence; `fix` was dynamically inserted (sanctioned) and PREVIEW's UX pass was content-forced skipped (no UI)."
+    evidence: "plan.yaml workflow.skipped: []; activity_history: 13 entries, no gaps"
+    severity: low
+    timestamp: "2026-12-10T12:35:30Z"
+    closed_at: "2026-12-10T12:35:30Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No sustainability signal — sprint 1 delivered exactly the configured budget in a single ~1h45 session."
+    evidence: "budget 3/3; activity_history 09:45:57Z -> 11:32:00Z"
+    severity: low
+    timestamp: "2026-12-10T12:35:30Z"
+    closed_at: "2026-12-10T12:35:30Z"
+    sprint: 2
+    summarized: false
+  # --- /gse:assess closure (sprint 2 opening sequence) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_start:/gse:assess"
+    decision: skip
+    observation: "No proposal — per-phase cap already spent (context-grounding preamble emitted at /gse:collect in the same LC01 opening phase)."
+    evidence: "learning_preambles: 1 entry (sprint 2, accepted-quick); phase budget 1/1; sprint budget 1/3"
+    severity: low
+    timestamp: "2026-12-10T12:44:41Z"
+    closed_at: "2026-12-10T12:44:41Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:assess"
+    decision: advise
+    observation: "ASSESS surfaced a backlog traceability-hygiene cluster that will corrupt P6 REQ->TASK tracing if PRODUCE starts before PLAN fixes it: one-directional REQ<->TASK links, an out-of-enum artefact_type, and a mismatched review-deferral trace."
+    evidence: "TASK-004..009 traces.implements: []; TASK-010 artefact_type: refactor; RVW-218 deferral not linked on TASK-004; starter items entity still present"
+    severity: medium
+    timestamp: "2026-12-10T12:44:41Z"
+    closed_at: "2026-12-10T12:44:41Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No new signal — ASSESS created 0 tasks, so the budget-vs-pool picture is unchanged from the medium advise given at /gse:collect."
+    evidence: "0 tasks created; pool 10 pts; docs/plan.md sprint-2 slice = T4-T6 = 3 pts"
+    severity: low
+    timestamp: "2026-12-10T12:44:41Z"
+    closed_at: "2026-12-10T12:44:41Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No drift — one sprint of interaction; single soft signal (abstract-first profile vs 'quick' preamble choice) below the 3-signal threshold."
+    evidence: "profile_drift_signals: {} (empty)"
+    severity: low
+    timestamp: "2026-12-10T12:44:41Z"
+    closed_at: "2026-12-10T12:44:41Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No trend — n=1 sprint; needs >= 3 sprints of history."
+    evidence: "activity_history: sprint 1 only; health.score 8.5; review_findings_open: 1"
+    severity: low
+    timestamp: "2026-12-10T12:44:41Z"
+    closed_at: "2026-12-10T12:44:41Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No engagement signal — P16 counters at rest; ASSESS produced no Gate sequence."
+    evidence: "consecutive_acceptances: 0; pushback_dismissed: 0"
+    severity: low
+    timestamp: "2026-12-10T12:44:41Z"
+    closed_at: "2026-12-10T12:44:41Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No deviation — the sprint-2 opening ran the canonical collect -> assess sequence."
+    evidence: "activity_history: /gse:collect then /gse:assess (sprint 2); workflow.skipped: []"
+    severity: low
+    timestamp: "2026-12-10T12:44:41Z"
+    closed_at: "2026-12-10T12:44:41Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No cadence signal — sprint-2 slice sized at 3 pts, within the guidance."
+    evidence: "sprint 1 budget 3/3; docs/plan.md sprint-2 = 3 pts"
+    severity: low
+    timestamp: "2026-12-10T12:44:41Z"
+    closed_at: "2026-12-10T12:44:41Z"
+    sprint: 2
+    summarized: false
+  # --- Sprint promotion + /gse:plan closure — coach invocation (sprint 2 promotion) ---
+  - axis: sprint_velocity
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: advise
+    observation: "Throughput is budget-bound, not pace-bound: sprint 1 consumed 3/3 and sprint 2 plans 3/3, but the total plan grew from the course's declared 9 pts to ~14 pts (4 pts advisor tickets + 4 pts `could` tech debt), stretching completion from 3 to ~5 sprints."
+    evidence: "PLN-001 3/3; PLN-002 3/3; remaining must/should 6 pts (TASK-006/007/008/009/013); remaining could 4 pts (TASK-010..012); docs/plan.md declared 3 sprints x 3 tasks / 9 pts"
+    severity: medium
+    timestamp: "2026-12-10T13:03:05Z"
+    closed_at: "2026-12-10T13:03:05Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: advise
+    observation: "First cross-sprint flow-integrity entry: sprint 1's DELIVER left `deliver` in workflow.active instead of advancing it to workflow.completed (repaired at /gse:collect). Watch whether DELIVER-finalize is skipped again at the next sprint close — repetition would signal a systemic gap rather than a one-off."
+    evidence: "PLN-001 archived with workflow.active: deliver (repaired); otherwise clean — workflow.skipped [], no other uncompleted transition"
+    severity: low
+    timestamp: "2026-12-10T13:03:05Z"
+    closed_at: "2026-12-10T13:03:05Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: skip
+    observation: "No trend possible (needs >= 3 sprints). Single-sprint signals recorded for the ledger: 19/19 tests green, health 6.3 -> 7.9 -> 8.5, 27 findings (~9 per code task)."
+    evidence: "review archives: sprint 1 only; alignment.md traceability clean; health.score 8.5"
+    severity: low
+    timestamp: "2026-12-10T13:03:05Z"
+    closed_at: "2026-12-10T13:03:05Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: skip
+    observation: "No cadence signal — sprint 1 delivered 3 pts in one ~1h47 session, matching the 1 pt ~= 1h anchor; per-sprint total within budget. The runway concern is reported on sprint_velocity to avoid duplication."
+    evidence: "sprint-1 span 09:45:57Z -> 11:32:00Z; budget_per_sprint 3; sessions_without_progress 0"
+    severity: low
+    timestamp: "2026-12-10T13:03:05Z"
+    closed_at: "2026-12-10T13:03:05Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:plan"
+    decision: skip
+    observation: "No drift — profile_drift_signals empty; the single soft signal (abstract-first vs 'quick' preamble) remains n=1, below threshold."
+    evidence: "profile_drift_signals: {}; learning_preambles[0].response: accepted-quick"
+    severity: low
+    timestamp: "2026-12-10T13:03:05Z"
+    closed_at: "2026-12-10T13:03:05Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:plan"
+    decision: skip
+    observation: "No engagement concern — counters at rest; the PLAN Gate shows active involvement: the user took the non-default Hard-guardrail option (Split A) and dispositioned all three advisor tickets into DEC-008/009/010."
+    evidence: "consecutive_acceptances: 0; pushback_dismissed: 0; DEC-008/009/010 decided_by: user"
+    severity: low
+    timestamp: "2026-12-10T13:03:05Z"
+    closed_at: "2026-12-10T13:03:05Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:plan"
+    decision: skip
+    observation: "No recurring deviation — one methodology-deviation entry in the journal (DEC-007, sprint 1, review trigger set). The sprint split is a sanctioned Hard-guardrail option, not a deviation."
+    evidence: "decisions.md methodology-deviation entries: [DEC-007]; sprint-2 activity_history: collect -> assess -> plan"
+    severity: low
+    timestamp: "2026-12-10T13:03:05Z"
+    closed_at: "2026-12-10T13:03:05Z"
+    sprint: 2
+    summarized: false
+  # --- /gse:reqs closure (sprint 2) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_start:/gse:reqs"
+    decision: skip
+    observation: "No proposal — per-phase cap spent (the LC01-opening offer was made at /gse:collect). Candidate queued for the DESIGN start (fresh LC02 phase): 'an acceptance criterion must verify the capability, not illustrate it' — REQ-003's exact-minimum capability vs its greedy examples (RVW-402)."
+    evidence: "learning_preambles: 1 entry (sprint 2, 1/3 of the sprint cap; phase budget 1/1); current_phase LC01 at reqs start"
+    severity: low
+    timestamp: "2026-12-10T13:23:57Z"
+    closed_at: "2026-12-10T13:23:57Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:reqs"
+    decision: skip
+    observation: "No drift — the user engaged actively (validated the elicitation synthesis, dispositioned the REQ changes and 11 analyst findings). Single soft signal (abstract-first vs the 'quick' preamble) remains n=1."
+    evidence: "profile_drift_signals: {}; learning_preambles[0].response: accepted-quick"
+    severity: low
+    timestamp: "2026-12-10T13:23:57Z"
+    closed_at: "2026-12-10T13:23:57Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:reqs"
+    decision: advise
+    observation: "New per-task signal: REQS turned the two absorbed advisor tickets into formal requirements (REQ-006 with 4 ACs, REQ-001 AC5) while TASK-004 stayed at 2 pts. If DESIGN resolves OQ-005 toward an atomic cap check bound to the insert, the absorbed write-path scope may exceed that estimate in a 3-pt sprint."
+    evidence: "plan budget 3/consumed 0; TASK-004 complexity 2 (absorbs TASK-014 + TASK-015); REQ-006 (4 ACs), REQ-001 AC5, OQ-005, OQ-004"
+    severity: low
+    timestamp: "2026-12-10T13:23:57Z"
+    closed_at: "2026-12-10T13:23:57Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:reqs"
+    decision: skip
+    observation: "No flow anomaly — sprint 2 ran the canonical collect -> assess -> plan -> reqs sequence; nothing skipped or re-run. The sprint-1 DELIVER-finalisation gap stays a watch item with no recurrence yet."
+    evidence: "workflow.completed=[collect, assess, plan, reqs]; skipped=[]; active=design"
+    severity: low
+    timestamp: "2026-12-10T13:23:57Z"
+    closed_at: "2026-12-10T13:23:57Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:reqs"
+    decision: skip
+    observation: "No trend possible (n=1; needs >= 3). Single-sprint signal for the ledger: the requirements-analyst pass returned RVW-401..411 with 0 HIGH, and both MEDIUMs were resolved in-activity."
+    evidence: "review archives: sprint 1 only; health.score 8.5; reqs.md findings 0 HIGH / 2 MEDIUM / 9 LOW"
+    severity: low
+    timestamp: "2026-12-10T13:23:57Z"
+    closed_at: "2026-12-10T13:23:57Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:reqs"
+    decision: skip
+    observation: "No streak concern — P16 counters at rest (0/0), far below the intermediate threshold of 5; the REQS Gate was dispositioned actively."
+    evidence: "consecutive_acceptances: 0; pushback_dismissed: 0; REQ-001/REQ-006 -> approved, REQ-003 -> reviewed"
+    severity: low
+    timestamp: "2026-12-10T13:23:57Z"
+    closed_at: "2026-12-10T13:23:57Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:reqs"
+    decision: advise
+    observation: "Methodology-routing gap (not a user deviation): the Open Questions `resolves_in` enum has no TESTS target, so the test obligations from this sprint's REQ additions were routed to DESIGN as a documented workaround in reqs.md. The workaround recurs at every mid-sprint REQ addition."
+    evidence: "reqs.md Open Questions header states the workaround; OQ-004 {resolves_in: DESIGN, raised_at: REQ-006}; DEC-007 remains the sole methodology-deviation DEC"
+    severity: low
+    timestamp: "2026-12-10T13:23:57Z"
+    closed_at: "2026-12-10T13:23:57Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:reqs"
+    decision: skip
+    observation: "No cadence drift — sprint 2 runs at the project's own 3-pt budget; no session-boundary or absence signal."
+    evidence: "budget 3/3; sprint-2 history span 12:35:30Z -> 13:23:57Z; sessions_without_progress 0"
+    severity: low
+    timestamp: "2026-12-10T13:23:57Z"
+    closed_at: "2026-12-10T13:23:57Z"
+    sprint: 2
+    summarized: false
+  # --- /gse:design closure (sprint 2) — coach invocation ---
+  - axis: profile_calibration
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "No drift — all three DESIGN Open Questions were resolved by the user's choice; the single soft signal (abstract-first vs the 'quick' preamble) remains n=1."
+    evidence: "profile_drift_signals: {}; OQ-003/004/005 answered_by: user; DEC-011/012 Decided by: user"
+    severity: low
+    timestamp: "2026-12-10T13:49:01Z"
+    closed_at: "2026-12-10T13:49:01Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:design"
+    decision: advise
+    observation: "TASK-004's scope grew well past its 2-pt estimate inside a full 3/3 sprint: the atomic count+insert (BEGIN IMMEDIATE), a typed CapacityError sentinel, PRAGMA busy_timeout, three fixed 400/413/500 messages, a bounded [400,500) range guard, minimal structured logging, plus the REQ-006 TSTs still to be created. This is the exact trigger the REQS-close advise named."
+    evidence: "plan budget 3/3 (TASK-004 2 + TASK-005 1); DES-004/005 hardening blocks; OQ-005 resolved toward the atomic guard; prior coach advise at activity_close:/gse:reqs"
+    severity: medium
+    timestamp: "2026-12-10T13:49:01Z"
+    closed_at: "2026-12-10T13:49:01Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "Flow is canonical — collect -> assess -> plan -> reqs -> design, none skipped or re-run; advanced design -> preview with no anomaly. The sprint-1 DELIVER-finalize gap stays a watch item with no recurrence."
+    evidence: "workflow.completed: [collect, assess, plan, reqs, design]; skipped: []; active: preview"
+    severity: low
+    timestamp: "2026-12-10T13:49:01Z"
+    closed_at: "2026-12-10T13:49:01Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "No trend possible (n=1; needs >= 3). Single-sprint signal: the design security pass returned 0 HIGH / 5 MEDIUM / 2 LOW, with 4 MEDIUMs amended in-activity and the residual filed as TASK-016."
+    evidence: "review archives: sprint 1 only; health.score 8.5; design.md sprint-2 security pass; TASK-016 filed (1 pt, pool)"
+    severity: low
+    timestamp: "2026-12-10T13:49:01Z"
+    closed_at: "2026-12-10T13:49:01Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "No streak concern — P16 counters at rest (0/0); the DESIGN Gate was actively dispositioned (three OQs resolved by choice, DEC-011/012 decided by the user, security MEDIUMs triaged rather than auto-accepted)."
+    evidence: "consecutive_acceptances: 0; pushback_dismissed: 0"
+    severity: low
+    timestamp: "2026-12-10T13:49:01Z"
+    closed_at: "2026-12-10T13:49:01Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:design"
+    decision: advise
+    observation: "Second manifestation in one sprint of the same methodology gap: the Open Questions `resolves_in` enum has no TESTS target, so OQ-004's test obligations were routed to DESIGN, and DESIGN then had to write into a TESTS-owned artefact (test-strategy.md moved seeded -> draft) to wire the REQ-006 spine."
+    evidence: "reqs.md Open Questions header documents the workaround; design.md Inform-tier note 'test-strategy.md was set seeded -> draft'; test-strategy.md implements gains REQ-006; prior coach advise at activity_close:/gse:reqs"
+    severity: low
+    timestamp: "2026-12-10T13:49:01Z"
+    closed_at: "2026-12-10T13:49:01Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "No cadence drift — sprint 2 within its own 3-pt budget; the forward runway/estimate concern is reported on sprint_velocity to avoid duplication."
+    evidence: "budget 3/3; sprint-2 span 12:35:30Z -> 13:49:01Z; sessions_without_progress 0"
+    severity: low
+    timestamp: "2026-12-10T13:49:01Z"
+    closed_at: "2026-12-10T13:49:01Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:integrate"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T11:32:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:design"                  # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T13:49:01Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                      # list of { activity, completed_at, sprint, notes }
-  - {activity: /gse:reqs, completed_at: "2026-12-10T10:27:42Z", sprint: 1, notes: "7 REQs approved; OQ-001/002 resolved; requirements-analyst pass cleared"}
-  - {activity: /gse:design, completed_at: "2026-12-10T10:31:52Z", sprint: 1, notes: "DES-001..003, DEC-003..005; security-auditor pass cleared (H1/H2 accepted by DEC)"}
-  - {activity: /gse:preview, completed_at: "2026-12-10T10:52:48Z", sprint: 1, notes: "static preview (API + data, no UI); UX pass skipped (no UI surface)"}
-  - {activity: /gse:tests, completed_at: "2026-12-10T10:56:23Z", sprint: 1, notes: "strategy + 24 TSTs; TST-SPEC pass cleared (RVW-201..209); records in review.md"}
-  - {activity: /gse:produce, completed_at: "2026-12-10T11:02:52Z", sprint: 1, notes: "TASK-001..003 produced (atdd); 12/12 tests pass; all tasks -> review"}
-  - {activity: /gse:review, completed_at: "2026-12-10T11:07:51Z", sprint: 1, notes: "6 isolated reviewers; 27 findings (3 HIGH, 12 MEDIUM, 12 LOW); fix inserted; health 6.3"}
-  - {activity: /gse:fix, completed_at: "2026-12-10T11:14:00Z", sprint: 1, notes: "all 3 HIGH + 19 others fixed; 1 MEDIUM open; 19/19 tests pass; TASK-001..003 -> done; health 7.9"}
-  - {activity: /gse:deliver, completed_at: "2026-12-10T11:25:00Z", sprint: 1, notes: "sprint merged to main (0d519ad), tag v0.1.0, branches/worktrees cleaned; health 8.5"}
-  - {activity: /gse:compound, completed_at: "2026-12-10T11:30:00Z", sprint: 1, notes: "3 axes; sprint-2 files seeded; traceability clean; methodology feedback exported locally"}
-  - {activity: /gse:integrate, completed_at: "2026-12-10T11:32:00Z", sprint: 1, notes: "3 tech-debt TASKs (TASK-010..012) added to the pool; no upstream tickets (repo unset)"}
+activity_history:                      # list of { activity, completed_at, sprint, notes } — reset at sprint promotion; sprint 1 archived in docs/sprints/sprint-01/plan-summary.md
+  - {activity: /gse:plan, completed_at: "2026-12-10T13:03:05Z", sprint: 2, notes: "PLN-002 active; TASK-004 (2 pts) + TASK-005 (1 pt) planned; 3 advisor tickets accepted (TASK-013..015); sprint 2 split in two — TASK-013/TASK-006 deferred to sprint 3"}
+  - {activity: /gse:reqs, completed_at: "2026-12-10T13:23:57Z", sprint: 2, notes: "REQ-001 modified (cap boundary, AC5), REQ-006 added (api-errors, 4 ACs), REQ-003 -> reviewed pending TASK-013; requirements-analyst pass cleared (RVW-401..411: 0 HIGH, 2 MEDIUM resolved, 3 OQs to DESIGN)"}
+  - {activity: /gse:design, completed_at: "2026-12-10T13:49:01Z", sprint: 2, notes: "OQ-003/004/005 resolved; DES-004 + DES-005 (DEC-011/012); security pass RVW-501..507 (0 HIGH, 4 MEDIUM amended into DES-004/005, 2 LOW to Security Notes, TASK-016 filed); REQ-006 spine wired into design.md + test-strategy.md; design approved"}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # TASK-001..003 progressed to review since the planning snapshot
-task_status_snapshot: {TASK-001: review, TASK-002: review, TASK-003: review, TASK-004: open, TASK-005: open, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open}
+sessions_without_progress: 1           # no TASK status transition since the PLAN snapshot (TASK-016 was added, which is not a status change)
+task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: planned, TASK-005: planned, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open}
 
 # Review findings counter (used by hooks)
 review_findings_open: 1

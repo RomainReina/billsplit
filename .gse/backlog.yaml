@@ -108,25 +108,25 @@ items:
       summary: "12/12 tests pass"
     github_issue: null
   - id: TASK-004
-    title: "Add-expense endpoint"
-    description: "POST /api/expenses stores a valid expense; a repayment is stored as an ordinary expense."
+    title: "Add-expense endpoint (absorbs the expense cap and the error contract)"
+    description: "POST /api/expenses stores a valid expense; a repayment is stored as an ordinary expense. Absorbs TASK-014 (enforce MAX_EXPENSES = 5,000 on the write path) and TASK-015 (error handler passes 400/413 through instead of masking them as 500) — same files, one branch, one review pass."
     artefact_type: code
-    sprint: null
+    sprint: 2
     priority: must
-    complexity: 1
+    complexity: 2
     traces:
-      implements: []
-      derives_from: [INT-001]
-    acceptance_criteria: "POST /api/expenses stores a valid expense and returns 400 for each invalid case; a repayment (Bob pays Alice 20.00) is stored as an ordinary expense."
-    status: open
+      implements: [REQ-001, REQ-005, REQ-006]
+      derives_from: [INT-001, RVW-218, RVW-210, RVW-213, DEC-009, DEC-010]
+    acceptance_criteria: "POST /api/expenses stores a valid expense and returns 400 for each invalid case; a repayment (Bob pays Alice 20.00) is stored as an ordinary expense; the 5,000th expense is accepted and the 5,001st refused with 400; a malformed JSON body returns 400 and an oversized body 413 (not 500)."
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: plan
     origin_ref: "docs/plan.md#T4"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-02/feat/expenses-api"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -136,37 +136,37 @@ items:
     title: "Net balances"
     description: "GET /api/balances derives each member's net balance from the expenses (equal split)."
     artefact_type: code
-    sprint: null
+    sprint: 2
     priority: must
     complexity: 1
     traces:
-      implements: []
+      implements: [REQ-001, REQ-002, REQ-102]
       derives_from: [INT-001]
     acceptance_criteria: "GET /api/balances for 90.00 (Alice) + 15.00 (Bob), both equal split -> Alice +55.00, Bob -20.00, Carol -35.00, sum 0.00."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: plan
     origin_ref: "docs/plan.md#T5"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-02/feat/balances"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-006
-    title: "Settle-up (greedy)"
-    description: "GET /api/settle-up: largest debtor pays largest creditor until settled."
+    title: "Settle-up (rule to be confirmed by TASK-013 — title still says greedy)"
+    description: "GET /api/settle-up: largest debtor pays largest creditor until settled. NOTE: DEC-006 requires the exact minimum; TASK-013 re-takes the decision and aligns this task's definition before it is built (sprint 3)."
     artefact_type: code
     sprint: null
     priority: must
     complexity: 1
     traces:
-      implements: []
-      derives_from: [INT-001]
+      implements: [REQ-003]
+      derives_from: [INT-001, DEC-006, RVW-211]
     acceptance_criteria: "GET /api/settle-up for those balances -> exactly 2 payments: Carol -> Alice 35.00, Bob -> Alice 20.00."
     status: open
     requires_review: true
@@ -190,7 +190,7 @@ items:
     priority: must
     complexity: 1
     traces:
-      implements: []
+      implements: [REQ-004, REQ-101]
       derives_from: [INT-001]
     acceptance_criteria: "Add 2 expenses, restart the server and open a second browser -> both expenses and the balances are still there (SQLite under DATA_DIR)."
     status: open
@@ -260,7 +260,7 @@ items:
   - id: TASK-010
     title: "Remove the starter items entity and /api/items routes"
     description: "Delete items table + listItems/addItem + the example SPA screen; align code with the design data model (RVW-231/308)."
-    artefact_type: refactor
+    artefact_type: code
     sprint: null
     priority: could
     complexity: 1
@@ -324,6 +324,106 @@ items:
     completed_at: null
     origin: review
     origin_ref: "RVW-235"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+  - id: TASK-013
+    title: "Re-take the settle-up decision and align REQ-003, design, tests and intent"
+    description: "Advisor ticket #1. DEC-006 requires the exact minimum number of transfers, but the sprint-2 design, TST-007/008, TASK-006 and intent.md still describe greedy, and the cost of exact settle-up (~2^n over non-zero balances) is not checked against REQ-102. Re-take the decision as a Gate (e.g. exact up to N non-zero balances with a stated fallback, or a lower member cap), add the RVW-211 counterexample ([-8,-8,-7,+8,+15] -> 3 payments) as an acceptance example, then align REQ-003, design.md, TST-007/008, TASK-006 and intent.md."
+    artefact_type: requirement
+    sprint: null
+    priority: must
+    complexity: 2
+    traces:
+      implements: [REQ-003, REQ-102]
+      derives_from: [DEC-006, RVW-211]
+    acceptance_criteria: "REQ-003, the sprint-2 design, TST-007/008, TASK-006 and intent.md all state the same settle-up rule; the counterexample [-8,-8,-7,+8,+15] yields 3 payments in an acceptance example; the chosen rule's cost is bounded and checked against REQ-102."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "https://github.com/RomainReina/billsplit/issues/1"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: 1
+  - id: TASK-014
+    title: "Enforce the 5,000-expense cap on the write path"
+    description: "Advisor ticket #2. server/db.ts declares MAX_EXPENSES = 5_000 but nothing uses it; addExpense stored 5,001. Enforce the cap where expenses are written, with a boundary test, and set RVW-210 / DEC-005 to 'partially fixed' until the test proves it. ABSORBED into TASK-004 (sprint 2) — same write path, one branch."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 1
+    traces:
+      implements: [REQ-001]
+      derives_from: [RVW-210, DEC-005]
+    acceptance_criteria: "The 5,000th expense is accepted and the 5,001st is refused with a 4xx; a boundary test proves both."
+    status: deferred
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "https://github.com/RomainReina/billsplit/issues/2"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: 2
+  - id: TASK-015
+    title: "Error handler passes through 4xx instead of masking them as 500"
+    description: "Advisor ticket #3. The error handler answers every failure with 500, so a malformed JSON body and an oversized body look like server crashes. Pass through errors that already carry a 4xx status (400 invalid JSON, 413 too large) and add API tests for malformed, oversized and a forced internal error. ABSORBED into TASK-004 (sprint 2) — same file, one branch."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 1
+    traces:
+      implements: [REQ-006]
+      derives_from: [RVW-213, DES-003]
+    acceptance_criteria: "A malformed JSON body returns 400 (not 500); an oversized body returns 413; an unexpected failure still returns 500; all three are covered by tests."
+    status: deferred
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "https://github.com/RomainReina/billsplit/issues/3"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: 3
+  - id: TASK-016
+    title: "Align the member path: atomic cap + the 400 refusal contract"
+    description: "Security pass RVW-504/RVW-507. The member cap (<= 50) is a non-transactional count-then-insert (server/app.ts:55-59) while the expense cap is atomic (DES-005, DEC-012), and a 51st member is refused with 409 while DEC-011 chose a single 400 for capacity refusals and REQ-005 AC2 requires 400. Make the member cap atomic like the expense cap, align the refusal to 400, and update the Members API contract."
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: [REQ-005]
+      derives_from: [RVW-504, RVW-507, DEC-011, DEC-012]
+    acceptance_criteria: "The 50th member is accepted and the 51st refused with 400 (not 409); the count and the insert happen in one transaction; a boundary test proves both; the Members API contract documents the refusal."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-504, RVW-507"
     git:
       branch: null
       branch_status: null

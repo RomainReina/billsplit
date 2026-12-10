@@ -2,55 +2,51 @@
 # Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
 
 version: 1
-id: "PLN-001"
-sprint: 1
+id: "PLN-002"
+sprint: 2
 mode: full
-status: completed
-goal: "Sprint 1 — data foundation: members API, expense model, validation."
+status: active
+goal: "Sprint 2 — write path and balances: the add-expense endpoint (enforcing the 5,000-expense cap and the DES-003 error contract) and derived net balances."
 
 tasks:
-  - id: TASK-001
+  - id: TASK-004
     order: 1
-    complexity: 1
-    branch: gse/sprint-01/feat/members
-  - id: TASK-002
+    complexity: 2
+    branch: gse/sprint-02/feat/expenses-api
+  - id: TASK-005
     order: 2
     complexity: 1
-    branch: gse/sprint-01/feat/expense-model
-  - id: TASK-003
-    order: 3
-    complexity: 1
-    branch: gse/sprint-01/feat/validation
+    branch: gse/sprint-02/feat/balances
 
 budget:
   total: 3
-  consumed: 3
-  remaining: 0
+  consumed: 0
+  remaining: 3
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
-    - {activity: collect, completed_at: null, notes: "LC01 inventory (timestamp not recorded)"}
-    - {activity: assess, completed_at: "2026-12-10T09:45:57Z", notes: "gap analysis; 7 candidate tasks seeded"}
-    - {activity: plan, completed_at: "2026-12-10T10:18:49Z", notes: "sprint 1 plan; pool reconciled with docs/plan.md"}
-    - {activity: reqs, completed_at: "2026-12-10T10:27:42Z", notes: "7 REQs approved (REQ-001..005, 101, 102); OQ-001/002 resolved"}
-    - {activity: design, completed_at: "2026-12-10T10:31:52Z", notes: "design approved; DES-001..003 + DEC-003..005; security pass cleared"}
-    - {activity: preview, completed_at: "2026-12-10T10:52:48Z", notes: "static preview (no UI this sprint); UX pass skipped"}
-    - {activity: tests, completed_at: "2026-12-10T10:56:23Z", notes: "strategy + 24 TSTs; TST-SPEC pass cleared (RVW-201..209 resolved)"}
-    - {activity: produce, completed_at: "2026-12-10T11:02:52Z", notes: "TASK-001..003 produced (atdd); 12/12 tests pass; all tasks in review"}
-    - {activity: review, completed_at: "2026-12-10T11:07:51Z", notes: "6 reviewers; 3 HIGH + 12 MEDIUM + 12 LOW open; fix inserted"}
-    - {activity: fix, completed_at: "2026-12-10T11:14:00Z", notes: "all 3 HIGH fixed; 22 findings resolved; 19/19 tests pass"}
-  active: deliver
-  pending: []
+    - {activity: collect, completed_at: "2026-12-10T12:35:30Z", notes: "sprint-2 opening inventory — 46 files, 19 tracked artefacts"}
+    - {activity: assess, completed_at: "2026-12-10T12:44:41Z", notes: "gap analysis — 8 goals: 1 covered / 2 partial / 1 at risk / 4 uncovered; 0 new tasks (pool already covered every gap)"}
+    - {activity: plan, completed_at: "2026-12-10T13:03:05Z", notes: "PLN-002; 3 advisor tickets accepted (TASK-013..015); sprint 2 split in two (Split A)"}
+    - {activity: reqs, completed_at: "2026-12-10T13:23:57Z", notes: "REQ-001 modified (cap boundary, AC5); REQ-006 added (API error contract, new slug api-errors); REQ-003 demoted to reviewed pending TASK-013; 11 analyst findings routed (2 MEDIUM resolved, OQ-003..005 to DESIGN)"}
+    - {activity: design, completed_at: "2026-12-10T13:49:01Z", notes: "OQ-003/004/005 resolved; DES-004 (413 + bounded 4xx passthrough) + DES-005 (atomic cap) with DEC-011/012; security pass RVW-501..507 (0 HIGH, 4 MEDIUM amended into the design, TASK-016 filed); design approved"}
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T11:07:51Z"
+  last_evaluated: "2026-12-10T13:49:01Z"
   scope_changes:
-    - {timestamp: "2026-12-10T11:07:51Z", trigger: review, description: "27 findings (3 HIGH, 12 MEDIUM, 12 LOW) -> fix inserted", budget_impact: "0"}
+    - {timestamp: "2026-12-10T12:44:41Z", trigger: assess, description: "gap analysis — 0 new tasks; 4 backlog-hygiene defects flagged (TASK-004..009 traces.implements, TASK-010 artefact_type, RVW-218 anchor)", budget_impact: "0"}
+    - {timestamp: "2026-12-10T13:03:05Z", trigger: advisor-tickets, description: "3 advisor tickets accepted into the sprint plan (TASK-013/014/015, 4 pts); sprint 2 split in two — TASK-004 (2 pts, absorbs TASK-014 + TASK-015) + TASK-005 (1 pt) now; TASK-013 (2 pts) + TASK-006 deferred to sprint 3", budget_impact: "+4"}
   alerts: []
 
-risks: []
+risks:
+  - "Runway: the backlog grew from the course's declared 9 pts to ~14 pts (3 advisor tickets + 4 pts `could` tech debt), i.e. ~5 sprints at 3 pts/sprint. Decide at sprint-4 planning whether the course allows the extra sprints, or trim/defer TASK-010..012 (4 pts)."
+  - "TASK-006's 1-pt estimate holds only if TASK-013's re-taken decision chooses a bounded settle-up rule (exact up to N non-zero balances, greedy fallback). Unbounded exact would push TASK-006 to 2-3 pts and re-open the sprint-3 budget."
+  - "docs/plan.md still labels the course's 'Sprint 3 — Product' (TASK-007 persistence, TASK-008 UI, TASK-009 README) as sprint 3; after the split it is sprint 4."
+  - "TASK-008 (UI) and TASK-009 (README) have no REQ-side reference at all (no REQ traces to them) — the UI's requirement trace must be established at the sprint-4 REQS."
 
-created: "2026-12-10T10:18:49Z"
-updated: "2026-12-10T11:25:00Z"
+created: "2026-12-10T13:03:05Z"
+updated: "2026-12-10T13:49:01Z"
