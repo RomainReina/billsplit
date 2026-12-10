@@ -41,10 +41,14 @@ function fakeRes() {
 const noop = (() => {}) as NextFunction;
 
 let errorSpy: MockInstance;
+let warnSpy: MockInstance;
 
 beforeEach(() => {
   // Silence (and capture) the handler's structured log for every test.
+  // RVW-705 made the LEVEL discriminate — a client-caused 4xx now goes to warn and
+  // only a server fault to error — so both streams are spied.
   errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+  warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -100,8 +104,10 @@ describe("exported error handler (REQ-006, DES-004, DEC-014)", () => {
     errorHandler(error, fakeReq(), res, noop);
 
     expect(res.statusCode).toBe(400);
-    expect(errorSpy).toHaveBeenCalledTimes(1);
-    const record = errorSpy.mock.calls[0][0] as Record<string, unknown>;
+    // RVW-705: a client-caused 4xx must NOT reach the error stream.
+    expect(errorSpy).not.toHaveBeenCalled();
+    expect(warnSpy).toHaveBeenCalledTimes(1);
+    const record = warnSpy.mock.calls[0][0] as Record<string, unknown>;
     expect(Object.keys(record).sort()).toEqual([
       "errorName",
       "method",
@@ -109,6 +115,9 @@ describe("exported error handler (REQ-006, DES-004, DEC-014)", () => {
       "status",
       "timestamp",
     ]);
+    // The canary must appear in NEITHER stream (the log is where `err.body` would
+    // leak; that is the whole point of the structured record).
+    expect(JSON.stringify(warnSpy.mock.calls)).not.toContain(CANARY);
     expect(JSON.stringify(errorSpy.mock.calls)).not.toContain(CANARY);
   });
 });
@@ -138,5 +147,41 @@ describe("the capacity sentinel is the only 400 (DES-005, DEC-012)", () => {
     const full = await request(app).post("/api/expenses").send(body);
     expect(full.status).toBe(400);
     expect(full.body).toHaveProperty("error");
+  });
+});
+
+describe("the handler survives its own failure (RVW-721, RVW-764)", () => {
+  it("RVW-721 a throwing status getter still answers the canonical 500", () => {
+    const res = fakeRes();
+    // `resolveError` reads `error.status`, which invokes a getter if present, so a
+    // throw there used to escape to Express's default handler. NOT reachable through
+    // the public API — an input the API cannot produce is exactly what the DEC-014
+    // unit seam exists for.
+    const boom = Object.defineProperty(new Error("boom"), "status", {
+      get() {
+        throw new Error("getter threw");
+      },
+    });
+    errorHandler(boom, fakeReq(), res, noop);
+
+    expect(res.statusCode).toBe(500);
+    expect(res.body).toEqual({ error: "internal error" });
+  });
+
+  it("RVW-764 an already-sent response is delegated, not written to twice", () => {
+    const res = fakeRes();
+    (res as unknown as { headersSent: boolean }).headersSent = true;
+    let delegated: unknown = null;
+    const next = ((e: unknown) => {
+      delegated = e;
+    }) as NextFunction;
+
+    errorHandler(new Error("late"), fakeReq(), res, next);
+
+    // The response was NOT touched, and the error was handed back to Express —
+    // calling res.status() here would throw inside the error handler.
+    expect(res.statusCode).toBe(0);
+    expect(res.body).toBeUndefined();
+    expect(delegated).toBeInstanceOf(Error);
   });
 });

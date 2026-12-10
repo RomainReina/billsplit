@@ -37,17 +37,41 @@ export function errorHandler(
   res: Response,
   _next: NextFunction,
 ): void {
-  const { status, message } = resolveError(error);
-  // Minimal structured record: never the raw error object, never `err.body` —
-  // body-parser attaches up to 100 KB of attacker-supplied content there (M6).
-  console.error({
-    timestamp: new Date().toISOString(),
-    method: req.method,
-    path: req.path,
-    status,
-    errorName: error instanceof Error ? error.name : typeof error,
-  });
-  res.status(status).json({ error: message });
+  // RVW-764: if the response has already begun, delegate to Express instead of
+  // calling res.status() — which would throw INSIDE the error handler. That is the
+  // same double fault DES-004 hardened against for the status guard.
+  if (res.headersSent) {
+    _next(error);
+    return;
+  }
+  try {
+    const { status, message } = resolveError(error);
+    // Minimal structured record: never the raw error object, never `err.body` —
+    // body-parser attaches up to 100 KB of attacker-supplied content there (M6).
+    const record = {
+      timestamp: new Date().toISOString(),
+      method: req.method,
+      path: req.path,
+      status,
+      errorName: error instanceof Error ? error.name : typeof error,
+    };
+    // RVW-705: a client-caused 4xx is not a server fault. Keeping them out of the
+    // ERROR stream matters more than usual here — the API is public (DEC-004), so a
+    // client can generate these indefinitely and must not be able to fill the log
+    // at error severity while burying genuine server faults.
+    if (status >= 500) {
+      console.error(record);
+    } else {
+      console.warn(record);
+    }
+    res.status(status).json({ error: message });
+  } catch {
+    // RVW-721: reading `error.status` can itself throw (a throwing getter, a
+    // revoked Proxy). The fixed literal must survive even that.
+    if (!res.headersSent) {
+      res.status(500).json({ error: INTERNAL_ERROR });
+    }
+  }
 }
 
 function resolveError(error: unknown): { status: number; message: string } {
@@ -67,6 +91,12 @@ function resolveError(error: unknown): { status: number; message: string } {
 
 function messageForStatus(status: number): string {
   if (status === 413) return REQUEST_BODY_TOO_LARGE;
+  // RVW-706, accepted KNOWINGLY and documented rather than mapped: body-parser also
+  // raises 400 for `request.aborted` (a client that disconnects mid-upload), so this
+  // literal is imprecise for that case. Left as-is on purpose — a client that aborted
+  // the request never reads the response, so the mislabel is unobservable to the only
+  // party it could mislead. Mapping it would add a literal and a branch for no
+  // observable gain.
   if (status === 400) return INVALID_JSON_BODY;
   // REACHABLE, not hypothetical (RVW-804): body-parser's json() raises 415
   // `charset.unsupported` for a non-utf charset (e.g. `charset=iso-8859-1`), and
