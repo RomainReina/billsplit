@@ -23,28 +23,55 @@ const CSP = "default-src 'self'; object-src 'none'; frame-ancestors 'none'";
 // of the offending input in `err.message`, so echoing it would reflect raw bytes).
 const INVALID_JSON_BODY = "invalid JSON body";
 const REQUEST_BODY_TOO_LARGE = "request body too large";
+const UNSUPPORTED_CONTENT_TYPE = "unsupported content type";
 const INTERNAL_ERROR = "internal error";
 const REQUEST_FAILED = "request failed";
 
-// Uniform error contract (DES-003 / DES-004 / M6). Exported so the tests that no
-// public request path can reach invoke it directly (DEC-014) — additive only.
+// Uniform error contract (DES-003 / DES-004 / M6). Exported so the tests that need
+// a fabricated error can invoke it directly (DEC-014) — additive only.
+// (RVW-804 later showed a public path DOES reach the generic fallback: the earlier
+// "tests that no public request path can reach" wording was wrong.)
 export function errorHandler(
   error: unknown,
   req: Request,
   res: Response,
   _next: NextFunction,
 ): void {
-  const { status, message } = resolveError(error);
-  // Minimal structured record: never the raw error object, never `err.body` —
-  // body-parser attaches up to 100 KB of attacker-supplied content there (M6).
-  console.error({
-    timestamp: new Date().toISOString(),
-    method: req.method,
-    path: req.path,
-    status,
-    errorName: error instanceof Error ? error.name : typeof error,
-  });
-  res.status(status).json({ error: message });
+  // RVW-764: if the response has already begun, delegate to Express instead of
+  // calling res.status() — which would throw INSIDE the error handler. That is the
+  // same double fault DES-004 hardened against for the status guard.
+  if (res.headersSent) {
+    _next(error);
+    return;
+  }
+  try {
+    const { status, message } = resolveError(error);
+    // Minimal structured record: never the raw error object, never `err.body` —
+    // body-parser attaches up to 100 KB of attacker-supplied content there (M6).
+    const record = {
+      timestamp: new Date().toISOString(),
+      method: req.method,
+      path: req.path,
+      status,
+      errorName: error instanceof Error ? error.name : typeof error,
+    };
+    // RVW-705: a client-caused 4xx is not a server fault. Keeping them out of the
+    // ERROR stream matters more than usual here — the API is public (DEC-004), so a
+    // client can generate these indefinitely and must not be able to fill the log
+    // at error severity while burying genuine server faults.
+    if (status >= 500) {
+      console.error(record);
+    } else {
+      console.warn(record);
+    }
+    res.status(status).json({ error: message });
+  } catch {
+    // RVW-721: reading `error.status` can itself throw (a throwing getter, a
+    // revoked Proxy). The fixed literal must survive even that.
+    if (!res.headersSent) {
+      res.status(500).json({ error: INTERNAL_ERROR });
+    }
+  }
 }
 
 function resolveError(error: unknown): { status: number; message: string } {
@@ -64,21 +91,39 @@ function resolveError(error: unknown): { status: number; message: string } {
 
 function messageForStatus(status: number): string {
   if (status === 413) return REQUEST_BODY_TOO_LARGE;
+  // RVW-706, accepted KNOWINGLY and documented rather than mapped: body-parser also
+  // raises 400 for `request.aborted` (a client that disconnects mid-upload), so this
+  // literal is imprecise for that case. Left as-is on purpose — a client that aborted
+  // the request never reads the response, so the mislabel is unobservable to the only
+  // party it could mislead. Mapping it would add a literal and a branch for no
+  // observable gain.
   if (status === 400) return INVALID_JSON_BODY;
+  // REACHABLE, not hypothetical (RVW-804): body-parser's json() raises 415
+  // `charset.unsupported` for a non-utf charset (e.g. `charset=iso-8859-1`), and
+  // the [400,500) range guard passes the status through. Pinned by
+  // tests/fix-regressions.test.ts.
+  if (status === 415) return UNSUPPORTED_CONTENT_TYPE;
   return REQUEST_FAILED;
 }
 
 export function createApp(db: DatabaseSync) {
   const app = express();
-  app.use(express.json());
 
-  // Security headers (design §Security Notes M1/M5).
+  // Security headers (design §Security Notes M1/M5) — registered BEFORE the body
+  // parser. A parse failure calls next(err), which SKIPS every non-error
+  // middleware, so the 400/413/415 responses would otherwise ship without these
+  // headers (RVW-701). Now every response, success or error, carries them.
   app.use((_req, res, next) => {
     res.setHeader("Content-Security-Policy", CSP);
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "no-referrer");
     next();
   });
+
+  // The 100 KiB bound is PINNED, not inherited from body-parser's implicit default
+  // (RVW-741): REQ-006 AC2 calls it "the configured limit", and an implicit default
+  // could move under a dependency upgrade without any test failing.
+  app.use(express.json({ limit: "100kb" }));
 
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok" });

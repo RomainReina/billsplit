@@ -31,7 +31,11 @@ export type NewExpense = {
 // this type to 400 {error}; every other throw (SQLITE_BUSY, SQLITE_FULL, FK/CHECK,
 // programming error) stays an unexpected failure -> canonical 500 (DES-004).
 export class CapacityError extends Error {
-  constructor(message = "expense limit reached") {
+  // RVW-703/762: the sentinel carries the TYPE only. Its message is never read by the
+  // API layer (DES-004: status only, never the upstream message), so passing one is
+  // dead code — and it was a second source of truth for the client-visible capacity
+  // literal, which belongs to the API layer alone (see resolveError in app.ts).
+  constructor(message = "expense limit reached (sentinel; not client-facing)") {
     super(message);
     this.name = "CapacityError";
   }
@@ -102,8 +106,31 @@ export function countMembers(db: DatabaseSync): number {
   return (db.prepare("SELECT COUNT(*) AS n FROM members").get() as { n: number }).n;
 }
 
+// RVW-704: node:sqlite has no statement cache, so every prepare() re-compiles the
+// SQL. These caches are per connection (WeakMap, so a closed DatabaseSync can still
+// be collected) — the count is shared with countExpenses, keeping ONE definition of
+// "how many expenses" (RVW-763).
+const countStmt = new WeakMap<DatabaseSync, ReturnType<DatabaseSync["prepare"]>>();
+const insertExpenseStmt = new WeakMap<DatabaseSync, ReturnType<DatabaseSync["prepare"]>>();
+const insertParticipantStmt = new WeakMap<DatabaseSync, ReturnType<DatabaseSync["prepare"]>>();
+
+function cached<T extends object>(
+  cache: WeakMap<DatabaseSync, ReturnType<DatabaseSync["prepare"]>>,
+  db: DatabaseSync,
+  sql: string,
+): ReturnType<DatabaseSync["prepare"]> {
+  let stmt = cache.get(db);
+  if (!stmt) {
+    stmt = db.prepare(sql);
+    cache.set(db, stmt);
+  }
+  return stmt as ReturnType<DatabaseSync["prepare"]> & T;
+}
+
 export function countExpenses(db: DatabaseSync): number {
-  return (db.prepare("SELECT COUNT(*) AS n FROM expenses").get() as { n: number }).n;
+  // RVW-763: the single definition of "how many expenses" — addExpense calls THIS,
+  // inside its transaction, instead of re-implementing the COUNT(*) inline.
+  return (cached(countStmt, db, "SELECT COUNT(*) AS n FROM expenses").get() as { n: number }).n;
 }
 
 export function addMember(db: DatabaseSync, name: string): Member {
@@ -121,19 +148,23 @@ export function addExpense(db: DatabaseSync, expense: NewExpense): Expense {
   // under a later async API or a second writer on the same file.
   db.exec("BEGIN IMMEDIATE");
   try {
-    const count = (db.prepare("SELECT COUNT(*) AS n FROM expenses").get() as { n: number }).n;
-    if (count >= MAX_EXPENSES) {
-      throw new CapacityError(`expense limit of ${MAX_EXPENSES} reached`);
+    // RVW-763: ONE definition of the count — the shared helper, inside the transaction.
+    if (countExpenses(db) >= MAX_EXPENSES) {
+      // RVW-703: the sentinel carries the type only; the client-facing literal is
+      // composed by the API layer (app.ts resolveError).
+      throw new CapacityError();
     }
-    const row = db
-      .prepare(
-        "INSERT INTO expenses (description, amount_cents, payer_id) VALUES (?, ?, ?) RETURNING id, description, amount_cents, payer_id, created_at",
-      )
-      .get(expense.description, expense.amount_cents, expense.payer_id) as Omit<
+    const row = cached(
+      insertExpenseStmt,
+      db,
+      "INSERT INTO expenses (description, amount_cents, payer_id) VALUES (?, ?, ?) RETURNING id, description, amount_cents, payer_id, created_at",
+    ).get(expense.description, expense.amount_cents, expense.payer_id) as Omit<
       Expense,
       "participant_ids"
     >;
-    const insertParticipant = db.prepare(
+    const insertParticipant = cached(
+      insertParticipantStmt,
+      db,
       "INSERT INTO expense_participants (expense_id, member_id) VALUES (?, ?)",
     );
     for (const memberId of participantIds) {

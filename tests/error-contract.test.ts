@@ -41,10 +41,14 @@ function fakeRes() {
 const noop = (() => {}) as NextFunction;
 
 let errorSpy: MockInstance;
+let warnSpy: MockInstance;
 
 beforeEach(() => {
   // Silence (and capture) the handler's structured log for every test.
+  // RVW-705 made the LEVEL discriminate — a client-caused 4xx now goes to warn and
+  // only a server fault to error — so both streams are spied.
   errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+  warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -61,9 +65,14 @@ describe("exported error handler (REQ-006, DES-004, DEC-014)", () => {
     expect(text).not.toMatch(/kaboom|at |SELECT|FROM|\/home|\/app|\.ts:/);
   });
 
-  it("TST-029 — the 4xx passthrough is bounded (5xx / non-integer / out-of-range are 500)", () => {
+  it("TST-029 — the 4xx passthrough is bounded (5xx, 500 itself, non-integer, out-of-range → 500)", () => {
     const cases: { label: string; status: unknown }[] = [
       { label: "503", status: 503 },
+      // RVW-783: **500 itself** must be here. Only an exact 500 distinguishes the
+      // guard's `<` from a `<=`, because 503 fails closed either way — without this
+      // case a `raw <= 500` guard passes the whole table (and would answer
+      // `{"error":"request failed"}` instead of the canonical body).
+      { label: "500 (the upper bound)", status: 500 },
       { label: '"400" (string)', status: "400" },
       { label: "399 (out of range)", status: 399 },
     ];
@@ -76,6 +85,13 @@ describe("exported error handler (REQ-006, DES-004, DEC-014)", () => {
       expect(res.body, label).toEqual({ error: "internal error" });
       expect(JSON.stringify(res.body), label).not.toContain("ZZLEAK");
     }
+
+    // RVW-783 (second half): a 4xx that is NOT 400/413/415 does pass through — the
+    // generic branch must be exercised, or it is a code path with no coverage.
+    const passthrough = fakeRes();
+    errorHandler(Object.assign(new Error("nope"), { status: 409 }), fakeReq(), passthrough, noop);
+    expect(passthrough.statusCode).toBe(409);
+    expect(passthrough.body).toEqual({ error: "request failed" });
   });
 
   it("TST-031 — the error log carries only the fixed fields and no request body", () => {
@@ -88,8 +104,10 @@ describe("exported error handler (REQ-006, DES-004, DEC-014)", () => {
     errorHandler(error, fakeReq(), res, noop);
 
     expect(res.statusCode).toBe(400);
-    expect(errorSpy).toHaveBeenCalledTimes(1);
-    const record = errorSpy.mock.calls[0][0] as Record<string, unknown>;
+    // RVW-705: a client-caused 4xx must NOT reach the error stream.
+    expect(errorSpy).not.toHaveBeenCalled();
+    expect(warnSpy).toHaveBeenCalledTimes(1);
+    const record = warnSpy.mock.calls[0][0] as Record<string, unknown>;
     expect(Object.keys(record).sort()).toEqual([
       "errorName",
       "method",
@@ -97,6 +115,9 @@ describe("exported error handler (REQ-006, DES-004, DEC-014)", () => {
       "status",
       "timestamp",
     ]);
+    // The canary must appear in NEITHER stream (the log is where `err.body` would
+    // leak; that is the whole point of the structured record).
+    expect(JSON.stringify(warnSpy.mock.calls)).not.toContain(CANARY);
     expect(JSON.stringify(errorSpy.mock.calls)).not.toContain(CANARY);
   });
 });
@@ -126,5 +147,41 @@ describe("the capacity sentinel is the only 400 (DES-005, DEC-012)", () => {
     const full = await request(app).post("/api/expenses").send(body);
     expect(full.status).toBe(400);
     expect(full.body).toHaveProperty("error");
+  });
+});
+
+describe("the handler survives its own failure (RVW-721, RVW-764)", () => {
+  it("RVW-721 a throwing status getter still answers the canonical 500", () => {
+    const res = fakeRes();
+    // `resolveError` reads `error.status`, which invokes a getter if present, so a
+    // throw there used to escape to Express's default handler. NOT reachable through
+    // the public API — an input the API cannot produce is exactly what the DEC-014
+    // unit seam exists for.
+    const boom = Object.defineProperty(new Error("boom"), "status", {
+      get() {
+        throw new Error("getter threw");
+      },
+    });
+    errorHandler(boom, fakeReq(), res, noop);
+
+    expect(res.statusCode).toBe(500);
+    expect(res.body).toEqual({ error: "internal error" });
+  });
+
+  it("RVW-764 an already-sent response is delegated, not written to twice", () => {
+    const res = fakeRes();
+    (res as unknown as { headersSent: boolean }).headersSent = true;
+    let delegated: unknown = null;
+    const next = ((e: unknown) => {
+      delegated = e;
+    }) as NextFunction;
+
+    errorHandler(new Error("late"), fakeReq(), res, next);
+
+    // The response was NOT touched, and the error was handed back to Express —
+    // calling res.status() here would throw inside the error handler.
+    expect(res.statusCode).toBe(0);
+    expect(res.body).toBeUndefined();
+    expect(delegated).toBeInstanceOf(Error);
   });
 });
