@@ -1,7 +1,7 @@
 // The JSON API. Add a route: one more app.get / app.post here, with its test in tests/api.test.ts.
 import express from "express";
 import type { DatabaseSync } from "node:sqlite";
-import { addItem, listItems } from "./db.js";
+import { addItem, addMember, listItems, listMembers } from "./db.js";
 
 export function createApp(db: DatabaseSync) {
   const app = express();
@@ -22,6 +22,19 @@ export function createApp(db: DatabaseSync) {
       return;
     }
     res.status(201).json(addItem(db, title));
+  });
+
+  app.get("/api/members", (_req, res) => {
+    res.json(listMembers(db));
+  });
+
+  app.post("/api/members", (req, res) => {
+    const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
+    if (name.length === 0 || name.length > 60) {
+      res.status(400).json({ error: "name must have 1 to 60 characters" });
+      return;
+    }
+    res.status(201).json(addMember(db, name));
   });
 
   return app;
