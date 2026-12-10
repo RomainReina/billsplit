@@ -210,10 +210,38 @@ Recorded rather than silently dropped.
 ## Totals
 
 - **Observations collected:** 100 (98 raw coach-ledger entries across 8 axes + 2 `methodology-deviation` DECs; 0 `[METHOD-FEEDBACK]` findings in `review.md`)
-- **Themes produced:** 6 (+1 candidate dropped with its reason)
+- **Themes produced:** 6 (+1 candidate dropped with its reason, +1 post-export addendum below)
 - **Severity split:** 2 HIGH / 3 MEDIUM / 1 LOW
 - **Route chosen:** local export only
 - **Tickets proposed to upstream:** none (not drafted — the route did not include upstream submission)
+
+## Addendum — observation recorded after this export was written
+
+**Added 2026-12-10T21:25:07Z**, at the `/gse:integrate` close. It surfaced *after* COMPOUND closed, so
+it is appended here rather than silently absorbed, and the totals above are annotated rather than
+rewritten.
+
+### Theme 7 (post-export): the integrate step instructs a config write that nothing consumes
+
+**Observation:** `/gse:integrate` Step 1.2 directs the agent to add the sprint's recurring review
+checks to `.gse/config.yaml → review.custom_checks`. **No schema, hook or activity reads that key** —
+only `integrate/SKILL.md` and `commands/gse-integrate.md` mention it, and `config.yaml` has no
+`review:` section at all. Axe 1 therefore **declined to write it**, which is the correct call under
+Meta-4 (*"a switch with no effect must not exist"*): the defect is in the **instruction**, not in the
+omission. Had the agent complied, it would have added inert configuration that a future reader would
+reasonably mistake for an enforced control.
+
+**Source:** `grep custom_checks` → `.opencode/skills/integrate/SKILL.md:46`,
+`.opencode/commands/gse-integrate.md:47`, and no consumer; `.gse/config.yaml` (no `review:` section);
+coach `process_deviation` at the `/gse:integrate` close.
+
+**Proposed improvement:** either give `review.custom_checks` a consumer — the `/gse:review`
+alignment pass reading it into its checklist — or remove the instruction from integrate Step 1.2 and
+route the lessons somewhere that is actually read.
+
+**Why this one matters more than its LOW severity.** It is the same class as themes 2 and 3: a piece
+of the methodology stating an invariant while nothing enforces it. Three instances in one sprint is
+a pattern, not three accidents.
 
 ## Next steps
 

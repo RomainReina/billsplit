@@ -353,11 +353,12 @@ items:
       derives_from: [RVW-765, DES-003, DES-004]
     acceptance_criteria: "server/errors.ts owns errorHandler/resolveError/messageForStatus and the fixed literals; server/app.ts imports it; no behaviour change — the existing error-contract tests pass unmodified."
     status: open
-    requires_review: false
+    requires_review: true
     delivered_at: null
     completed_at: null
     origin: review
     origin_ref: "RVW-765"
+    review_note: "requires_review raised false -> true at the /gse:integrate close on the coach's advice: a 1-pt task defaulted to unreviewed, but this one moves the DES-003/DES-004 error contract and its ONLY oracle is 'the existing tests pass unchanged'. That was exactly the self-certification shape of both sprint-2 HIGHs (RVW-801, RVW-941)."
     git:
       branch: null
       branch_status: null

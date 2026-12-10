@@ -1383,9 +1383,90 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-10T21:15:00Z"
     sprint: 2
     summarized: false
+  # --- /gse:integrate closure — coach invocation ---
+  - axis: profile_calibration
+    moment: "activity_close:/gse:integrate"
+    decision: skip
+    observation: "No new drift — the only user interaction was the Axe-2 route Gate, answered with a deliberate recorded choice (local export, not an automatic default); profile_drift_signals still empty."
+    evidence: "profile_drift_signals: {}; compound.md 'Route chosen: local export only'; profile.yaml updated 2026-12-10"
+    severity: low
+    timestamp: "2026-12-10T21:25:07Z"
+    closed_at: "2026-12-10T21:25:07Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:integrate"
+    decision: advise
+    observation: "NEW quantitative increment to the carried runway signal: this bookkeeping activity ADDED work rather than closing it — the pool's optional tail doubled from 4 to 8 pts in one step, so the `could` set is now half the pool (7 of 14 items) and larger than the entire committed must/should set (6 pts). Measured against throughput: one sprint delivered 4 pts while debt-routing deposited 2 pts — optional debt is accruing at ~50% of the delivery rate."
+    evidence: "backlog items 12 -> 14, points 14 -> 16; could = TASK-010/011/016/017/018/019 (1 pt each) + TASK-012 (2) = 8 pts / 7 items; must+should = TASK-006/007/008/009/013 = 6 pts; budget_per_sprint 3; sprint 2 delivered 4 pts"
+    severity: low
+    timestamp: "2026-12-10T21:25:07Z"
+    closed_at: "2026-12-10T21:25:07Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:integrate"
+    decision: advise
+    observation: "NEW pool-level pre-authorisation of an unreviewed structural change: TASK-018 (extract server/errors.ts out of app.ts, touching the DES-003/DES-004 error contract) carried `requires_review: false` — the 1-pt default — with its only oracle being 'the existing error-contract tests pass unmodified'. Both sprint-2 HIGHs were meta-defects of exactly this shape: the agent certifying its own evidence as sufficient. [ORCHESTRATOR: advice ACCEPTED — TASK-018 raised to `requires_review: true` with the reason recorded on the task. TASK-019 left `false`: it is a config task, not code.]"
+    evidence: "TASK-018 was {complexity 1, requires_review false, derives_from [RVW-765, DES-003, DES-004]}; now requires_review true with a review_note; RVW-801/RVW-941 meta-defect class; TASK-019 requires_review false (config)"
+    severity: low
+    timestamp: "2026-12-10T21:25:07Z"
+    closed_at: "2026-12-10T21:25:07Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:integrate"
+    decision: skip
+    observation: "No new measurement — no review pass, test campaign or audit ran, so the archive count stays n=2 (3-sprint threshold unmet) and the sprint-2 reading is unchanged; the compound-close advise about the skipped calibration review stands and is not re-raised."
+    evidence: "review archives: sprint-01, sprint-02 only; no new campaign; test_pass_rate 10 (51/51); health.score 7.1 unchanged since 19:46:05Z"
+    severity: low
+    timestamp: "2026-12-10T21:25:07Z"
+    closed_at: "2026-12-10T21:25:07Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:integrate"
+    decision: skip
+    observation: "Unchanged and still unresolved — no fresh reading is possible: the counter stamp is frozen at 14:15:36Z, earlier than every subsequent close, so an integration-close reading would be a ninth entry computed from a counter that has not moved. The HIGH advise is pending the user's decision on the counter mechanism."
+    evidence: "counters_last_write 2026-12-10T14:15:36.336045Z; consecutive_acceptances 1 (inferred); prior HIGH entry closed_at 2026-12-10T21:15:00Z"
+    severity: high
+    timestamp: "2026-12-10T21:25:07Z"
+    closed_at: "2026-12-10T21:25:07Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:integrate"
+    decision: advise
+    observation: "NEW methodology-doc defect, whose consequence was deliberate compliance: integrate Step 1.2 instructs adding recurring review checks to `review.custom_checks`, but no schema, hook or activity reads that key — only the integrate SKILL/command text mentions it. Axe 1 correctly declined to write inert config (P15 / Meta-4: 'a switch with no effect must not exist'); the defect is in the INSTRUCTION, not the omission. It surfaced after COMPOUND closed, so it is recorded in methodology-feedback.md as a dated addendum (theme 7) rather than silently absorbed."
+    evidence: "grep custom_checks -> only .opencode/skills/integrate/SKILL.md:46 and .opencode/commands/gse-integrate.md:47; config.yaml has no review: section; methodology-feedback.md 'Addendum — observation recorded after this export was written'"
+    severity: low
+    timestamp: "2026-12-10T21:25:07Z"
+    closed_at: "2026-12-10T21:25:07Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:integrate"
+    decision: skip
+    observation: "No new cadence or absence signal — the session continued within the same day (~10 min between the compound and integrate closes) after a sprint already delivered and capitalized; sessions_without_progress stays 1 and is moot with plan.yaml completed."
+    evidence: "sprint-2 span 12:35:30Z -> 21:25:07Z; compound close 21:15:00Z; sessions_without_progress 1 (threshold 2, MOOT)"
+    severity: low
+    timestamp: "2026-12-10T21:25:07Z"
+    closed_at: "2026-12-10T21:25:07Z"
+    sprint: 2
+    summarized: false
+  - axis: pedagogy
+    moment: "activity_close:/gse:integrate"
+    decision: skip
+    observation: "Axis disabled by user choice; no preamble evaluated and no inferred-gap scan run. For the record: COMPOUND Axe 3's LEARN proposal was offered but left unanswered, and unanswered is not acceptance — nothing was persisted to the competency map."
+    evidence: "config.yaml coach.axes.pedagogy: false; learning_preambles: 2 entries; detected_gaps: []"
+    severity: low
+    timestamp: "2026-12-10T21:25:07Z"
+    closed_at: "2026-12-10T21:25:07Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:compound"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T21:15:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:integrate"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T21:25:07Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1443,6 +1524,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T21:15:00Z"
     sprint: 2
     notes: "Sprint 2 capitalization. Axe 1: 7 patterns, 12 process-deviation lessons, 7 debt items, 5 best practices. Axe 2: 100 observations (98 raw ledger + DEC-013/DEC-017) -> 6 themes + 1 dropped with reason; calibration review SKIPPED (<2 canonical Outcome Metrics archives); route = LOCAL EXPORT ONLY -> methodology-feedback.md; ledger condensed 98 -> 8 per-axis summaries. Axe 3: no competency-map change (no user-led evidence); 1 LEARN proposal offered, unanswered, nothing persisted. Step 4.5: alignment.md written, sprint-03 seeded (8 REQs carried), traceability OK (no Gate). Step 5: TASK-001..005 archived. ORDERING DEVIATION: /gse:integrate Axe 1/3 ran BEFORE this close; recorded, not smoothed."
+  - activity: integrate
+    completed_at: "2026-12-10T21:25:07Z"
+    sprint: 2
+    notes: "Sprint 2 integration. Axe 1: TASK-018 (server/errors.ts, RVW-765) + TASK-019 (coverage provider + campaign Environment block, RVW-785/790/809) added to the pool — the could tail went 4 -> 8 pts (flagged: optional debt now half the pool, accruing at ~50% of delivery rate). Axe 2: no-op BY DESIGN — the route chosen was local export only, so no draft exists and nothing was submitted upstream. Axe 3: nothing persisted (LEARN proposal unanswered). DECLINED review.custom_checks: nothing consumes that key, so writing it would be inert config — recorded by the coach as a methodology-doc defect and appended to methodology-feedback.md as theme 7. ORDERING DEVIATION: Axe 1/3 ran BEFORE the compound close (user choice), recorded at both closes. TASK-018 requires_review raised to true on the coach advice (a 1-pt flag default had pre-authorised an unreviewed change to the error contract)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 1           # /gse:go 2026-12-10T~20:10Z: no TASK status changed vs task_status_snapshot (the snapshot was already refreshed to `delivered` by the COMPOUND run in the same session) -> incremented per the mechanical rule. MOOT: sprint 2 is delivered and plan.yaml.status is completed, so this stale-sprint indicator no longer applies; /gse:plan --strategic will reset it at the next promotion.
