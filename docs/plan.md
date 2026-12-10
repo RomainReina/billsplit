@@ -2,24 +2,26 @@
 
 Build plan in the style of `docs/plan-example.md`: one section per task, with an acceptance line and a branch.
 Stack: webapp-ts (React + Vite + TS, Express API, `node:sqlite`). Budget: 3 pts/sprint (9 pts total).
-Status legend: `[next]` · `[todo]`. Branches follow GSE-One's pattern.
+Status legend: `[done]` · `[next]` · `[todo]`. Branches follow GSE-One's pattern.
 **Not listed here:** *Requirements*, *Design*, *Tests strategy*, *Review* — these are GSE-One lifecycle activities run once per sprint, not build tasks.
 
-## Sprint 1 — Data foundation
+**Progress:** **Sprint 1 ✅ done** — delivered as **v0.1.0** on 2026-12-10 (T1–T3). Sprint 2 is next.
 
-### T1 — Members API (add and list)        [next]  (1 pt)
+## Sprint 1 — Data foundation ✅ Done (v0.1.0, 2026-12-10)
+
+### T1 — Members API (add and list)        [done]  (1 pt)  — TASK-001
 Accept: `GET /api/members` lists members; `POST /api/members` adds Alice, Bob, Carol; an empty name is refused (400).
 Branch: gse/sprint-01/feat/members
 
-### T2 — Expense tables and participants        [todo]  (1 pt)
+### T2 — Expense tables and participants        [done]  (1 pt)  — TASK-002
 Accept: a test creates an expense of 90.00 paid by Alice with participants Alice/Bob/Carol and reads it back with its 3 participants.
 Branch: gse/sprint-01/feat/expense-model
 
-### T3 — Expense validation        [todo]  (1 pt)
+### T3 — Expense validation        [done]  (1 pt)  — TASK-003
 Accept: validation rejects amount <= 0, an empty description, an unknown payer and zero participants; accepts 90.00 paid by Alice shared by all 3.
 Branch: gse/sprint-01/feat/validation
 
-## Sprint 2 — Core features (the computations)
+## Sprint 2 — Core features (the computations)  [next]
 
 ### T4 — Add-expense endpoint        [todo]  (1 pt)
 Accept: `POST /api/expenses` stores a valid expense and returns 400 for each invalid case; a repayment (Bob pays Alice 20.00) is stored as an ordinary expense.
@@ -29,8 +31,8 @@ Branch: gse/sprint-02/feat/expenses-api
 Accept: `GET /api/balances` for 90.00 (Alice) + 15.00 (Bob), both equal split → Alice +55.00, Bob −20.00, Carol −35.00, sum 0.00.
 Branch: gse/sprint-02/feat/balances
 
-### T6 — Settle-up (greedy)        [todo]  (1 pt)
-Accept: `GET /api/settle-up` for those balances → exactly 2 payments: Carol → Alice 35.00, Bob → Alice 20.00.
+### T6 — Settle-up (exact minimum)        [todo]  (1 pt)
+Accept: `GET /api/settle-up` for those balances → exactly 2 payments: Carol → Alice 35.00, Bob → Alice 20.00 (exact minimum per DEC-006).
 Branch: gse/sprint-02/feat/settle-up
 
 ## Sprint 3 — Product (make it real)
