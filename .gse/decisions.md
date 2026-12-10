@@ -41,3 +41,79 @@
   - impacts: [REQ-001, TASK-002]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-003 — Balances are derived from the expense ledger
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Net balances are derived from the expense list on read; no stored balance is kept.
+- **Context:** REQ-002/REQ-003 need each member's balance and a settle-up; a stored balance can drift from the ledger.
+- **Options considered:** derive on read · store a running balance per member
+- **Chosen:** derive on read
+- **Rationale:** single source of truth; the "sum to 0.00" invariant holds by construction; simplest to test.
+- **Consequence horizon:**
+  - **Now:** balances recomputed on each `GET /api/balances` (cheap at this scale).
+  - **3 months:** if the ledger grows large, a cached view can be added without changing the model.
+  - **1 year:** still correct; recomputation is the reference for any future cache.
+- **Reversibility:** Medium cost
+- **Review trigger:** if `GET /api/balances` exceeds the REQ-102 target.
+- **Traces:**
+  - derives_from: [REQ-002, REQ-003]
+  - impacts: [DES-001, TASK-005, TASK-006]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-004 — Public, unauthenticated access accepted for an ephemeral demo
+
+- **Sprint:** 1
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** The app stays public and unauthenticated (no accounts); the residual read/write exposure is accepted for a short-lived course demo, with obligations.
+- **Context:** HIGH finding H1 of the design-time security pass. No accounts by design; the course deploy cannot pass environment variables/secrets.
+- **Options considered:** edge gate · shared application token · accept with documented obligations
+- **Chosen:** accept with documented obligations
+- **Excluded alternative:** shared API token — excluded because the course deploy (`/gse-deploy`) cannot pass environment variables or secrets to the app.
+- **Rationale:** matches the card's scope (no accounts) and the deploy constraints; a demo does not justify an auth layer.
+- **Consequence horizon:**
+  - **Now:** anyone with the URL can read and write the shared ledger.
+  - **3 months:** the app and its data are deleted at the end of the course.
+  - **1 year:** not applicable.
+- **Reversibility:** Medium cost
+- **Review trigger:** before any longer-lived or non-demo use.
+- **Traces:**
+  - derives_from: [REQ-004, REQ-101]
+  - impacts: [DES-002]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-005 — Per-IP rate limiting deferred; bounded row caps instead
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** No per-IP rate limiting in sprint 1; rely on bounded row caps (≤ 50 members, ≤ 5,000 expenses), participant-array bounds, and the 100 KB request-body limit.
+- **Context:** HIGH finding H2 — an unauthenticated client could grow the store unbounded (disk fill) and amplify recompute cost (REQ-102).
+- **Options considered:** add `express-rate-limit` now · defer with bounded caps
+- **Chosen:** defer with bounded caps
+- **Rationale:** keeps sprint 1 within its 3-point budget; the caps remove the unbounded-growth vector; the demo is short-lived.
+- **Consequence horizon:**
+  - **Now:** bulk writes remain possible, but bounded by the caps.
+  - **3 months:** the app is gone.
+  - **1 year:** not applicable.
+- **Reversibility:** Low cost
+- **Review trigger:** before any longer-lived deployment.
+- **Traces:**
+  - derives_from: [REQ-101, REQ-102]
+  - impacts: [DES-001, DES-002]
+- **Status:** accepted
+- **Decided by:** user
