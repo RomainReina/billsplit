@@ -243,6 +243,35 @@ route the lessons somewhere that is actually read.
 of the methodology stating an invariant while nothing enforces it. Three instances in one sprint is
 a pattern, not three accidents.
 
+### Theme 8 (post-export): the push hook reads the first `review_findings_open` in the file, not the field
+
+**Observation:** after sprint 2's delivery, `git push` printed
+**`WARNING: 1 open review findings`** while the authoritative counter was **0**. Root cause, from
+`.opencode/plugins/gse-guardrails.ts` (~line 76):
+
+```ts
+const m = status.match(/review_findings_open:\s*(\d+)/)   // first match in the WHOLE document
+```
+
+The regex is unanchored, so it takes the **first** occurrence anywhere in `status.yaml` — which is
+line 210, inside a coach observation's `evidence` string that **quotes the historical sprint-1 value
+`1`**. The real top-level field is at line 1537 (`0`). So the hook read a quote as if it were the
+value.
+
+This is the sharpest form of the sprint's recurring class, because of *who* caused it: the agent's
+own ledger narrated the counter's history in free text, and that narration silently broke the tool
+that reads the ledger. It is the same defect shape as theme 2 (audit extractors) and lives in the
+same file as theme 6 (workdir scoping) — **three extractor defects in the project's own tooling**.
+
+**Source:** `.opencode/plugins/gse-guardrails.ts:76` (`tool.execute.after`, push branch);
+`status.yaml:210` (first match) vs `status.yaml:1537` (the field); observed on both
+`git push origin main` and `git push origin v0.2.0` at 2026-12-10T21:3xZ.
+
+**Proposed improvement:** anchor the match to the top-level key —
+`/^review_findings_open:\s*(\d+)/m` — or, better, parse `status.yaml` as YAML and read the field,
+so free-text strings can never masquerade as values. The same anchoring discipline should be applied
+to every `status.yaml`/`plan.yaml` regex in the plugin and in `project-audit.py`.
+
 ## Next steps
 
 - **Nothing is pending upstream.** These themes stay local; if a later sprint repeats one, the
