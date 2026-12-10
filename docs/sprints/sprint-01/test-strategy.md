@@ -111,6 +111,8 @@ gse:
 
 ## E2E Tests
 
+> _Inform: the E2E level is **deferred for sprint 1** (no Docker daemon in this environment; TST-018's subject — the deployed container — does not exist until TASK-007/`/gse:deploy`). Per **DEC-007**._
+
 ### TST-018 — One container serves the app (platform + memory)
 - **Validates:** REQ-101 · build image → `docker inspect` Architecture = **arm64**; start container → `/` returns 200 within 2 min; container RSS ≤ **512 MB**
 - **Level:** e2e

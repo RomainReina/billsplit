@@ -142,3 +142,25 @@
   - impacts: [REQ-003, TASK-006]
 - **Status:** accepted
 - **Decided by:** agent
+
+### DEC-007 — E2E test level deferred for sprint 1
+
+- **Sprint:** 1
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:deliver
+- **Branch:** gse/sprint-01/integration
+- **Decision:** The declared E2E level (TST-018, TST-024) is deferred for sprint 1; delivery proceeds with unit/integration/policy coverage.
+- **Context:** Guardrail 2 — the strategy declares an E2E level with no TCP campaign covering it. No Docker daemon is available in this environment, and TST-018's subject (the running container) does not exist until TASK-007 / `/gse:deploy`.
+- **Options considered:** run the E2E level now (blocked) · defer the level (chosen)
+- **Chosen:** defer with an Inform note in `test-strategy.md`
+- **Excluded alternative:** run the E2E level now — excluded because Docker is unavailable here and the deployed container the test asserts on does not exist yet.
+- **Rationale:** E2E is meaningfully runnable only once the deploy task exists; deferring keeps the sprint honest.
+- **Reversibility:** Low cost
+- **Review trigger:** when TASK-007/`/gse:deploy` lands (sprint 3).
+- **Traces:**
+  - derives_from: [RVW-218]
+  - impacts: [TST-018, TST-024]
+- **Status:** accepted
+- **Decided by:** user
