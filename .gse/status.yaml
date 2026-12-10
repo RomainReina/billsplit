@@ -79,15 +79,96 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # At each sprint close, /gse:compound Axe 2 summarizes raw observations
 # into condensed trend entries (but does NOT purge them) — this keeps
 # the ledger bounded in size while preserving historical signal.
-workflow_observations: []              # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
+workflow_observations:                 # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
+  # --- /gse:go after recovery check (post-recovery workflow overview, axes 2-8) ---
+  # All axes evaluated to `skip`: sprint 0 baseline, no cross-sprint signal exists yet.
+  # Trace kept so /gse:audit can distinguish "coach ran, nothing to report" from "coach never ran".
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No calibration signal — profile created 2026-12-10; no interaction history to compare declared vs observed behaviour."
+    evidence: "profile_drift_signals: {} (empty)"
+    severity: low
+    timestamp: "2026-12-10T09:43:36Z"
+    closed_at: "2026-12-10T09:43:36Z"
+    sprint: 0
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No velocity signal — sprint 0 baseline; no plan.yaml and no completed sprint to measure pace against."
+    evidence: "plan.yaml: absent; activity_history: 0 entries"
+    severity: low
+    timestamp: "2026-12-10T09:43:36Z"
+    closed_at: "2026-12-10T09:43:36Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No flow signal — no sprint workflow yet; no skipped or re-run activities to evaluate."
+    evidence: "plan.yaml: absent; workflow.skipped: n/a"
+    severity: low
+    timestamp: "2026-12-10T09:43:36Z"
+    closed_at: "2026-12-10T09:43:36Z"
+    sprint: 0
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No trend signal — a single green test run (5 passing) is one data point, not a trend; no sprint review archives exist."
+    evidence: "review.md archives: 0; test campaigns: 1 (baseline, 5 pass)"
+    severity: low
+    timestamp: "2026-12-10T09:43:36Z"
+    closed_at: "2026-12-10T09:43:36Z"
+    sprint: 0
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No engagement signal — no Gate sequences yet; acceptance counter at rest."
+    evidence: "consecutive_acceptances: 0; pushback_dismissed: 0"
+    severity: low
+    timestamp: "2026-12-10T09:43:36Z"
+    closed_at: "2026-12-10T09:43:36Z"
+    sprint: 0
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No deviation signal — no decisions journal and no sanctioned activity bypassed at baseline."
+    evidence: "decisions.md: absent; activity skips: 0"
+    severity: low
+    timestamp: "2026-12-10T09:43:36Z"
+    closed_at: "2026-12-10T09:43:36Z"
+    sprint: 0
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No sustainability signal — no session cadence or sprint point totals recorded yet (sprint 0)."
+    evidence: "sprint point totals: n/a; first session"
+    severity: low
+    timestamp: "2026-12-10T09:43:36Z"
+    closed_at: "2026-12-10T09:43:36Z"
+    sprint: 0
+    summarized: false
 
-last_activity: "/gse:go"                 # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T09:43:36Z"            # ISO 8601 timestamp
+last_activity: "/gse:assess"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T09:45:57Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []                   # list of { activity, completed_at, sprint, notes }
+activity_history:                      # list of { activity, completed_at, sprint, notes }
+  - activity: /gse:go
+    completed_at: "2026-12-10T09:43:36Z"
+    sprint: 0
+    notes: "adopt existing project + HUG profile; lifecycle mode = Full"
+  - activity: /gse:assess
+    completed_at: "2026-12-10T09:45:57Z"
+    sprint: 0
+    notes: "gap analysis; 7 candidate TASKs seeded in the pool (GAP-01..07)"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
