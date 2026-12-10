@@ -1,0 +1,48 @@
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+
+version: 1
+id: "PLN-001"
+sprint: 1
+mode: full
+status: active
+goal: "Sprint 1 — data foundation: members API, expense model, validation."
+
+tasks:
+  - id: TASK-001
+    order: 1
+    complexity: 1
+    branch: gse/sprint-01/feat/members
+  - id: TASK-002
+    order: 2
+    complexity: 1
+    branch: gse/sprint-01/feat/expense-model
+  - id: TASK-003
+    order: 3
+    complexity: 1
+    branch: gse/sprint-01/feat/validation
+
+budget:
+  total: 3
+  consumed: 0
+  remaining: 3
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:
+    - {activity: collect, completed_at: null, notes: "LC01 inventory (timestamp not recorded)"}
+    - {activity: assess, completed_at: "2026-12-10T09:45:57Z", notes: "gap analysis; 7 candidate tasks seeded"}
+    - {activity: plan, completed_at: "2026-12-10T10:18:49Z", notes: "sprint 1 plan; pool reconciled with docs/plan.md"}
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
+  skipped: []
+
+coherence:
+  last_evaluated: "2026-12-10T10:18:49Z"
+  scope_changes: []
+  alerts: []
+
+risks: []
+
+created: "2026-12-10T10:18:49Z"
+updated: "2026-12-10T10:18:49Z"

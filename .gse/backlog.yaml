@@ -2,100 +2,104 @@
 # Single source of truth for all work items (TASK).
 # Items are either in the pool (sprint: null) or assigned to a sprint.
 # Git state is tracked per-TASK — no separate worktree tracking file.
+#
+# Reconciled with docs/plan.md (9 build tasks) at /gse:plan --strategic (sprint 1).
+# The earlier ASSESS candidates were superseded before any artefact referenced them
+# (sprint 0, planning phase), so the pool is re-seeded 1:1 with docs/plan.md T1..T9.
 
 items:
   - id: TASK-001
-    title: "Define BillSplit requirements (REQs)"
-    description: "Turn docs/project.md and docs/intent.md into testable requirements with Given/When/Then acceptance criteria."
-    artefact_type: requirement
-    sprint: null
+    title: "Members API (add and list)"
+    description: "GET /api/members lists members; POST /api/members adds a member. Flatmates as data, not accounts."
+    artefact_type: code
+    sprint: 1
     priority: must
-    complexity: 2
+    complexity: 1
     traces:
       implements: []
       derives_from: [INT-001]
-    acceptance_criteria: "reqs.md holds active REQs covering the 4 card requirements, each with a numeric acceptance example."
-    status: open
-    requires_review: false
+    acceptance_criteria: "GET /api/members lists the members; POST /api/members adds Alice, Bob, Carol; an empty name is refused (400)."
+    status: planned
+    requires_review: true
     delivered_at: null
     completed_at: null
     origin: plan
-    origin_ref: "GAP-01"
+    origin_ref: "docs/plan.md#T1"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/feat/members"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-002
-    title: "Design the data model and API contract"
-    description: "Members, expenses, expense_participants tables; endpoints POST /api/expenses, GET /api/expenses, GET /api/balances, GET /api/settle-up."
-    artefact_type: design
-    sprint: null
+    title: "Expense tables and participants"
+    description: "expenses and expense_participants tables plus read/write functions."
+    artefact_type: code
+    sprint: 1
     priority: must
-    complexity: 2
+    complexity: 1
     traces:
       implements: []
       derives_from: [INT-001]
-    acceptance_criteria: "design.md documents the tables, routes, request/response shapes and money-in-cents rule."
-    status: open
-    requires_review: false
+    acceptance_criteria: "A test creates an expense of 90.00 paid by Alice with participants Alice/Bob/Carol and reads it back with its 3 participants."
+    status: planned
+    requires_review: true
     delivered_at: null
     completed_at: null
     origin: plan
-    origin_ref: "GAP-02"
+    origin_ref: "docs/plan.md#T2"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/feat/expense-model"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-003
-    title: "Members and expenses API (add expense with validation)"
-    description: "Members list; add expense validating amount>0 (cents), description, payer is a member, >=1 participant; repayment recorded as an expense."
+    title: "Expense validation"
+    description: "Validation rules for an added expense: amount > 0 (cents), non-empty description, payer is a member, at least one participant."
     artefact_type: code
-    sprint: null
+    sprint: 1
     priority: must
-    complexity: 3
+    complexity: 1
     traces:
-      implements: [REQ-001]
+      implements: []
       derives_from: [INT-001]
-    acceptance_criteria: "90.00 paid by Alice shared by 3 -> accepted; 0.00 -> 400. Repayment Bob->Alice 20.00 clears the debt."
-    status: open
+    acceptance_criteria: "Rejects amount <= 0, an empty description, an unknown payer and zero participants; accepts 90.00 paid by Alice shared by all 3."
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: plan
-    origin_ref: "GAP-03"
+    origin_ref: "docs/plan.md#T3"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/feat/validation"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-004
-    title: "Balances and settle-up computation"
-    description: "Derive each member's net balance from the expenses (sums to zero) and the greedy settle-up (largest debtor pays largest creditor)."
+    title: "Add-expense endpoint"
+    description: "POST /api/expenses stores a valid expense; a repayment is stored as an ordinary expense."
     artefact_type: code
     sprint: null
     priority: must
-    complexity: 3
+    complexity: 1
     traces:
-      implements: [REQ-002, REQ-003]
+      implements: []
       derives_from: [INT-001]
-    acceptance_criteria: "90.00(Alice)+15.00(Bob) equal split -> Alice +55.00, Bob -20.00, Carol -35.00; settle-up = Carol->Alice 35.00, Bob->Alice 20.00 (2 payments)."
+    acceptance_criteria: "POST /api/expenses stores a valid expense and returns 400 for each invalid case; a repayment (Bob pays Alice 20.00) is stored as an ordinary expense."
     status: open
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: plan
-    origin_ref: "GAP-04"
+    origin_ref: "docs/plan.md#T4"
     git:
       branch: null
       branch_status: null
@@ -105,22 +109,22 @@ items:
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-005
-    title: "UI: add expense, balances, settle-up"
-    description: "React pages calling the server only through src/api.ts; server-side persistence proven across reload and a second browser."
+    title: "Net balances"
+    description: "GET /api/balances derives each member's net balance from the expenses (equal split)."
     artefact_type: code
     sprint: null
     priority: must
-    complexity: 3
+    complexity: 1
     traces:
-      implements: [REQ-004]
+      implements: []
       derives_from: [INT-001]
-    acceptance_criteria: "Add 2 expenses, reload and open a second browser -> both expenses and the balances are still there."
+    acceptance_criteria: "GET /api/balances for 90.00 (Alice) + 15.00 (Bob), both equal split -> Alice +55.00, Bob -20.00, Carol -35.00, sum 0.00."
     status: open
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: plan
-    origin_ref: "GAP-05"
+    origin_ref: "docs/plan.md#T5"
     git:
       branch: null
       branch_status: null
@@ -130,22 +134,22 @@ items:
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-006
-    title: "Test strategy and tests for validation, balances, settle-up"
-    description: "Validation tests (API), balance/settle-up unit tests, persistence test; keep the course Dockerfile green."
-    artefact_type: test
+    title: "Settle-up (greedy)"
+    description: "GET /api/settle-up: largest debtor pays largest creditor until settled."
+    artefact_type: code
     sprint: null
     priority: must
-    complexity: 2
+    complexity: 1
     traces:
-      implements: [REQ-001, REQ-002, REQ-003, REQ-004]
+      implements: []
       derives_from: [INT-001]
-    acceptance_criteria: "test-strategy.md defined; the suite covers each acceptance example and passes during the Docker build."
+    acceptance_criteria: "GET /api/settle-up for those balances -> exactly 2 payments: Carol -> Alice 35.00, Bob -> Alice 20.00."
     status: open
-    requires_review: false
+    requires_review: true
     delivered_at: null
     completed_at: null
     origin: plan
-    origin_ref: "GAP-06"
+    origin_ref: "docs/plan.md#T6"
     git:
       branch: null
       branch_status: null
@@ -155,8 +159,58 @@ items:
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-007
-    title: "README project card"
-    description: "Pitch, how to run, live address, known limits."
+    title: "Persistence across reload and browsers"
+    description: "SQLite under DATA_DIR; data survives a restart and is shared across browsers."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [INT-001]
+    acceptance_criteria: "Add 2 expenses, restart the server and open a second browser -> both expenses and the balances are still there (SQLite under DATA_DIR)."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "docs/plan.md#T7"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+  - id: TASK-008
+    title: "UI: members, add expense, balances, settle-up"
+    description: "React pages calling the server only through src/api.ts."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [INT-001]
+    acceptance_criteria: "A test adds an expense and sees the balances list and the settle-up payments on the page."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "docs/plan.md#T8"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+  - id: TASK-009
+    title: "README and demo script"
+    description: "Pitch, how to run, live address, known limits; 5-7 min demo script."
     artefact_type: doc
     sprint: null
     priority: should
@@ -164,13 +218,13 @@ items:
     traces:
       implements: []
       derives_from: [INT-001]
-    acceptance_criteria: "README shows the pitch, run steps and known limits."
+    acceptance_criteria: "The README shows the pitch, how to run the app, the live address and the known limits; a 5-7 min demo script lists the steps to show."
     status: open
     requires_review: false
     delivered_at: null
     completed_at: null
     origin: plan
-    origin_ref: "GAP-07"
+    origin_ref: "docs/plan.md#T9"
     git:
       branch: null
       branch_status: null
@@ -192,38 +246,16 @@ items:
   #     derives_from: []                 # design/intent this derives from [DES-NNN, INT-NNN, ...]
   #   acceptance_criteria: ""            # User-visible success definition
   #   status: open                       # open | planned | in-progress | review | reviewed | fixing | done | delivered | deferred
-  #                                      # `review`   : produced, awaiting /gse:review
-  #                                      # `reviewed` : reviewed clean (no HIGH/MEDIUM findings) — ready to merge
-  #                                      # `done`     : reviewed + fixed (FIX applied) — ready to merge
-  #                                      # `delivered`: merged by /gse:deliver
   #   requires_review: true              # set false for complexity <= 1 OR --no-review OR spikes
   #   delivered_at: null                 # ISO 8601 timestamp, set by /gse:deliver Step 5 — Cleanup
-  #   completed_at: null                 # ISO 8601 timestamp, set when status → done or reviewed (terminal pre-merge states)
+  #   completed_at: null                 # ISO 8601 timestamp, set when status -> done or reviewed
   #   origin: user                       # plan | review | collect | user | import | ad-hoc | advisor
-  #                                      # `advisor`: a ticket left by an external advisor (trainer, mentor, expert)
-  #                                      # as a GitHub issue labelled `gse-advisor` — studied in /gse:plan --strategic Step 0.4
-  #   origin_ref: null                   # Reference to originating artefact (advisor: the issue URL)
+  #   origin_ref: null                   # Reference to originating artefact
   #   git:
   #     branch: null                     # e.g., gse/sprint-01/feat/auth
   #     branch_status: null              # null | planned | active | merged | deleted
-  #     worktree: null                   # e.g., .worktrees/sprint-01-feat-auth
+  #     worktree: null
   #     worktree_status: null            # null | active | removed
-  #     last_commit: null                # ISO 8601 timestamp
+  #     last_commit: null
   #     uncommitted_changes: 0
-  #   github_issue: null                 # GitHub issue number, null if not enabled (top-level, not nested in traces)
-  #   # --- artefact_type: spike extensions ---
-  #   question: null                     # spike-specific: the technical question to answer
-  #   complexity_cap: null               # spike-specific: integer cap (max 3 per spec §12.3 — Unified Backlog spike rules)
-  #   deliverable: true                  # false for spikes (cannot be merged to main)
-  #   outcome: null                      # spike-specific: pending | yes | no | partial (after completion)
-  #   # Test evidence — written by /gse:produce and /gse:tests --run,
-  #   # read by /gse:review guardrail and /gse:deliver.
-  #   test_evidence:
-  #     status: absent                   # absent | pass | fail | skipped
-  #     campaign_ref: null               # path to test-reports/campaign-*.md
-  #     timestamp: null                  # ISO 8601 of last run
-  #     pass_rate: null                  # % of tests passing (0-100)
-  #     code_coverage: null              # % line coverage (0-100)
-  #     summary: null                    # human-readable one-liner
-  #   created: ""                        # ISO 8601 timestamp
-  #   updated: ""                        # ISO 8601 timestamp
+  #   github_issue: null
