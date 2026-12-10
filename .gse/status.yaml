@@ -92,9 +92,6 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # into condensed trend entries (but does NOT purge them) — this keeps
 # the ledger bounded in size while preserving historical signal.
 workflow_observations:                 # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
-  # --- /gse:go after recovery check (post-recovery workflow overview, axes 2-8) ---
-  # All axes evaluated to `skip`: sprint 0 baseline, no cross-sprint signal exists yet.
-  # Trace kept so /gse:audit can distinguish "coach ran, nothing to report" from "coach never ran".
   - axis: profile_calibration
     moment: "/gse:go after recovery check"
     decision: skip
@@ -175,7 +172,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:35:30Z"
     closed_at: "2026-12-10T12:35:30Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: profile_calibration
     moment: "activity_close:/gse:collect"
     decision: skip
@@ -185,7 +182,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:35:30Z"
     closed_at: "2026-12-10T12:35:30Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sprint_velocity
     moment: "activity_close:/gse:collect"
     decision: advise
@@ -195,7 +192,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:35:30Z"
     closed_at: "2026-12-10T12:35:30Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "activity_close:/gse:collect"
     decision: advise
@@ -205,7 +202,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:35:30Z"
     closed_at: "2026-12-10T12:35:30Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "activity_close:/gse:collect"
     decision: skip
@@ -215,7 +212,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:35:30Z"
     closed_at: "2026-12-10T12:35:30Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "activity_close:/gse:collect"
     decision: skip
@@ -225,7 +222,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:35:30Z"
     closed_at: "2026-12-10T12:35:30Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:collect"
     decision: skip
@@ -235,7 +232,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:35:30Z"
     closed_at: "2026-12-10T12:35:30Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "activity_close:/gse:collect"
     decision: skip
@@ -245,7 +242,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:35:30Z"
     closed_at: "2026-12-10T12:35:30Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:assess closure (sprint 2 opening sequence) — coach invocation ---
   - axis: pedagogy
     moment: "activity_start:/gse:assess"
@@ -256,7 +253,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:44:41Z"
     closed_at: "2026-12-10T12:44:41Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "activity_close:/gse:assess"
     decision: advise
@@ -266,7 +263,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:44:41Z"
     closed_at: "2026-12-10T12:44:41Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sprint_velocity
     moment: "activity_close:/gse:assess"
     decision: skip
@@ -276,7 +273,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:44:41Z"
     closed_at: "2026-12-10T12:44:41Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: profile_calibration
     moment: "activity_close:/gse:assess"
     decision: skip
@@ -286,7 +283,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:44:41Z"
     closed_at: "2026-12-10T12:44:41Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "activity_close:/gse:assess"
     decision: skip
@@ -296,7 +293,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:44:41Z"
     closed_at: "2026-12-10T12:44:41Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "activity_close:/gse:assess"
     decision: skip
@@ -306,7 +303,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:44:41Z"
     closed_at: "2026-12-10T12:44:41Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:assess"
     decision: skip
@@ -316,7 +313,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:44:41Z"
     closed_at: "2026-12-10T12:44:41Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "activity_close:/gse:assess"
     decision: skip
@@ -326,7 +323,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T12:44:41Z"
     closed_at: "2026-12-10T12:44:41Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- Sprint promotion + /gse:plan closure — coach invocation (sprint 2 promotion) ---
   - axis: sprint_velocity
     moment: "sprint_promotion:/gse:plan --strategic"
@@ -337,7 +334,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:03:05Z"
     closed_at: "2026-12-10T13:03:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "sprint_promotion:/gse:plan --strategic"
     decision: advise
@@ -347,7 +344,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:03:05Z"
     closed_at: "2026-12-10T13:03:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "sprint_promotion:/gse:plan --strategic"
     decision: skip
@@ -357,7 +354,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:03:05Z"
     closed_at: "2026-12-10T13:03:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "sprint_promotion:/gse:plan --strategic"
     decision: skip
@@ -367,7 +364,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:03:05Z"
     closed_at: "2026-12-10T13:03:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: profile_calibration
     moment: "activity_close:/gse:plan"
     decision: skip
@@ -377,7 +374,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:03:05Z"
     closed_at: "2026-12-10T13:03:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "activity_close:/gse:plan"
     decision: skip
@@ -387,7 +384,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:03:05Z"
     closed_at: "2026-12-10T13:03:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:plan"
     decision: skip
@@ -397,7 +394,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:03:05Z"
     closed_at: "2026-12-10T13:03:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:reqs closure (sprint 2) — coach invocation ---
   - axis: pedagogy
     moment: "activity_start:/gse:reqs"
@@ -408,7 +405,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:23:57Z"
     closed_at: "2026-12-10T13:23:57Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: profile_calibration
     moment: "activity_close:/gse:reqs"
     decision: skip
@@ -418,7 +415,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:23:57Z"
     closed_at: "2026-12-10T13:23:57Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sprint_velocity
     moment: "activity_close:/gse:reqs"
     decision: advise
@@ -428,7 +425,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:23:57Z"
     closed_at: "2026-12-10T13:23:57Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "activity_close:/gse:reqs"
     decision: skip
@@ -438,7 +435,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:23:57Z"
     closed_at: "2026-12-10T13:23:57Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "activity_close:/gse:reqs"
     decision: skip
@@ -448,7 +445,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:23:57Z"
     closed_at: "2026-12-10T13:23:57Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "activity_close:/gse:reqs"
     decision: skip
@@ -458,7 +455,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:23:57Z"
     closed_at: "2026-12-10T13:23:57Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:reqs"
     decision: advise
@@ -468,7 +465,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:23:57Z"
     closed_at: "2026-12-10T13:23:57Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "activity_close:/gse:reqs"
     decision: skip
@@ -478,7 +475,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:23:57Z"
     closed_at: "2026-12-10T13:23:57Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:design closure (sprint 2) — coach invocation ---
   - axis: profile_calibration
     moment: "activity_close:/gse:design"
@@ -489,7 +486,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:49:01Z"
     closed_at: "2026-12-10T13:49:01Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sprint_velocity
     moment: "activity_close:/gse:design"
     decision: advise
@@ -499,7 +496,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:49:01Z"
     closed_at: "2026-12-10T13:49:01Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "activity_close:/gse:design"
     decision: skip
@@ -509,7 +506,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:49:01Z"
     closed_at: "2026-12-10T13:49:01Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "activity_close:/gse:design"
     decision: skip
@@ -519,7 +516,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:49:01Z"
     closed_at: "2026-12-10T13:49:01Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "activity_close:/gse:design"
     decision: skip
@@ -529,7 +526,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:49:01Z"
     closed_at: "2026-12-10T13:49:01Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:design"
     decision: advise
@@ -539,7 +536,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:49:01Z"
     closed_at: "2026-12-10T13:49:01Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "activity_close:/gse:design"
     decision: skip
@@ -549,7 +546,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:49:01Z"
     closed_at: "2026-12-10T13:49:01Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:go after recovery check (sprint 2) — coach invocation, Step 2.8 ---
   - axis: profile_calibration
     moment: "/gse:go after recovery check"
@@ -560,7 +557,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:55:24Z"
     closed_at: "2026-12-10T13:55:24Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sprint_velocity
     moment: "/gse:go after recovery check"
     decision: advise
@@ -570,7 +567,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:55:24Z"
     closed_at: "2026-12-10T13:55:24Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "/gse:go after recovery check"
     decision: skip
@@ -580,7 +577,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:55:24Z"
     closed_at: "2026-12-10T13:55:24Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "/gse:go after recovery check"
     decision: skip
@@ -590,7 +587,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:55:24Z"
     closed_at: "2026-12-10T13:55:24Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "/gse:go after recovery check"
     decision: skip
@@ -600,7 +597,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:55:24Z"
     closed_at: "2026-12-10T13:55:24Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "/gse:go after recovery check"
     decision: advise
@@ -610,7 +607,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:55:24Z"
     closed_at: "2026-12-10T13:55:24Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "/gse:go after recovery check"
     decision: skip
@@ -620,7 +617,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:55:24Z"
     closed_at: "2026-12-10T13:55:24Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:preview closure (sprint 2) — coach invocation ---
   - axis: workflow_health
     moment: "activity_close:/gse:preview"
@@ -631,7 +628,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:58:37Z"
     closed_at: "2026-12-10T13:58:37Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: profile_calibration
     moment: "activity_close:/gse:preview"
     decision: advise
@@ -641,7 +638,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:58:37Z"
     closed_at: "2026-12-10T13:58:37Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sprint_velocity
     moment: "activity_close:/gse:preview"
     decision: skip
@@ -651,7 +648,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:58:37Z"
     closed_at: "2026-12-10T13:58:37Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "activity_close:/gse:preview"
     decision: skip
@@ -661,7 +658,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:58:37Z"
     closed_at: "2026-12-10T13:58:37Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "activity_close:/gse:preview"
     decision: skip
@@ -671,7 +668,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:58:37Z"
     closed_at: "2026-12-10T13:58:37Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:preview"
     decision: skip
@@ -681,7 +678,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:58:37Z"
     closed_at: "2026-12-10T13:58:37Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "activity_close:/gse:preview"
     decision: skip
@@ -691,7 +688,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:58:37Z"
     closed_at: "2026-12-10T13:58:37Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:tests closure (sprint 2) — coach invocation ---
   - axis: profile_calibration
     moment: "activity_close:/gse:tests"
@@ -702,7 +699,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:02:53Z"
     closed_at: "2026-12-10T14:02:53Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sprint_velocity
     moment: "activity_close:/gse:tests"
     decision: advise
@@ -712,7 +709,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:02:53Z"
     closed_at: "2026-12-10T14:02:53Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "activity_close:/gse:tests"
     decision: skip
@@ -722,7 +719,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:02:53Z"
     closed_at: "2026-12-10T14:02:53Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "activity_close:/gse:tests"
     decision: skip
@@ -732,7 +729,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:02:53Z"
     closed_at: "2026-12-10T14:02:53Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "activity_close:/gse:tests"
     decision: skip
@@ -742,7 +739,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:02:53Z"
     closed_at: "2026-12-10T14:02:53Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:tests"
     decision: skip
@@ -752,7 +749,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:02:53Z"
     closed_at: "2026-12-10T14:02:53Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "activity_close:/gse:tests"
     decision: skip
@@ -762,7 +759,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:02:53Z"
     closed_at: "2026-12-10T14:02:53Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:produce closure (TASK-004) — coach invocation ---
   - axis: sprint_velocity
     moment: "activity_close:/gse:produce"
@@ -773,7 +770,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:15:49Z"
     closed_at: "2026-12-10T14:15:49Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "activity_close:/gse:produce"
     decision: skip
@@ -783,7 +780,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:15:49Z"
     closed_at: "2026-12-10T14:15:49Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "activity_close:/gse:produce"
     decision: skip
@@ -793,7 +790,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:15:49Z"
     closed_at: "2026-12-10T14:15:49Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:produce"
     decision: skip
@@ -803,7 +800,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:15:49Z"
     closed_at: "2026-12-10T14:15:49Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "activity_close:/gse:produce"
     decision: skip
@@ -813,7 +810,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:15:49Z"
     closed_at: "2026-12-10T14:15:49Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: profile_calibration
     moment: "activity_close:/gse:produce"
     decision: skip
@@ -823,7 +820,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:15:49Z"
     closed_at: "2026-12-10T14:15:49Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:go after recovery check (post-PRODUCE) — coach invocation ---
   - axis: engagement_pattern
     moment: "/gse:go after recovery check"
@@ -834,7 +831,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:20:00Z"
     closed_at: "2026-12-10T14:20:00Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: pedagogy
     moment: "/gse:go after recovery check"
     decision: disabled
@@ -844,7 +841,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:20:00Z"
     closed_at: "2026-12-10T14:20:00Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sprint_velocity
     moment: "/gse:go after recovery check"
     decision: skip
@@ -854,7 +851,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:20:00Z"
     closed_at: "2026-12-10T14:20:00Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "/gse:go after recovery check"
     decision: skip
@@ -864,7 +861,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:20:00Z"
     closed_at: "2026-12-10T14:20:00Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "/gse:go after recovery check"
     decision: skip
@@ -874,7 +871,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:20:00Z"
     closed_at: "2026-12-10T14:20:00Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "/gse:go after recovery check"
     decision: skip
@@ -884,7 +881,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:20:00Z"
     closed_at: "2026-12-10T14:20:00Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "/gse:go after recovery check"
     decision: skip
@@ -894,7 +891,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:20:00Z"
     closed_at: "2026-12-10T14:20:00Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: profile_calibration
     moment: "/gse:go after recovery check"
     decision: skip
@@ -904,7 +901,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:20:00Z"
     closed_at: "2026-12-10T14:20:00Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- RECORD CORRECTION (RVW-808, applied at the group-D fix) ---
   - axis: engagement_pattern
     moment: "record-correction:/gse:fix (RVW-808)"
@@ -915,7 +912,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T14:20:00Z"
     closed_at: "2026-12-10T14:20:00Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:fix closure (sprint 2) — coach invocation ---
   - axis: sprint_velocity
     moment: "activity_close:/gse:fix"
@@ -926,7 +923,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T15:04:39Z"
     closed_at: "2026-12-10T15:04:39Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:fix"
     decision: advise
@@ -936,7 +933,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T15:04:39Z"
     closed_at: "2026-12-10T15:04:39Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "activity_close:/gse:fix"
     decision: advise
@@ -946,7 +943,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T15:04:39Z"
     closed_at: "2026-12-10T15:04:39Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: pedagogy
     moment: "activity_close:/gse:fix"
     decision: disabled
@@ -956,7 +953,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T15:04:39Z"
     closed_at: "2026-12-10T15:04:39Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: profile_calibration
     moment: "activity_close:/gse:fix"
     decision: skip
@@ -966,7 +963,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T15:04:39Z"
     closed_at: "2026-12-10T15:04:39Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "activity_close:/gse:fix"
     decision: skip
@@ -976,7 +973,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T15:04:39Z"
     closed_at: "2026-12-10T15:04:39Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "activity_close:/gse:fix"
     decision: skip
@@ -986,7 +983,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T15:04:39Z"
     closed_at: "2026-12-10T15:04:39Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "activity_close:/gse:fix"
     decision: skip
@@ -996,7 +993,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T15:04:39Z"
     closed_at: "2026-12-10T15:04:39Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:fix closure (TASK-005 fix pass) — coach invocation ---
   - axis: pedagogy
     moment: "activity_close:/gse:fix"
@@ -1007,7 +1004,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T18:25:22Z"
     closed_at: "2026-12-10T18:25:22Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: profile_calibration
     moment: "activity_close:/gse:fix"
     decision: skip
@@ -1017,7 +1014,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T18:25:22Z"
     closed_at: "2026-12-10T18:25:22Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sprint_velocity
     moment: "activity_close:/gse:fix"
     decision: advise
@@ -1027,7 +1024,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T18:25:22Z"
     closed_at: "2026-12-10T18:25:22Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "activity_close:/gse:fix"
     decision: advise
@@ -1037,7 +1034,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T18:25:22Z"
     closed_at: "2026-12-10T18:25:22Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "activity_close:/gse:fix"
     decision: skip
@@ -1047,7 +1044,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T18:25:22Z"
     closed_at: "2026-12-10T18:25:22Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "activity_close:/gse:fix"
     decision: advise
@@ -1057,7 +1054,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T18:25:22Z"
     closed_at: "2026-12-10T18:25:22Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:fix"
     decision: skip
@@ -1067,7 +1064,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T18:25:22Z"
     closed_at: "2026-12-10T18:25:22Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "activity_close:/gse:fix"
     decision: skip
@@ -1077,7 +1074,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T18:25:22Z"
     closed_at: "2026-12-10T18:25:22Z"
     sprint: 2
-    summarized: false
+    summarized: true
   # --- /gse:deliver closure + SPRINT CLOSE + phase transition LC02 -> LC03 — coach invocation ---
   - axis: profile_calibration
     moment: "activity_close:/gse:deliver"
@@ -1088,7 +1085,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:46:05Z"
     closed_at: "2026-12-10T19:46:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sprint_velocity
     moment: "activity_close:/gse:deliver"
     decision: skip
@@ -1098,7 +1095,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:46:05Z"
     closed_at: "2026-12-10T19:46:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: workflow_health
     moment: "activity_close:/gse:deliver"
     decision: advise
@@ -1108,7 +1105,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:46:05Z"
     closed_at: "2026-12-10T19:46:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: quality_trends
     moment: "activity_close:/gse:deliver"
     decision: advise
@@ -1118,7 +1115,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:46:05Z"
     closed_at: "2026-12-10T19:46:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: engagement_pattern
     moment: "activity_close:/gse:deliver"
     decision: advise
@@ -1128,7 +1125,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:46:05Z"
     closed_at: "2026-12-10T19:46:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: process_deviation
     moment: "activity_close:/gse:deliver"
     decision: skip
@@ -1138,7 +1135,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:46:05Z"
     closed_at: "2026-12-10T19:46:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: sustainability
     moment: "activity_close:/gse:deliver"
     decision: skip
@@ -1148,7 +1145,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:46:05Z"
     closed_at: "2026-12-10T19:46:05Z"
     sprint: 2
-    summarized: false
+    summarized: true
   - axis: pedagogy
     moment: "activity_close:/gse:deliver"
     decision: disabled
@@ -1158,10 +1155,237 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:46:05Z"
     closed_at: "2026-12-10T19:46:05Z"
     sprint: 2
+    summarized: true
+  # --- /gse:go after recovery check (sprint 2 delivered; COMPOUND in flight) — coach invocation, Step 2.8 ---
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "Nothing new since 20:06:12Z — no user Gate was answered and no new interaction occurred, so no declared-vs-observed divergence could form; the COMPOUND Axe 3 check reached the same conclusion independently."
+    evidence: "profile_drift_signals: {}; compound.md Axe 3 'no /gse:hug --update is warranted'; learning_preambles[1].response: not-interested (suppressed)"
+    severity: low
+    timestamp: "2026-12-10T21:05:07Z"
+    closed_at: "2026-12-10T21:05:07Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "Nothing new since 20:06:12Z — sprint 2 is closed (budget frozen at 4/4) and no task, estimate or budget field moved; the open velocity concern (two fix cycles at 0 complexity points) is already recorded at both fix closes, restated at DELIVER and carried in risks[4], so repeating it here would be the fourth reading of one signal."
+    evidence: "plan.yaml status completed, budget {4/4/0} unchanged; no new commits since 8a8456b; risks[4] present"
+    severity: low
+    timestamp: "2026-12-10T21:05:07Z"
+    closed_at: "2026-12-10T21:05:07Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    decision: advise
+    observation: "NEW working-tree state, and it is exactly what this moment's recovery check is looking at: the in-flight COMPOUND output sits uncommitted on main (2 modified state files + 4 untracked paths) while COMPOUND itself is NOT closed (its Axe-2 Step 2.3 route Gate is unanswered). This is NOT crashed-session work and should NOT be auto-committed: committing now would freeze a half-applied COMPOUND (Step 2.7 ledger summarization deliberately deferred, the 8 per-axis summaries still unwritten, methodology-feedback.md and the tickets draft intentionally absent). Recommend the recovery Gate be answered Skip (leave uncommitted) and the artefacts committed only when COMPOUND closes or /gse:pause runs. [ORCHESTRATOR: advice ACCEPTED — this reverses the agent's own earlier proposal to commit the records immediately; the recovery Gate is being presented as Skip.]"
+    evidence: "git status: M .gse/status.yaml, M .gse/backlog.yaml, ?? .gse/backlog-archive.yaml, ?? docs/sprints/sprint-02/{compound,alignment}.md, ?? docs/sprints/sprint-03/ (3 seeded files); HEAD 8a8456b, 0 new commits; compound.md 'route: pending', 'Step 2.7 deferred'; health.git_hygiene 10 was computed on '0 uncommitted'"
+    severity: low
+    timestamp: "2026-12-10T21:05:07Z"
+    closed_at: "2026-12-10T21:05:07Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "Nothing new since 20:06:12Z — no test campaign, review pass or audit ran in the interval, so the archive count stays n=2 and the 3-sprint trend threshold is still unmet; the sprint-2 reading (findings-per-point ~9.0 -> 17.3, both HIGHs meta-defects about the agent's own evidence) is in the DELIVER observation and COMPOUND theme 5."
+    evidence: "review archives: sprint-01, sprint-02 only; no new campaign file; test_pass_rate 10 (51/51); health 7.1 unchanged since 19:46:05Z"
+    severity: low
+    timestamp: "2026-12-10T21:05:07Z"
+    closed_at: "2026-12-10T21:05:07Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "Carried, not re-advised — the counter-integrity failure escalated to HIGH at the DELIVER close is unchanged and still pending the user's decision; a fresh reading would add nothing."
+    evidence: "counters.py health {stale: true, transitions_since_last_write: 7, threshold: 5, last_write: 2026-12-10T14:15:36.336045Z}; consecutive_acceptances 1 (inferred); prior HIGH entry closed_at 2026-12-10T19:46:05Z"
+    severity: high
+    timestamp: "2026-12-10T21:05:07Z"
+    closed_at: "2026-12-10T21:05:07Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "Nothing new since 20:06:12Z — no activity was skipped or bypassed in the interval and no DEC- was written; the sprint-2 deviation journal is closed at DEC-013 and DEC-017, and the unanswered Axe-2 route Gate is a pending user decision, not a deviation."
+    evidence: "decisions.md methodology-deviation [DEC-007, DEC-013, DEC-017]; compound.md 'route: pending'; no new commits or DECs since 20:06:12Z; workflow.skipped []"
+    severity: low
+    timestamp: "2026-12-10T21:05:07Z"
+    closed_at: "2026-12-10T21:05:07Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No new cadence signal — sessions_without_progress moved 0 -> 1 at this run, below the 2-stall trigger and explicitly moot now that sprint 2 is delivered; the ~8h30 span on a 4-pt envelope continues (rather than changes) the effort-understatement already reported once on sprint_velocity."
+    evidence: "sessions_without_progress: 1 (threshold 2; marked MOOT in-file); sprint-2 span 12:35:30Z -> 21:05:07Z; budget_per_sprint 3 vs accepted 4 (DEC-013); no new commits since 8a8456b"
+    severity: low
+    timestamp: "2026-12-10T21:05:07Z"
+    closed_at: "2026-12-10T21:05:07Z"
+    sprint: 2
+    summarized: false
+  - axis: pedagogy
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "Axis disabled by user choice (config coach.axes.pedagogy: false) — no preamble evaluated and no inferred-gap scan run; the Axe-3 LEARN proposal was surfaced by COMPOUND, not by this axis."
+    evidence: "config.yaml coach.axes.pedagogy: false; learning_preambles: 2 entries (1 accepted-quick, 1 not-interested permanent suppress); detected_gaps: []"
+    severity: low
+    timestamp: "2026-12-10T21:05:07Z"
+    closed_at: "2026-12-10T21:05:07Z"
+    sprint: 2
+    summarized: false
+  # --- SPRINT 2 CONDENSATION (SKILL Step 2.7) — 98 raw entries across 8 axes condensed into 8 summaries; raw entries retained and marked summarized: true ---
+  - axis: pedagogy
+    sprint: 2
+    summarized: true
+    timestamp: "2026-12-10T21:15:00Z"
+    summary_text: "Proposed once at /gse:collect (context-grounding, accepted-quick, LRN-001), then respected the per-phase cap and proposed nothing further at assess/reqs; from 14:20:00Z disabled by user choice, so its later readings are decision: disabled. No preamble misfired; the candidate topic acceptance-criteria-as-falsification-instruments was permanently suppressed (not-interested)."
+    key_observations: ["activity_start:/gse:collect @12:35:30Z — propose, accepted-quick", "activity_start:/gse:reqs @13:23:57Z — skip, per-phase cap spent", "/gse:go @14:20:00Z — first disabled reading"]
+    severity_trend: stable
+    count_raw_entries: 7
+  - axis: profile_calibration
+    sprint: 2
+    summarized: true
+    timestamp: "2026-12-10T21:15:00Z"
+    summary_text: "Three low-ceremony drift signals accumulated and crossed the 3-signal threshold at the preview close (advise), then were RESOLVED by /gse:hug --update during PRODUCE; afterwards profile_drift_signals stayed empty and the later REVIEW/FIX/DELIVER gates showed the opposite pattern (deliberate, reasoned dispositions; a non-default --no-ff merge chosen explicitly). No further /gse:hug --update warranted."
+    key_observations: ["activity_close:/gse:preview @13:58:37Z — advise, third signal", "/gse:go @14:20:00Z — skip, resolved by hug --update", "activity_close:/gse:deliver @19:46:05Z — skip, direction reversed"]
+    severity_trend: improving
+    count_raw_entries: 13
+  - axis: sprint_velocity
+    sprint: 2
+    summarized: true
+    timestamp: "2026-12-10T21:15:00Z"
+    summary_text: "Throughput was budget-bound: 4/4 consumed against a 3-pt policy (133%, the accepted DEC-013 over-run), and two full FIX cycles (5 + 4 commits) booked 0 complexity points each, so the clean {4/4/0} understates real effort and biases the cross-sprint velocity trend optimistically. The runway concern persisted (~14 pts against ~3/sprint). Genuine trend signal: over-policy total plus two unbudgeted fix cycles."
+    key_observations: ["activity_close:/gse:collect @12:35:30Z — advise, budget-bound", "activity_close:/gse:fix @15:04:39Z and @18:25:22Z — advise, 0-point fix cycles", "activity_close:/gse:deliver @19:46:05Z — 4/4 vs 3, findings_per_point 17.3"]
+    severity_trend: degrading
+    count_raw_entries: 13
+  - axis: workflow_health
+    sprint: 2
+    summarized: true
+    timestamp: "2026-12-10T21:15:00Z"
+    summary_text: "The sprint-1 DELIVER-finalize gap RECURRED in the same shape (deliver left in workflow.active while status.yaml already recorded the event), and a second review/fix pair (TASK-005) had no entry in EITHER authority until repaired (reconstructed 15:26:21Z) — confirming unclosed/absent transitions as the project's recurring systemic defect, not a one-off. Mid-sprint flow was otherwise canonical."
+    key_observations: ["activity_close:/gse:collect @12:35:30Z — advise, PLN-001 gap", "sprint_promotion:/gse:plan @13:03:05Z — flagged as a watch item", "activity_close:/gse:fix @18:25:22Z — advise, TASK-005 review missing from both authorities", "activity_close:/gse:deliver @19:46:05Z — recurrence confirmed systemic"]
+    severity_trend: degrading
+    count_raw_entries: 13
+  - axis: quality_trends
+    sprint: 2
+    summarized: true
+    timestamp: "2026-12-10T21:15:00Z"
+    summary_text: "With n=2 archives the first cross-sprint reading became possible and points DOWN on findings density: findings-per-point nearly doubled (~9.0 -> 17.3; 27 vs 69 findings), firing DEC-013's own review trigger. Test pass rate stayed flat and strong (51/51, 0 HIGH/MED open). The distinguishing feature is the FAILURE CLASS: both HIGHs (RVW-801 false 'no vacuous test'; RVW-941 amended red oracle) were self-certification meta-defects, never coding defects. Health is not comparable across closes because complexity_budget is 0 by construction."
+    key_observations: ["activity_close:/gse:fix @15:04:39Z — advise, n=2, RVW-801", "activity_close:/gse:fix @18:25:22Z — skip, RVW-941 restates the class", "activity_close:/gse:deliver @19:46:05Z — advise, 17.3/pt, first cross-sprint reading"]
+    severity_trend: degrading
+    count_raw_entries: 13
+  - axis: engagement_pattern
+    sprint: 2
+    summarized: true
+    timestamp: "2026-12-10T21:15:00Z"
+    summary_text: "INVALID measurement, not a clean one: the P16 counters were never written all sprint (counters_last_write null until an INFERRED repair to 1 at 14:15:36Z, then frozen through review, both fixes and delivery), so seven 'counters at rest 0/0' readings are INVALID — the intermediate acceptance threshold (5) was crossed with no pushback, and DEC-016 (a modifying decline = a reset trigger) was never captured. Escalated to HIGH at delivery: sprint 2 ends with NO trustworthy engagement measurement."
+    key_observations: ["/gse:go @14:20:00Z — advise, counter repaired to 1 (inferred)", "record-correction:/gse:fix (RVW-808) — seven readings INVALID", "activity_close:/gse:deliver @19:46:05Z — advise, severity HIGH"]
+    severity_trend: degrading
+    count_raw_entries: 13
+  - axis: process_deviation
+    sprint: 2
+    summarized: true
+    timestamp: "2026-12-10T21:15:00Z"
+    summary_text: "A recurring methodology-routing gap: the Open Questions resolves_in enum has no TESTS target, so REQ-006's test obligations were routed to DESIGN as a documented workaround, and DESIGN then wrote into a TESTS-owned artefact (test-strategy.md seeded -> draft) — a workaround that recurs at every mid-sprint REQ addition. The out-of-band sprint-3/4 re-sequencing was advised then resolved-by-recording (scope_changes LATE-RECORDED); the journal holds one methodology-deviation DEC per sprint on distinct causes (DEC-007, DEC-013), and DEC-017 closed a merge-strategy record-location gap."
+    key_observations: ["activity_close:/gse:reqs @13:23:57Z — advise, resolves_in/TESTS gap", "activity_close:/gse:design @13:49:01Z — advise, second manifestation", "activity_close:/gse:fix @15:04:39Z — advise, re-sequencing out of band", "activity_close:/gse:deliver @19:46:05Z — DEC-017 closes the merge-strategy gap"]
+    severity_trend: degrading
+    count_raw_entries: 13
+  - axis: sustainability
+    sprint: 2
+    summarized: true
+    timestamp: "2026-12-10T21:15:00Z"
+    summary_text: "No cadence or absence drift (sessions_without_progress 0-1, below the 2-stall trigger; single-day sessions), but elapsed effort only reconciles with the 1 pt ~= 1h anchor once the unbudgeted work is counted: ~7h10 for an accepted 4-pt envelope that absorbed two review passes and two fix cycles at 0 points. Reported once on sprint_velocity and carried here rather than duplicated."
+    key_observations: ["sprint_promotion:/gse:plan @13:03:05Z — skip, anchor matched", "activity_close:/gse:fix @18:25:22Z — skip, ~5h50 with two unbudgeted cycles", "activity_close:/gse:deliver @19:46:05Z — skip, ~7h10"]
+    severity_trend: degrading
+    count_raw_entries: 13
+  # --- /gse:compound closure (sprint 2 capitalization) — coach invocation ---
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:compound"
+    decision: advise
+    observation: "Still unresolved at the sprint-close activity: the P16 integrity counters were never written all sprint, so every sprint-2 engagement reading is INVALID and sprint 2 ends with NO trustworthy engagement measurement; the intermediate acceptance threshold (5) was crossed with no pushback firing, and the value that should have reset the counter (DEC-016, a modifying user decline) was never captured."
+    evidence: "counters_last_write 2026-12-10T14:15:36.336045Z vs closes 14:25:00Z / 15:04:39Z / 18:25:22Z / 19:46:05Z; consecutive_acceptances 1 (inferred); record-correction:/gse:fix (RVW-808)"
+    severity: high
+    timestamp: "2026-12-10T21:15:00Z"
+    closed_at: "2026-12-10T21:15:00Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:compound"
+    decision: advise
+    observation: "The methodology calibration falsifiability review was SKIPPED at this compound: only sprint-02/plan-summary.md carries the canonical Outcome Metrics section the review consumes, while sprint-01/plan-summary.md holds only a legacy lower-case section — below the spec's >= 2 canonical archives, so the P16 pushback, root-cause escalation and sprint-budget constants were not confronted with observed data (recorded in compound.md, not silently omitted)."
+    evidence: "sprint-02/plan-summary.md '## Outcome Metrics (calibration data)'; sprint-01/plan-summary.md legacy bullet list; compound.md 'Calibration falsifiability review — SKIPPED'"
+    severity: medium
+    timestamp: "2026-12-10T21:15:00Z"
+    closed_at: "2026-12-10T21:15:00Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:compound"
+    decision: advise
+    observation: "Ordering deviation: /gse:integrate was invoked BEFORE compound closed (its Axe 1 and Axe 3 ran against an open capitalization) and the Axe-2 route Gate was answered only afterwards, so the two activities' closures are interleaved. The compound's own forwarding steps were correct (alignment.md written, sprint-03 seeded, archival executed, route recorded). [ORCHESTRATOR: recorded in both activity_history entries rather than smoothed; integrate's closure follows compound's.]"
+    evidence: "compound.md Axe 2 route now 'local export only'; methodology-feedback.md written; integrate Axe 1 wrote TASK-018/019 BEFORE this close; plan.yaml 'deliver' left active until repaired at 19:46:05Z"
+    severity: medium
+    timestamp: "2026-12-10T21:15:00Z"
+    closed_at: "2026-12-10T21:15:00Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:compound"
+    decision: skip
+    observation: "No new DEC-typed deviation — the compound bypassed no writing activity, and its methodology-feedback routing was a designed Gate (SKILL Step 2.3) answered as option 1 (local export). The recurring resolves_in/TESTS-target gap and the resolved-by-recording re-sequencing stay preserved in the process_deviation condensed summary."
+    evidence: "decisions.md methodology-deviation [DEC-007, DEC-013, DEC-017]; compound.md 'Route chosen: local export only'; no new DEC this close"
+    severity: low
+    timestamp: "2026-12-10T21:15:00Z"
+    closed_at: "2026-12-10T21:15:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:compound"
+    decision: skip
+    observation: "Carried, not re-advised — sprint 2 closed over-policy (4/4 vs 3 = 133%) with two unbudgeted 0-point fix cycles; advised at both fix closes and at delivery, and preserved in the sprint_velocity condensed summary."
+    evidence: "plan.yaml budget {4/4/0}; budget_per_sprint 3; fix closes 15:04:39Z and 18:25:22Z; findings_per_point 17.3"
+    severity: low
+    timestamp: "2026-12-10T21:15:00Z"
+    closed_at: "2026-12-10T21:15:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:compound"
+    decision: skip
+    observation: "Carried — no cadence or absence drift (sessions_without_progress 0-1, single-day sessions); the ~7h10 for an accepted 4-pt envelope over a 3-pt policy is the same unbudgeted-effort signal reported once on sprint_velocity and preserved in the sustainability condensed summary."
+    evidence: "sprint-2 span 12:35:30Z -> 19:46:05Z; budget_per_sprint 3 vs accepted 4; two fix cycles at 0 points"
+    severity: low
+    timestamp: "2026-12-10T21:15:00Z"
+    closed_at: "2026-12-10T21:15:00Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:compound"
+    decision: skip
+    observation: "No drift — profile_drift_signals remains empty; the sprint's three low-ceremony signals were resolved by /gse:hug --update during PRODUCE and the later Gates showed reasoned dispositions. No /gse:hug --update warranted."
+    evidence: "profile_drift_signals: {}; DEC-016 Decided by: user; --no-ff chosen over the squash default; compound.md Axe 3"
+    severity: low
+    timestamp: "2026-12-10T21:15:00Z"
+    closed_at: "2026-12-10T21:15:00Z"
+    sprint: 2
+    summarized: false
+  - axis: pedagogy
+    moment: "activity_close:/gse:compound"
+    decision: disabled
+    observation: "Axis disabled by user choice (config coach.axes.pedagogy: false); no preamble evaluated. Axe 3 nonetheless produced one low-pressure LEARN proposal (offered in the canonical P14 5-option format; no response recorded, nothing persisted) and changed nothing in the competency map (no user-led evidence)."
+    evidence: "config.yaml coach.axes.pedagogy: false; compound.md Axe 3; competency_map context-grounding unchanged"
+    severity: low
+    timestamp: "2026-12-10T21:15:00Z"
+    closed_at: "2026-12-10T21:15:00Z"
+    sprint: 2
     summarized: false
 
-last_activity: "/gse:deliver"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T19:46:05Z"            # ISO 8601 timestamp
+last_activity: "/gse:compound"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T21:15:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1215,10 +1439,14 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T19:46:05Z"
     sprint: 2
     notes: "Sprint 2 delivered as v0.2.0. --no-ff throughout (chosen at the Step 2/3 Gate to preserve the red-first commits 6554b34/95f6393 and every cited SHA). main 1dc9b78 -> 51a1289: 3 branch merges into integration + integration into main; ONE conflict (server/app.ts, both branches appending a route) resolved at a Gate — keep both routes, drop feat/balances' superseded inline 500-handler. 51/51 tests green on integration AND on main. Tagged v0.2.0 (minor). Cleanup: 4 worktrees removed, 4 branches deleted, backup tags refreshed and retained. TASK-004/005 -> delivered. NEXT: /gse:compound"
+  - activity: compound
+    completed_at: "2026-12-10T21:15:00Z"
+    sprint: 2
+    notes: "Sprint 2 capitalization. Axe 1: 7 patterns, 12 process-deviation lessons, 7 debt items, 5 best practices. Axe 2: 100 observations (98 raw ledger + DEC-013/DEC-017) -> 6 themes + 1 dropped with reason; calibration review SKIPPED (<2 canonical Outcome Metrics archives); route = LOCAL EXPORT ONLY -> methodology-feedback.md; ledger condensed 98 -> 8 per-axis summaries. Axe 3: no competency-map change (no user-led evidence); 1 LEARN proposal offered, unanswered, nothing persisted. Step 4.5: alignment.md written, sprint-03 seeded (8 REQs carried), traceability OK (no Gate). Step 5: TASK-001..005 archived. ORDERING DEVIATION: /gse:integrate Axe 1/3 ran BEFORE this close; recorded, not smoothed."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # TASK-004 progressed planned -> in-progress (PRODUCE start), so the counter resets
-task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: done, TASK-005: done, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open}
+sessions_without_progress: 1           # /gse:go 2026-12-10T~20:10Z: no TASK status changed vs task_status_snapshot (the snapshot was already refreshed to `delivered` by the COMPOUND run in the same session) -> incremented per the mechanical rule. MOOT: sprint 2 is delivered and plan.yaml.status is completed, so this stale-sprint indicator no longer applies; /gse:plan --strategic will reset it at the next promotion.
+task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open}   # TASK-004/005 corrected done -> delivered (DELIVER set delivered; the snapshot was stale). TASK-001..005 are now archived in .gse/backlog-archive.yaml (/gse:compound Step 5) and no longer in backlog.yaml.
 
 # Review findings counter (used by hooks)
 review_findings_open: 0                # ALL TASK-005 HIGH/MEDIUM resolved at the /gse:fix pass (RVW-941 fixed; RVW-961 dispositioned by decline under DEC-016) — 13 findings closed. The LOW set (RVW-902/904/905/921/944/945/946/963/964/966/983/984/985) stays open as known limits in the release notes and is not counted here. RVW-1005 flagged that this counter read 0 while a HIGH was open — the push hook reads it

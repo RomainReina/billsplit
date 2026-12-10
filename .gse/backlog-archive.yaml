@@ -1,0 +1,191 @@
+# GSE-One Archived Backlog
+# Completed TASKs (status: delivered), moved here by /gse:compound Step 5 to keep the active backlog lean.
+# Same item schema as .gse/backlog.yaml. Archived data is moved, never deleted.
+
+gse:
+  type: backlog-archive
+  note: Completed TASKs moved out of .gse/backlog.yaml by /gse:compound Step 5 (sprint and archive). Same item schema as backlog.yaml. Never deleted.
+  created: '2026-12-10T20:02:46Z'
+  updated: '2026-12-10T20:02:46Z'
+items:
+- id: TASK-001
+  title: Members API (add and list)
+  description: GET /api/members lists members; POST /api/members adds a member. Flatmates as data, not accounts.
+  artefact_type: code
+  sprint: 1
+  priority: must
+  complexity: 1
+  traces:
+    implements: []
+    derives_from:
+    - INT-001
+  acceptance_criteria: GET /api/members lists the members; POST /api/members adds Alice, Bob, Carol; an empty name is refused (400).
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-10T11:25:00Z'
+  completed_at: '2026-12-10T11:14:00Z'
+  review_findings_fixed: 1
+  origin: plan
+  origin_ref: docs/plan.md#T1
+  git:
+    branch: gse/sprint-01/feat/members
+    branch_status: active
+    worktree: .worktrees/sprint-01-feat-members
+    worktree_status: active
+    last_commit: '2026-12-10T10:59:24Z'
+    uncommitted_changes: 0
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/test-reports/campaign-task-001.md
+    timestamp: '2026-12-10T10:59:24Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: 8/8 tests pass (3 example + 3 members + 2 page)
+  github_issue: null
+- id: TASK-002
+  title: Expense tables and participants
+  description: expenses and expense_participants tables plus read/write functions.
+  artefact_type: code
+  sprint: 1
+  priority: must
+  complexity: 1
+  traces:
+    implements: []
+    derives_from:
+    - INT-001
+  acceptance_criteria: A test creates an expense of 90.00 paid by Alice with participants Alice/Bob/Carol and reads it back with its 3 participants.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-10T11:25:00Z'
+  completed_at: '2026-12-10T11:14:00Z'
+  review_findings_fixed: 1
+  origin: plan
+  origin_ref: docs/plan.md#T2
+  git:
+    branch: gse/sprint-01/feat/expense-model
+    branch_status: active
+    worktree: .worktrees/sprint-01-feat-expense-model
+    worktree_status: active
+    last_commit: '2026-12-10T11:01:06Z'
+    uncommitted_changes: 0
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/test-reports/campaign-task-002.md
+    timestamp: '2026-12-10T11:01:06Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: 9/9 tests pass
+  github_issue: null
+- id: TASK-003
+  title: Expense validation
+  description: 'Validation rules for an added expense: amount > 0 (cents), non-empty description, payer is a member, at least one participant.'
+  artefact_type: code
+  sprint: 1
+  priority: must
+  complexity: 1
+  traces:
+    implements: []
+    derives_from:
+    - INT-001
+  acceptance_criteria: Rejects amount <= 0, an empty description, an unknown payer and zero participants; accepts 90.00 paid by Alice shared by all 3.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-10T11:25:00Z'
+  completed_at: '2026-12-10T11:14:00Z'
+  review_findings_fixed: 1
+  origin: plan
+  origin_ref: docs/plan.md#T3
+  git:
+    branch: gse/sprint-01/feat/validation
+    branch_status: active
+    worktree: .worktrees/sprint-01-feat-validation
+    worktree_status: active
+    last_commit: '2026-12-10T11:02:52Z'
+    uncommitted_changes: 0
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/test-reports/campaign-task-003.md
+    timestamp: '2026-12-10T11:02:52Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: 12/12 tests pass
+  github_issue: null
+- id: TASK-004
+  title: Add-expense endpoint (absorbs the expense cap and the error contract)
+  description: POST /api/expenses stores a valid expense; a repayment is stored as an ordinary expense. Absorbs TASK-014 (enforce MAX_EXPENSES = 5,000 on the write path) and TASK-015 (error handler passes 400/413 through instead of masking them as 500) — same files, one branch, one review pass.
+  artefact_type: code
+  sprint: 2
+  priority: must
+  complexity: 3
+  traces:
+    implements:
+    - REQ-001
+    - REQ-004
+    - REQ-005
+    - REQ-006
+    derives_from:
+    - INT-001
+    - RVW-218
+    - RVW-210
+    - RVW-213
+    - DEC-009
+    - DEC-010
+  acceptance_criteria: POST /api/expenses stores a valid expense and returns 400 for each invalid case; a repayment (Bob pays Alice 20.00) is stored as an ordinary expense; the 5,000th expense is accepted and the 5,001st refused with 400; a malformed JSON body returns 400 and an oversized body 413 (not 500).
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-10T19:44:58Z'
+  completed_at: '2026-12-10T15:04:39Z'
+  origin: plan
+  origin_ref: docs/plan.md#T4
+  git:
+    branch: gse/sprint-02/feat/expenses-api
+    branch_status: deleted
+    worktree: .worktrees/sprint-02-feat-expenses-api
+    worktree_status: removed
+    last_commit: '2026-12-10T14:15:00Z'
+    uncommitted_changes: 0
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-02/test-reports/campaign-task-004.md
+    timestamp: '2026-12-10T14:15:49Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: 30/30 tests pass (7 files); 11 new — TST-013/014/015-api/022/025/026/027/028/029/030/031, red first under atdd
+  github_issue: null
+- id: TASK-005
+  title: Net balances
+  description: GET /api/balances derives each member's net balance from the expenses (equal split).
+  artefact_type: code
+  sprint: 2
+  priority: must
+  complexity: 1
+  traces:
+    implements:
+    - REQ-001
+    - REQ-002
+    - REQ-102
+    derives_from:
+    - INT-001
+  acceptance_criteria: GET /api/balances for 90.00 (Alice) + 15.00 (Bob), both equal split -> Alice +55.00, Bob -20.00, Carol -35.00, sum 0.00.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-10T19:44:58Z'
+  completed_at: '2026-12-10T18:25:22Z'
+  review_findings_fixed: 13
+  origin: plan
+  origin_ref: docs/plan.md#T5
+  git:
+    branch: gse/sprint-02/feat/balances
+    branch_status: deleted
+    worktree: .worktrees/sprint-02-feat-balances
+    worktree_status: removed
+    last_commit: '2026-12-10T18:24:38Z'
+    uncommitted_changes: 0
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-02/test-reports/campaign-task-005.md
+    timestamp: '2026-12-10T18:24:50Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: 34/34 tests pass (8 files) — the TASK-005 fix pass (RVW-941/901/962/1004a) after the merge; 29/29 at the canonical produce-time run, +5 new assertions. TST-023 perf 5x green; red evidenced at VALUE level and by break-and-run, not by an absent symbol
+  github_issue: null
