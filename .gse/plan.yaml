@@ -39,8 +39,9 @@ workflow:
     - {activity: tests, completed_at: "2026-12-10T10:56:23Z", notes: "strategy + 24 TSTs; TST-SPEC pass cleared (RVW-201..209 resolved)"}
     - {activity: produce, completed_at: "2026-12-10T11:02:52Z", notes: "TASK-001..003 produced (atdd); 12/12 tests pass; all tasks in review"}
     - {activity: review, completed_at: "2026-12-10T11:07:51Z", notes: "6 reviewers; 3 HIGH + 12 MEDIUM + 12 LOW open; fix inserted"}
-  active: fix
-  pending: [deliver]
+    - {activity: fix, completed_at: "2026-12-10T11:14:00Z", notes: "all 3 HIGH fixed; 22 findings resolved; 19/19 tests pass"}
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:
@@ -52,4 +53,4 @@ coherence:
 risks: []
 
 created: "2026-12-10T10:18:49Z"
-updated: "2026-12-10T11:07:51Z"
+updated: "2026-12-10T11:14:00Z"

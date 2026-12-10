@@ -158,6 +158,6 @@ gse:
 
 ## Notes
 
-- Tests for REQ-002/003/004 execute when their implementing tasks (TASK-004..007, sprint 2) are produced; sprint 1 produces TST-001/002/010, TST-011/012/013/022, and the policy tests.
+- **Sprint 1 produced:** TST-001/002/010 (validation), TST-011/012 (members), TST-015 (expense storage at the DB layer), plus the policy suite TST-019/020/021. TST-003/004–009 (balances/settle-up) and TST-013/014/016–018/022–024 execute when their implementing tasks (TASK-004..009) are produced; TST-015's API form lands with TASK-004.
 - `testing.strategy: auto` → acceptance test first for tasks with acceptance criteria (TDD red→green).
 - TST-023 (REQ-102) is a `quality_gap` test closing the perf gap from the REQS quality checklist.

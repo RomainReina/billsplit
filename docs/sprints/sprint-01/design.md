@@ -22,8 +22,9 @@ One container, one Node process. The process serves the built React SPA (static)
 server, `./data` on the laptop) — a single shared, authoritative list, no accounts. Three layers:
 
 - **Persistence** (`server/db.ts`) — the SQLite file and the tables/functions that read and write them.
-- **Domain services** (`server/`) — validation, balance computation, settle-up computation (pure functions).
-- **API** (`server/app.ts`) — the Express routes; the only place that touches the DB through the persistence layer.
+- **Domain services** (`server/`) — balance and settle-up computation (pure functions).
+- **Validation** (`server/validation.ts`) — a pure boundary helper invoked by the API routes (DES-003); it never touches the DB.
+- **API** (`server/app.ts`) — the Express routes; the only place that touches the DB through the persistence layer; sets security headers and the uniform error contract.
 - **Frontend SPA** (`src/`) — React pages; call the server **only** through `src/api.ts`.
 
 **Trust model (explicit):** the app is **public and unauthenticated** (DEC-004) — every `/api/…` route is
@@ -64,6 +65,7 @@ reachable by any anonymous client. It runs on the course server over platform TL
   1. Validate once at the API boundary (`server/app.ts`) before calling the service — one rule set, uniform `400 {error}`.
   2. Validate in the domain service only — keeps routes thin, but validation errors travel as exceptions.
 - **Decision:** Option 1 — validate at the API boundary, returning `400` with `{ "error": "<safe message>" }`.
+- **Implementation note:** the rule set lives in a pure `server/validation.ts` helper invoked by the routes; it takes the member-id set as input (no DB access), so it stays testable in isolation (RVW-215/302).
 - **Typed schema contract (hardening):** since this layer is the *only* validation (the domain trusts its input), it is exhaustive:
   - `amount_cents` must be a **finite integer number** (`typeof === "number" && Number.isInteger`), `1..100000000`; reject strings, floats, `null`, `Infinity`/`NaN`.
   - `description` must be a string, non-empty, ≤ 200 chars; `name` non-empty, ≤ 60 chars.

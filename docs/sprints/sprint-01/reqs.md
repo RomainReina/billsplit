@@ -6,7 +6,7 @@ gse:
   elicitation_summary: "User (flatmate) wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo."
   traces:
     derives_from: [PLN-001]
-    decided_by: [DEC-001, DEC-002]
+    decided_by: [DEC-001, DEC-002, DEC-006]
   status: approved
   created: "2026-12-10"
   updated: "2026-12-10"
@@ -36,7 +36,7 @@ gse:
   2. Given amount <= 0, amount > 1,000,000.00, an empty or over-200-character description, a payer not in the member list (REQ-005), or zero participants, when it is submitted, then it is refused with 400 and nothing is stored.
   3. Given a repayment (Bob pays Alice 20.00) recorded as an expense (payer Bob, sole participant Alice), then Alice is +20.00 and Bob is -20.00.
   4. Given Alice pays 30.00 shared only by Bob and Carol, then Alice is +30.00, Bob -15.00, Carol -15.00.
-- **Traces:** derives_from (TASK-001, TASK-002, TASK-003, TASK-004) | tested_by (TST-001, TST-002, TST-003, TST-014, TST-015, TST-022) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-001, TASK-002, TASK-003, TASK-004, TASK-005) | tested_by (TST-001, TST-002, TST-003, TST-014, TST-015, TST-022) | supersedes (—) | superseded_by (—)
 
 ### REQ-002 — See each member's net balance
 
@@ -55,7 +55,7 @@ gse:
   3. Given 10.00 split equally among Alice, Bob, Carol (in member join order), then the shares are Alice 3.34, Bob 3.33, Carol 3.33 (largest remainder; ties broken by member join order) and sum to 10.00.
 - **Traces:** derives_from (TASK-002, TASK-005) | tested_by (TST-004, TST-005, TST-006) | supersedes (—) | superseded_by (—)
 
-### REQ-003 — Show a short settle-up of payments
+### REQ-003 — Show the fewest settle-up payments
 
 - **Feature:** settle-up
 - **Status:** approved
@@ -63,7 +63,7 @@ gse:
 - **Changed:** —
 - **Type:** functional
 - **Actor:** flatmate
-- **Capability:** see a short list of transfers that clears all balances (greedy: repeatedly the largest debtor pays the largest creditor)
+- **Capability:** see the minimum number of transfers that clears all balances (exact; per DEC-006)
 - **Rationale:** settle up quickly instead of many small payments
 - **Priority:** Must
 - **Acceptance Criteria:**
@@ -104,7 +104,7 @@ gse:
   1. Given the app, when a valid member name is added, then it appears in the member list.
   2. Given an empty name, when it is added, then it is refused with 400.
   3. Given an expense whose payer or one participant is not in the member list, when it is submitted, then it is refused with 400.
-- **Traces:** derives_from (TASK-001) | tested_by (TST-010, TST-011, TST-012, TST-013) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-001, TASK-004) | tested_by (TST-010, TST-011, TST-012, TST-013) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 

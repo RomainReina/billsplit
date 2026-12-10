@@ -19,10 +19,11 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "GET /api/members lists the members; POST /api/members adds Alice, Bob, Carol; an empty name is refused (400)."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T11:14:00Z"
+    review_findings_fixed: 1
     origin: plan
     origin_ref: "docs/plan.md#T1"
     git:
@@ -51,10 +52,11 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "A test creates an expense of 90.00 paid by Alice with participants Alice/Bob/Carol and reads it back with its 3 participants."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T11:14:00Z"
+    review_findings_fixed: 1
     origin: plan
     origin_ref: "docs/plan.md#T2"
     git:
@@ -83,10 +85,11 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Rejects amount <= 0, an empty description, an unknown payer and zero participants; accepts 90.00 paid by Alice shared by all 3."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T11:14:00Z"
+    review_findings_fixed: 1
     origin: plan
     origin_ref: "docs/plan.md#T3"
     git:

@@ -162,3 +162,9 @@ Findings consolidated from 2a code-reviewer, 2b security-auditor, 2c requirement
 ## Verdict
 
 3 HIGH + 12 MEDIUM findings → **FIX is required before DELIVER**. TASK-001/002/003 move to `status: fixing`.
+
+## Fix pass — 2026-12-10 (commit `1bf113a`)
+
+- **Fixed (status: fixed):** RVW-210 (caps), RVW-211 (→ DEC-006 + REQ-003 exact), RVW-212 (rollback test), RVW-213 (error middleware), RVW-214 (security headers), RVW-215/302 (pure validation), RVW-216 (N+1), RVW-217 (DB perms), RVW-219 (coverage dep), RVW-220 (REQ→TASK traces), RVW-221 (CHECKs), RVW-222 (P8 excluded alternatives), RVW-223 (contract), RVW-224/010 (member-name boundary), RVW-225 (created_at), RVW-226 (participant order), RVW-227 (rollback masking), RVW-228 (messages from constants), RVW-229 (vacuous asserts), RVW-230 (TST-002 cases / TST-020 wording), RVW-232 (comment path).
+- **Deferred (open, non-blocking):** RVW-218 (route-level TST-013/022 → sprint 2 with TASK-004), RVW-231 (remove the `items` entity in the UI task), RVW-233 (`created_at` marker), RVW-234 (`npm audit` in CI), RVW-235 (a11y tracking), RVW-236 (campaign env metadata).
+- **All 3 HIGH resolved.** Open HIGH+MEDIUM: 1 (RVW-218, partial). Tests: 19/19 pass.

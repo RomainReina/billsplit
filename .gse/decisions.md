@@ -14,6 +14,7 @@
 - **Context:** OQ-001 left the rounding rule open; it shapes REQ-002 and the money data model.
 - **Options considered:** cents + largest-remainder · cents + payer absorbs leftover · round each share (allow 0.01 imbalance)
 - **Chosen:** cents + largest-remainder
+- **Excluded alternative:** round each share to the nearest cent (allow a 0.01 imbalance) — excluded because balances would then not sum to exactly 0, breaking REQ-002's invariant.
 - **Rationale:** deterministic and testable; balances sum exactly to zero, which the demo asserts.
 - **Reversibility:** Medium cost
 - **Traces:**
@@ -54,6 +55,7 @@
 - **Context:** REQ-002/REQ-003 need each member's balance and a settle-up; a stored balance can drift from the ledger.
 - **Options considered:** derive on read · store a running balance per member
 - **Chosen:** derive on read
+- **Excluded alternative:** store a running balance per member — excluded because mutable derived state can drift from the ledger and would need repair logic.
 - **Rationale:** single source of truth; the "sum to 0.00" invariant holds by construction; simplest to test.
 - **Consequence horizon:**
   - **Now:** balances recomputed on each `GET /api/balances` (cheap at this scale).
@@ -105,6 +107,7 @@
 - **Context:** HIGH finding H2 — an unauthenticated client could grow the store unbounded (disk fill) and amplify recompute cost (REQ-102).
 - **Options considered:** add `express-rate-limit` now · defer with bounded caps
 - **Chosen:** defer with bounded caps
+- **Excluded alternative:** add `express-rate-limit` now — excluded to stay within the 3-point sprint budget; the bounded row caps cover the from unbounded-growth vector (but see RVW-210: the caps must be enforced, which they now are).
 - **Rationale:** keeps sprint 1 within its 3-point budget; the caps remove the unbounded-growth vector; the demo is short-lived.
 - **Consequence horizon:**
   - **Now:** bulk writes remain possible, but bounded by the caps.
@@ -117,3 +120,25 @@
   - impacts: [DES-001, DES-002]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-006 — REQ-003 requires an exact minimum-transfer settle-up
+
+- **Sprint:** 1
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:fix
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Settle-up must return the minimum number of transfers (exact), not a greedy approximation; REQ-003 is updated accordingly.
+- **Context:** RVW-211 — the card promises "fewest payments" but REQ-003 specified a greedy heuristic that is provably not minimal (verified counterexample: `[-8,-8,-7,+8,+15]` → greedy 4, minimum 3).
+- **Options considered:** greedy (simple, non-minimal) · exact minimum (the group is tiny, so cheap)
+- **Chosen:** exact minimum
+- **Excluded alternative:** greedy — excluded because it can emit more transfers than necessary, contradicting the card's promise.
+- **Rationale:** with ≤ 50 members, an exact computation is affordable and keeps the promise honest.
+- **Reversibility:** Low cost
+- **Review trigger:** if the member cap is ever raised enough to make exact settle-up expensive.
+- **Traces:**
+  - derives_from: [RVW-211]
+  - impacts: [REQ-003, TASK-006]
+- **Status:** accepted
+- **Decided by:** agent
