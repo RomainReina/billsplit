@@ -2,7 +2,11 @@
 // Express and no SQL. The route fetches members + expenses via the persistence layer and passes
 // them in. Money is integer cents; uneven equal splits use largest remainder with ties broken by
 // member join order (DEC-001). Because a payer is credited the whole amount and the participants
-// are debited shares that sum to it, the balances sum to exactly 0 by construction.
+// are debited shares that sum to it, the balances sum to exactly 0 FOR A VALID LEDGER — i.e. every
+// referenced payer_id and participant_id exists in `members`. (RVW-1004: the guards below skip an
+// unknown id, so a ledger referencing a non-member does NOT sum to zero — the claim is conditional,
+// not a construction guarantee. The precondition is guaranteed upstream by the DES-003 boundary
+// validation and the foreign keys; it is not enforced here.)
 import type { Expense, Member } from "./db.js";
 
 export type Balance = { member_id: number; name: string; balance_cents: number };

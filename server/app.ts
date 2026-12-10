@@ -61,7 +61,8 @@ export function createApp(db: DatabaseSync) {
     res.status(201).json(addMember(db, name));
   });
 
-  // Balances API (design §Interface Contracts): derived on read from the ledger, sum exactly 0.
+  // Balances API (design §Interface Contracts): derived on read from the ledger; the balances sum
+  // to exactly 0 for a valid ledger — every referenced member exists (RVW-1004; see server/balances.ts).
   app.get("/api/balances", (_req, res) => {
     res.json(computeBalances(listMembers(db), listExpenses(db)));
   });
