@@ -83,7 +83,7 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Rejects amount <= 0, an empty description, an unknown payer and zero participants; accepts 90.00 paid by Alice shared by all 3."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -91,11 +91,18 @@ items:
     origin_ref: "docs/plan.md#T3"
     git:
       branch: "gse/sprint-01/feat/validation"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-01-feat-validation"
+      worktree_status: active
+      last_commit: "2026-12-10T11:02:52Z"
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-01/test-reports/campaign-task-003.md"
+      timestamp: "2026-12-10T11:02:52Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "12/12 tests pass"
     github_issue: null
   - id: TASK-004
     title: "Add-expense endpoint"
