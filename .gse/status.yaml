@@ -154,8 +154,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 0
     summarized: false
 
-last_activity: "/gse:preview"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T10:52:48Z"            # ISO 8601 timestamp
+last_activity: "/gse:tests"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T10:56:23Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -164,6 +164,7 @@ activity_history:                      # list of { activity, completed_at, sprin
   - {activity: /gse:reqs, completed_at: "2026-12-10T10:27:42Z", sprint: 1, notes: "7 REQs approved; OQ-001/002 resolved; requirements-analyst pass cleared"}
   - {activity: /gse:design, completed_at: "2026-12-10T10:31:52Z", sprint: 1, notes: "DES-001..003, DEC-003..005; security-auditor pass cleared (H1/H2 accepted by DEC)"}
   - {activity: /gse:preview, completed_at: "2026-12-10T10:52:48Z", sprint: 1, notes: "static preview (API + data, no UI); UX pass skipped (no UI surface)"}
+  - {activity: /gse:tests, completed_at: "2026-12-10T10:56:23Z", sprint: 1, notes: "strategy + 24 TSTs; TST-SPEC pass cleared (RVW-201..209); records in review.md"}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 1           # /gse:go with no TASK status change since the sprint-1 plan

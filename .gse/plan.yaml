@@ -36,8 +36,9 @@ workflow:
     - {activity: reqs, completed_at: "2026-12-10T10:27:42Z", notes: "7 REQs approved (REQ-001..005, 101, 102); OQ-001/002 resolved"}
     - {activity: design, completed_at: "2026-12-10T10:31:52Z", notes: "design approved; DES-001..003 + DEC-003..005; security pass cleared"}
     - {activity: preview, completed_at: "2026-12-10T10:52:48Z", notes: "static preview (no UI this sprint); UX pass skipped"}
-  active: tests
-  pending: [produce, review, deliver]
+    - {activity: tests, completed_at: "2026-12-10T10:56:23Z", notes: "strategy + 24 TSTs; TST-SPEC pass cleared (RVW-201..209 resolved)"}
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:
@@ -48,4 +49,4 @@ coherence:
 risks: []
 
 created: "2026-12-10T10:18:49Z"
-updated: "2026-12-10T10:52:48Z"
+updated: "2026-12-10T10:56:23Z"
