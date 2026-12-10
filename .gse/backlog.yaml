@@ -51,7 +51,7 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "A test creates an expense of 90.00 paid by Alice with participants Alice/Bob/Carol and reads it back with its 3 participants."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -59,11 +59,18 @@ items:
     origin_ref: "docs/plan.md#T2"
     git:
       branch: "gse/sprint-01/feat/expense-model"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-01-feat-expense-model"
+      worktree_status: active
+      last_commit: "2026-12-10T11:01:06Z"
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-01/test-reports/campaign-task-002.md"
+      timestamp: "2026-12-10T11:01:06Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "9/9 tests pass"
     github_issue: null
   - id: TASK-003
     title: "Expense validation"
