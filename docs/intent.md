@@ -20,22 +20,22 @@ _Derived from the finished project card at `docs/project.md`._
 
 ## Reformulated understanding
 
-- One person tracks a shared flat's bills in the browser; there are no accounts and no server.
+- One person tracks a shared flat's bills through a single web app with its own in-container backend; there are no accounts.
 - Each expense records who paid and who shares it, always split equally — one share per participant.
 - Net balances are derived from the expense list and always sum to zero.
 - The app suggests a short settle-up (greedy: the largest debtor pays the largest creditor).
 - A repayment is recorded as an ordinary expense (the debtor is the payer, the creditor is the sole participant), so no separate ledger is stored.
-- Expenses persist in the browser (`localStorage`); money is computed in integer cents.
+- Expenses persist server-side in SQLite under `DATA_DIR` (`/data`); money is computed in integer cents.
 
 ## Users
 
-One person sharing a flat, entering expenses for themselves and 2–4 flatmates on a single device. No accounts; browser-local.
+One person sharing a flat, entering expenses for themselves and 2–4 flatmates on a single device. No accounts; the expenses are one server-side, shared list.
 
 ## Boundaries (explicit out-of-scope)
 
 - No accounts or login.
-- No server component or database — browser-local only (`localStorage`).
-- No multi-device sync, no real-time collaboration.
+- A single container with its own in-container backend (Express + `node:sqlite`); data under `DATA_DIR` (`/data`). No external or second service.
+- No accounts, so no per-user data and no real-time collaboration — the expenses are one public, shared list.
 - Only one group at a time (not several separate groups).
 - No currencies or exchange rates.
 - No weighted or unequal shares — always one equal share per participant.
