@@ -27,6 +27,20 @@ export type NewExpense = {
   participant_ids: number[];
 };
 
+// DES-005 / DEC-012: the typed sentinel for a capacity refusal. The API maps ONLY
+// this type to 400 {error}; every other throw (SQLITE_BUSY, SQLITE_FULL, FK/CHECK,
+// programming error) stays an unexpected failure -> canonical 500 (DES-004).
+export class CapacityError extends Error {
+  // RVW-703/762: the sentinel carries the TYPE only. Its message is never read by the
+  // API layer (DES-004: status only, never the upstream message), so passing one is
+  // dead code — and it was a second source of truth for the client-visible capacity
+  // literal, which belongs to the API layer alone (see resolveError in app.ts).
+  constructor(message = "expense limit reached (sentinel; not client-facing)") {
+    super(message);
+    this.name = "CapacityError";
+  }
+}
+
 // Pass ":memory:" in the tests: a fresh, empty database each time.
 export function openDb(dataDir: string, dbFile = "app.db"): DatabaseSync {
   let file = ":memory:";
@@ -44,6 +58,9 @@ export function openDb(dataDir: string, dbFile = "app.db"): DatabaseSync {
     }
   }
   db.exec("PRAGMA foreign_keys = ON");
+  // DES-005 hardening: a contended write waits briefly instead of failing with
+  // SQLITE_BUSY, so two near-simultaneous appends both succeed (REQ-004 AC3).
+  db.exec("PRAGMA busy_timeout = 5000");
   db.exec(`
     CREATE TABLE IF NOT EXISTS items (
       id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -89,8 +106,31 @@ export function countMembers(db: DatabaseSync): number {
   return (db.prepare("SELECT COUNT(*) AS n FROM members").get() as { n: number }).n;
 }
 
+// RVW-704: node:sqlite has no statement cache, so every prepare() re-compiles the
+// SQL. These caches are per connection (WeakMap, so a closed DatabaseSync can still
+// be collected) — the count is shared with countExpenses, keeping ONE definition of
+// "how many expenses" (RVW-763).
+const countStmt = new WeakMap<DatabaseSync, ReturnType<DatabaseSync["prepare"]>>();
+const insertExpenseStmt = new WeakMap<DatabaseSync, ReturnType<DatabaseSync["prepare"]>>();
+const insertParticipantStmt = new WeakMap<DatabaseSync, ReturnType<DatabaseSync["prepare"]>>();
+
+function cached<T extends object>(
+  cache: WeakMap<DatabaseSync, ReturnType<DatabaseSync["prepare"]>>,
+  db: DatabaseSync,
+  sql: string,
+): ReturnType<DatabaseSync["prepare"]> {
+  let stmt = cache.get(db);
+  if (!stmt) {
+    stmt = db.prepare(sql);
+    cache.set(db, stmt);
+  }
+  return stmt as ReturnType<DatabaseSync["prepare"]> & T;
+}
+
 export function countExpenses(db: DatabaseSync): number {
-  return (db.prepare("SELECT COUNT(*) AS n FROM expenses").get() as { n: number }).n;
+  // RVW-763: the single definition of "how many expenses" — addExpense calls THIS,
+  // inside its transaction, instead of re-implementing the COUNT(*) inline.
+  return (cached(countStmt, db, "SELECT COUNT(*) AS n FROM expenses").get() as { n: number }).n;
 }
 
 export function addMember(db: DatabaseSync, name: string): Member {
@@ -102,17 +142,29 @@ export function addMember(db: DatabaseSync, name: string): Member {
 export function addExpense(db: DatabaseSync, expense: NewExpense): Expense {
   // Normalise participant order (by member id) so create and list agree (DEC-001 join order).
   const participantIds = [...expense.participant_ids].sort((a, b) => a - b);
-  db.exec("BEGIN");
+  // DES-005 / DEC-012: the cap is a persistence concern, enforced inside the SAME
+  // write transaction as the insert. BEGIN IMMEDIATE takes the write lock up front,
+  // so count-then-insert is atomic — the store can never exceed MAX_EXPENSES, even
+  // under a later async API or a second writer on the same file.
+  db.exec("BEGIN IMMEDIATE");
   try {
-    const row = db
-      .prepare(
-        "INSERT INTO expenses (description, amount_cents, payer_id) VALUES (?, ?, ?) RETURNING id, description, amount_cents, payer_id, created_at",
-      )
-      .get(expense.description, expense.amount_cents, expense.payer_id) as Omit<
+    // RVW-763: ONE definition of the count — the shared helper, inside the transaction.
+    if (countExpenses(db) >= MAX_EXPENSES) {
+      // RVW-703: the sentinel carries the type only; the client-facing literal is
+      // composed by the API layer (app.ts resolveError).
+      throw new CapacityError();
+    }
+    const row = cached(
+      insertExpenseStmt,
+      db,
+      "INSERT INTO expenses (description, amount_cents, payer_id) VALUES (?, ?, ?) RETURNING id, description, amount_cents, payer_id, created_at",
+    ).get(expense.description, expense.amount_cents, expense.payer_id) as Omit<
       Expense,
       "participant_ids"
     >;
-    const insertParticipant = db.prepare(
+    const insertParticipant = cached(
+      insertParticipantStmt,
+      db,
       "INSERT INTO expense_participants (expense_id, member_id) VALUES (?, ?)",
     );
     for (const memberId of participantIds) {

@@ -29,6 +29,21 @@ describe("policy", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("TST-020b — server/balances.ts is a pure domain module: no runtime import at all", () => {
+    // RVW-962 / RVW-902: the module header claims balances.ts is "a pure domain module — no
+    // Express and no SQL", but nothing enforced it. TST-020 above only greps for a runtime
+    // `node:sqlite` import, so a balances.ts that imported the persistence layer (or Express) and
+    // called into it — e.g. `db.prepare(...)` — would still have passed. This asserts the boundary
+    // the header actually claims: balances.ts may carry TYPE-only imports; every value it uses
+    // arrives as a parameter. It is the fix for "the claim is enforced by nothing".
+    const text = readFileSync("server/balances.ts", "utf8");
+    const runtimeImports = text.match(/^\s*import\s+(?!type\b)[^;]*from\s+["'][^"']+["']/gm) ?? [];
+    expect(runtimeImports).toEqual([]);
+    expect(text).not.toMatch(/\brequire\s*\(/);
+    expect(text).not.toMatch(/from\s+["']express["']/);
+    expect(text).not.toMatch(/from\s+["']node:sqlite["']/);
+  });
+
   it("TST-019 — money is integer cents (validation enforces Number.isInteger)", () => {
     const text = readFileSync("server/validation.ts", "utf8");
     expect(text).toContain("Number.isInteger");
