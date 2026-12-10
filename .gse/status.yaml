@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # stamped by /gse:hug from VERSION registry at project init
 current_sprint: 1                      # PLAN promoted sprint 1 at 2026-12-10T10:18:49Z
-current_phase: LC02                    # LC00 | LC01 | LC02 | LC03 (REQS closed → engineering phase)
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 (sprint delivered → capitalisation)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 7.9
+  score: 8.5
   dimensions:
-    requirements_coverage: 5
+    requirements_coverage: 6
     test_pass_rate: 10
     design_debt: 8
-    review_findings: 8
+    review_findings: 9
     complexity_budget: 10
-    traceability: 7
-    git_hygiene: 8
-    ai_integrity: 7
-  last_computed: "2026-12-10T11:14:00Z"
+    traceability: 8
+    git_hygiene: 9
+    ai_integrity: 8
+  last_computed: "2026-12-10T11:25:00Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -154,8 +154,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 0
     summarized: false
 
-last_activity: "/gse:fix"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T11:14:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:deliver"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T11:25:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -168,6 +168,7 @@ activity_history:                      # list of { activity, completed_at, sprin
   - {activity: /gse:produce, completed_at: "2026-12-10T11:02:52Z", sprint: 1, notes: "TASK-001..003 produced (atdd); 12/12 tests pass; all tasks -> review"}
   - {activity: /gse:review, completed_at: "2026-12-10T11:07:51Z", sprint: 1, notes: "6 isolated reviewers; 27 findings (3 HIGH, 12 MEDIUM, 12 LOW); fix inserted; health 6.3"}
   - {activity: /gse:fix, completed_at: "2026-12-10T11:14:00Z", sprint: 1, notes: "all 3 HIGH + 19 others fixed; 1 MEDIUM open; 19/19 tests pass; TASK-001..003 -> done; health 7.9"}
+  - {activity: /gse:deliver, completed_at: "2026-12-10T11:25:00Z", sprint: 1, notes: "sprint merged to main (0d519ad), tag v0.1.0, branches/worktrees cleaned; health 8.5"}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # TASK-001..003 progressed to review since the planning snapshot

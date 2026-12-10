@@ -5,7 +5,7 @@ version: 1
 id: "PLN-001"
 sprint: 1
 mode: full
-status: active
+status: completed
 goal: "Sprint 1 — data foundation: members API, expense model, validation."
 
 tasks:
@@ -53,4 +53,4 @@ coherence:
 risks: []
 
 created: "2026-12-10T10:18:49Z"
-updated: "2026-12-10T11:14:00Z"
+updated: "2026-12-10T11:25:00Z"
