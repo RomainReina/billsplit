@@ -23,11 +23,14 @@ const CSP = "default-src 'self'; object-src 'none'; frame-ancestors 'none'";
 // of the offending input in `err.message`, so echoing it would reflect raw bytes).
 const INVALID_JSON_BODY = "invalid JSON body";
 const REQUEST_BODY_TOO_LARGE = "request body too large";
+const UNSUPPORTED_CONTENT_TYPE = "unsupported content type";
 const INTERNAL_ERROR = "internal error";
 const REQUEST_FAILED = "request failed";
 
-// Uniform error contract (DES-003 / DES-004 / M6). Exported so the tests that no
-// public request path can reach invoke it directly (DEC-014) — additive only.
+// Uniform error contract (DES-003 / DES-004 / M6). Exported so the tests that need
+// a fabricated error can invoke it directly (DEC-014) — additive only.
+// (RVW-804 later showed a public path DOES reach the generic fallback: the earlier
+// "tests that no public request path can reach" wording was wrong.)
 export function errorHandler(
   error: unknown,
   req: Request,
@@ -65,20 +68,32 @@ function resolveError(error: unknown): { status: number; message: string } {
 function messageForStatus(status: number): string {
   if (status === 413) return REQUEST_BODY_TOO_LARGE;
   if (status === 400) return INVALID_JSON_BODY;
+  // REACHABLE, not hypothetical (RVW-804): body-parser's json() raises 415
+  // `charset.unsupported` for a non-utf charset (e.g. `charset=iso-8859-1`), and
+  // the [400,500) range guard passes the status through. Pinned by
+  // tests/fix-regressions.test.ts.
+  if (status === 415) return UNSUPPORTED_CONTENT_TYPE;
   return REQUEST_FAILED;
 }
 
 export function createApp(db: DatabaseSync) {
   const app = express();
-  app.use(express.json());
 
-  // Security headers (design §Security Notes M1/M5).
+  // Security headers (design §Security Notes M1/M5) — registered BEFORE the body
+  // parser. A parse failure calls next(err), which SKIPS every non-error
+  // middleware, so the 400/413/415 responses would otherwise ship without these
+  // headers (RVW-701). Now every response, success or error, carries them.
   app.use((_req, res, next) => {
     res.setHeader("Content-Security-Policy", CSP);
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "no-referrer");
     next();
   });
+
+  // The 100 KiB bound is PINNED, not inherited from body-parser's implicit default
+  // (RVW-741): REQ-006 AC2 calls it "the configured limit", and an implicit default
+  // could move under a dependency upgrade without any test failing.
+  app.use(express.json({ limit: "100kb" }));
 
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok" });
