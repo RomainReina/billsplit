@@ -1,0 +1,28 @@
+version: 1
+created: 2026-12-10
+updated: 2026-12-10
+user:
+  name: "Romain"
+  git_email: "romain.reina98@gmail.com"
+dimensions:
+  it_expertise: intermediate
+  scientific_expertise: familiar
+  abstraction_capability: abstract-first
+  language:
+    chat: en
+    artifacts: en
+    overrides: {}
+  preferred_verbosity: normal
+  domain_background: "Software engineering / AI"
+  decision_involvement: collaborative
+  project_domain: web
+  team_context: solo
+  learning_goals:
+    - "AI-assisted engineering"
+  contextual_tips: true
+  emoji: true
+inferred:
+  it_expertise: true
+  project_domain: true
+  team_context: true
+  language.chat: true

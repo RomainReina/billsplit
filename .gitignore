@@ -6,3 +6,14 @@ data/
 .env.*
 !.env.example
 *.log
+
+# GSE-One worktrees
+.worktrees/
+# GSE-One local state
+.gse/local/
+.gse/checkpoints/
+.gse/decisions-auto.log
+# GSE-One generated dashboard (local view, not versioned)
+docs/dashboard.html
+# Python bytecode written when GSE-One tools run
+__pycache__/
