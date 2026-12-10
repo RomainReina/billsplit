@@ -61,9 +61,14 @@ describe("exported error handler (REQ-006, DES-004, DEC-014)", () => {
     expect(text).not.toMatch(/kaboom|at |SELECT|FROM|\/home|\/app|\.ts:/);
   });
 
-  it("TST-029 — the 4xx passthrough is bounded (5xx / non-integer / out-of-range are 500)", () => {
+  it("TST-029 — the 4xx passthrough is bounded (5xx, 500 itself, non-integer, out-of-range → 500)", () => {
     const cases: { label: string; status: unknown }[] = [
       { label: "503", status: 503 },
+      // RVW-783: **500 itself** must be here. Only an exact 500 distinguishes the
+      // guard's `<` from a `<=`, because 503 fails closed either way — without this
+      // case a `raw <= 500` guard passes the whole table (and would answer
+      // `{"error":"request failed"}` instead of the canonical body).
+      { label: "500 (the upper bound)", status: 500 },
       { label: '"400" (string)', status: "400" },
       { label: "399 (out of range)", status: 399 },
     ];
@@ -76,6 +81,13 @@ describe("exported error handler (REQ-006, DES-004, DEC-014)", () => {
       expect(res.body, label).toEqual({ error: "internal error" });
       expect(JSON.stringify(res.body), label).not.toContain("ZZLEAK");
     }
+
+    // RVW-783 (second half): a 4xx that is NOT 400/413/415 does pass through — the
+    // generic branch must be exercised, or it is a code path with no coverage.
+    const passthrough = fakeRes();
+    errorHandler(Object.assign(new Error("nope"), { status: 409 }), fakeReq(), passthrough, noop);
+    expect(passthrough.statusCode).toBe(409);
+    expect(passthrough.body).toEqual({ error: "request failed" });
   });
 
   it("TST-031 — the error log carries only the fixed fields and no request body", () => {

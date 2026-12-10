@@ -5,6 +5,9 @@
 // "unreachable"). Traces: RVW-701, RVW-741, RVW-804.
 import request from "supertest";
 import { describe, expect, it } from "vitest";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createApp } from "../server/app";
 import { addMember, openDb } from "../server/db";
 
@@ -74,5 +77,27 @@ describe("RVW-804 — an unsupported charset is a documented, fixed 415", () => 
 
     expect(res.status).toBe(415);
     expect(res.body).toEqual({ error: "unsupported content type" });
+  });
+});
+
+describe("RVW-786 — the write-lock timeout is real, not merely asserted in prose", () => {
+  it("RVW-786 PRAGMA busy_timeout is 5000 on a file-backed database", () => {
+    // db.ts justified the PRAGMA by REQ-004 AC3, but nothing in the suite exercised
+    // it. A true concurrency test is NOT honest here: every node:sqlite call is
+    // synchronous on a single thread, so two "concurrent" appends cannot interleave,
+    // and such a test would pass vacuously — exactly the defect class that the
+    // RVW-781 finding is about. This asserts the CONFIGURED value instead, which is
+    // falsifiable: delete the PRAGMA and this test fails.
+    // What remains unverified, and is stated as such: the timeout's *effect* under a
+    // real second writer. That belongs with TASK-007 (persistence) and its TST-017.
+    const dir = mkdtempSync(join(tmpdir(), "billsplit-rvw786-"));
+    try {
+      const db = openDb(dir, "busy.db");
+      const row = db.prepare("PRAGMA busy_timeout").get() as { timeout: number };
+      expect(row.timeout).toBe(5000);
+      db.close();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

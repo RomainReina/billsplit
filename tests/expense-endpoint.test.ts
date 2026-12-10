@@ -44,10 +44,14 @@ describe("POST /api/expenses — storage (REQ-001 AC1/AC3, REQ-005 AC3)", () => 
     );
   });
 
-  it("TST-014 stores a repayment (Bob pays Alice 20.00) as an ordinary expense", async () => {
+  it("TST-014 (storage half) stores a repayment (Bob pays Alice 20.00) as an ordinary expense", async () => {
     // REQ-001 AC3: payer = debtor, sole participant = creditor.
-    // The balances half of TST-014 (Alice +2000 / Bob -2000) belongs to the
-    // balances endpoint (TASK-005); here we prove the repayment is *stored*.
+    // RVW-784: the BALANCES half of TST-014 (GET /api/balances → Alice +2000 /
+    // Bob -2000) does NOT exist yet — that endpoint is TASK-005 — so it is declared
+    // as its own test id, TST-032, in test-strategy.md. Carrying the whole spec
+    // under TST-014 made a grep-based implementation check report TST-014 as
+    // "implemented" while half of it was missing; TST-032 now stays visible as
+    // unimplemented until TASK-005 lands.
     const { db, app } = fresh();
     const alice = addMember(db, "Alice");
     const bob = addMember(db, "Bob");
@@ -164,17 +168,28 @@ describe("the API error contract over HTTP (REQ-006, DES-004, DEC-011)", () => {
 
     expect(res.status).toBe(400);
     expect(res.body).toEqual({ error: "invalid JSON body" });
-    // AC4: no canary in any re-encoded form (raw, JSON-escaped, HTML-escaped).
+    // AC4 on this path is satisfied BY THE EXACT LITERAL above — that is the
+    // assertion that falsifies (an implementation echoing `err.message` fails it).
     expect(res.text).not.toContain(CANARY);
-    expect(res.text).not.toContain(JSON.stringify(CANARY).slice(1, -1));
+    // RVW-782: the former "re-encoded form" assertion is deliberately GONE. It was
+    // `JSON.stringify(CANARY).slice(1, -1)`, which for this canary is character-
+    // identical to `CANARY` — the same check twice, unable to fail independently.
+    // Since the response body is a fixed literal, *any* "does not contain X" clause
+    // here is vacuous by construction; the literal assertion is the falsifier.
   });
 
   it("TST-027 answers an oversized body with 413 and the fixed literal, echoing nothing", async () => {
     const { db, app } = fresh();
     addMember(db, "Alice");
 
-    // Larger than the configured 100 KB limit (express.json() default), canary included.
-    const oversized = "a".repeat(200 * 1024) + CANARY;
+    // RVW-781: the canary now sits in the READABLE PREFIX. Previously it was
+    // appended after 200 KB, so it could never be emitted by any implementation.
+    // Be precise about what that buys: body-parser refuses on the declared
+    // Content-Length WITHOUT reading the stream, so the prefix is not normally
+    // read either — the fixed-literal assertion above is what does the real work.
+    // Prefixing the canary at least makes an echo detectable if the parser ever
+    // buffers before deciding.
+    const oversized = CANARY + "a".repeat(200 * 1024);
     const res = await request(app)
       .post("/api/expenses")
       .set("Content-Type", "application/json")
