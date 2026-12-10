@@ -154,8 +154,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 0
     summarized: false
 
-last_activity: "/gse:deliver"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T11:25:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:integrate"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T11:32:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -169,6 +169,8 @@ activity_history:                      # list of { activity, completed_at, sprin
   - {activity: /gse:review, completed_at: "2026-12-10T11:07:51Z", sprint: 1, notes: "6 isolated reviewers; 27 findings (3 HIGH, 12 MEDIUM, 12 LOW); fix inserted; health 6.3"}
   - {activity: /gse:fix, completed_at: "2026-12-10T11:14:00Z", sprint: 1, notes: "all 3 HIGH + 19 others fixed; 1 MEDIUM open; 19/19 tests pass; TASK-001..003 -> done; health 7.9"}
   - {activity: /gse:deliver, completed_at: "2026-12-10T11:25:00Z", sprint: 1, notes: "sprint merged to main (0d519ad), tag v0.1.0, branches/worktrees cleaned; health 8.5"}
+  - {activity: /gse:compound, completed_at: "2026-12-10T11:30:00Z", sprint: 1, notes: "3 axes; sprint-2 files seeded; traceability clean; methodology feedback exported locally"}
+  - {activity: /gse:integrate, completed_at: "2026-12-10T11:32:00Z", sprint: 1, notes: "3 tech-debt TASKs (TASK-010..012) added to the pool; no upstream tickets (repo unset)"}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # TASK-001..003 progressed to review since the planning snapshot

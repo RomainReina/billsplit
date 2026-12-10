@@ -257,6 +257,81 @@ items:
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
+  - id: TASK-010
+    title: "Remove the starter items entity and /api/items routes"
+    description: "Delete items table + listItems/addItem + the example SPA screen; align code with the design data model (RVW-231/308)."
+    artefact_type: refactor
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-231, DES-002]
+    acceptance_criteria: "No items table, no /api/items route, no example screen; 19+ tests still pass."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-231"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+  - id: TASK-011
+    title: "Harden the build: pin base image + npm audit in CI"
+    description: "Pin node base image by digest; run npm audit --omit=dev --audit-level=high in the build (RVW-234/232)."
+    artefact_type: config
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-234, RVW-232]
+    acceptance_criteria: "Dockerfile base image pinned; a HIGH advisory fails the build."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-234"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+  - id: TASK-012
+    title: "Accessibility baseline for the web UI"
+    description: "WCAG 2.1 AA pass over the ledger UI (RVW-235)."
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [RVW-235]
+    acceptance_criteria: "Keyboard navigation + visible focus + sufficient contrast on the ledger views."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-235"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title
