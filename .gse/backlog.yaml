@@ -19,7 +19,7 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "GET /api/members lists the members; POST /api/members adds Alice, Bob, Carol; an empty name is refused (400)."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -51,7 +51,7 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "A test creates an expense of 90.00 paid by Alice with participants Alice/Bob/Carol and reads it back with its 3 participants."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -83,7 +83,7 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Rejects amount <= 0, an empty description, an unknown payer and zero participants; accepts 90.00 paid by Alice shared by all 3."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null

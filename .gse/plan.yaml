@@ -38,16 +38,18 @@ workflow:
     - {activity: preview, completed_at: "2026-12-10T10:52:48Z", notes: "static preview (no UI this sprint); UX pass skipped"}
     - {activity: tests, completed_at: "2026-12-10T10:56:23Z", notes: "strategy + 24 TSTs; TST-SPEC pass cleared (RVW-201..209 resolved)"}
     - {activity: produce, completed_at: "2026-12-10T11:02:52Z", notes: "TASK-001..003 produced (atdd); 12/12 tests pass; all tasks in review"}
-  active: review
+    - {activity: review, completed_at: "2026-12-10T11:07:51Z", notes: "6 reviewers; 3 HIGH + 12 MEDIUM + 12 LOW open; fix inserted"}
+  active: fix
   pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T10:18:49Z"
-  scope_changes: []
+  last_evaluated: "2026-12-10T11:07:51Z"
+  scope_changes:
+    - {timestamp: "2026-12-10T11:07:51Z", trigger: review, description: "27 findings (3 HIGH, 12 MEDIUM, 12 LOW) -> fix inserted", budget_impact: "0"}
   alerts: []
 
 risks: []
 
 created: "2026-12-10T10:18:49Z"
-updated: "2026-12-10T11:02:52Z"
+updated: "2026-12-10T11:07:51Z"

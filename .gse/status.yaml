@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 0.0                           # Composite score 0-10
+  score: 6.3
   dimensions:
-    requirements_coverage: 0           # 0-10: % of REQ with linked passing tests
-    test_pass_rate: 0                  # 0-10: % of tests passing
-    design_debt: 0                     # 0-10: inverse of known shortcuts
-    review_findings: 0                 # 0-10: ratio of resolved findings
-    complexity_budget: 0               # 0-10: budget consumption ratio
-    traceability: 0                    # 0-10: % of artefacts with traces
-    git_hygiene: 0                     # 0-10: branch health
-    ai_integrity: 0                    # 0-10: unverified assertions, engagement
-  last_computed: ""                    # ISO 8601 timestamp
+    requirements_coverage: 4
+    test_pass_rate: 10
+    design_debt: 6
+    review_findings: 2
+    complexity_budget: 10
+    traceability: 5
+    git_hygiene: 8
+    ai_integrity: 5
+  last_computed: "2026-12-10T11:07:51Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -154,8 +154,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 0
     summarized: false
 
-last_activity: "/gse:produce"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T11:02:52Z"            # ISO 8601 timestamp
+last_activity: "/gse:review"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T11:07:51Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -166,13 +166,14 @@ activity_history:                      # list of { activity, completed_at, sprin
   - {activity: /gse:preview, completed_at: "2026-12-10T10:52:48Z", sprint: 1, notes: "static preview (API + data, no UI); UX pass skipped (no UI surface)"}
   - {activity: /gse:tests, completed_at: "2026-12-10T10:56:23Z", sprint: 1, notes: "strategy + 24 TSTs; TST-SPEC pass cleared (RVW-201..209); records in review.md"}
   - {activity: /gse:produce, completed_at: "2026-12-10T11:02:52Z", sprint: 1, notes: "TASK-001..003 produced (atdd); 12/12 tests pass; all tasks -> review"}
+  - {activity: /gse:review, completed_at: "2026-12-10T11:07:51Z", sprint: 1, notes: "6 isolated reviewers; 27 findings (3 HIGH, 12 MEDIUM, 12 LOW); fix inserted; health 6.3"}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 1           # /gse:go with no TASK status change since the sprint-1 plan
-task_status_snapshot: {TASK-001: planned, TASK-002: planned, TASK-003: planned, TASK-004: open, TASK-005: open, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open}   # map TASK-id → status at sprint-1 planning
+sessions_without_progress: 0           # TASK-001..003 progressed to review since the planning snapshot
+task_status_snapshot: {TASK-001: review, TASK-002: review, TASK-003: review, TASK-004: open, TASK-005: open, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open}
 
 # Review findings counter (used by hooks)
-review_findings_open: 0
+review_findings_open: 15
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
