@@ -27,6 +27,16 @@ export type NewExpense = {
   participant_ids: number[];
 };
 
+// DES-005 / DEC-012: the typed sentinel for a capacity refusal. The API maps ONLY
+// this type to 400 {error}; every other throw (SQLITE_BUSY, SQLITE_FULL, FK/CHECK,
+// programming error) stays an unexpected failure -> canonical 500 (DES-004).
+export class CapacityError extends Error {
+  constructor(message = "expense limit reached") {
+    super(message);
+    this.name = "CapacityError";
+  }
+}
+
 // Pass ":memory:" in the tests: a fresh, empty database each time.
 export function openDb(dataDir: string, dbFile = "app.db"): DatabaseSync {
   let file = ":memory:";
@@ -44,6 +54,9 @@ export function openDb(dataDir: string, dbFile = "app.db"): DatabaseSync {
     }
   }
   db.exec("PRAGMA foreign_keys = ON");
+  // DES-005 hardening: a contended write waits briefly instead of failing with
+  // SQLITE_BUSY, so two near-simultaneous appends both succeed (REQ-004 AC3).
+  db.exec("PRAGMA busy_timeout = 5000");
   db.exec(`
     CREATE TABLE IF NOT EXISTS items (
       id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -102,8 +115,16 @@ export function addMember(db: DatabaseSync, name: string): Member {
 export function addExpense(db: DatabaseSync, expense: NewExpense): Expense {
   // Normalise participant order (by member id) so create and list agree (DEC-001 join order).
   const participantIds = [...expense.participant_ids].sort((a, b) => a - b);
-  db.exec("BEGIN");
+  // DES-005 / DEC-012: the cap is a persistence concern, enforced inside the SAME
+  // write transaction as the insert. BEGIN IMMEDIATE takes the write lock up front,
+  // so count-then-insert is atomic — the store can never exceed MAX_EXPENSES, even
+  // under a later async API or a second writer on the same file.
+  db.exec("BEGIN IMMEDIATE");
   try {
+    const count = (db.prepare("SELECT COUNT(*) AS n FROM expenses").get() as { n: number }).n;
+    if (count >= MAX_EXPENSES) {
+      throw new CapacityError(`expense limit of ${MAX_EXPENSES} reached`);
+    }
     const row = db
       .prepare(
         "INSERT INTO expenses (description, amount_cents, payer_id) VALUES (?, ?, ?) RETURNING id, description, amount_cents, payer_id, created_at",
