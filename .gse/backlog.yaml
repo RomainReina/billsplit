@@ -150,10 +150,11 @@ items:
       implements: [REQ-001, REQ-002, REQ-102]
       derives_from: [INT-001]
     acceptance_criteria: "GET /api/balances for 90.00 (Alice) + 15.00 (Bob), both equal split -> Alice +55.00, Bob -20.00, Carol -35.00, sum 0.00."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T18:25:22Z"
+    review_findings_fixed: 13
     origin: plan
     origin_ref: "docs/plan.md#T5"
     git:
@@ -161,15 +162,15 @@ items:
       branch_status: active
       worktree: ".worktrees/sprint-02-feat-balances"
       worktree_status: active
-      last_commit: "2026-12-10T15:20:00Z"
+      last_commit: "2026-12-10T18:24:38Z"
       uncommitted_changes: 0
     test_evidence:
       status: pass
       campaign_ref: "docs/sprints/sprint-02/test-reports/campaign-task-005.md"
-      timestamp: "2026-12-10T15:20:00Z"
+      timestamp: "2026-12-10T18:24:50Z"
       pass_rate: 100
       code_coverage: null
-      summary: "29/29 tests pass (8 files); TST-023 perf run 5x green; red evidenced at VALUE level and by break-and-run, not by an absent symbol"
+      summary: "34/34 tests pass (8 files) — the TASK-005 fix pass (RVW-941/901/962/1004a) after the merge; 29/29 at the canonical produce-time run, +5 new assertions. TST-023 perf 5x green; red evidenced at VALUE level and by break-and-run, not by an absent symbol"
     github_issue: null
   - id: TASK-006
     title: "Settle-up (rule to be confirmed by TASK-013 — title still says greedy)"
@@ -438,6 +439,31 @@ items:
     completed_at: null
     origin: review
     origin_ref: "RVW-504, RVW-507"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+  - id: TASK-017
+    title: "Decide what happens when a member leaves the flat"
+    description: "Raised by the user while adjudicating RVW-1004. The app has no delete-member route (REQ-005 is 'add a member and list the current members') and foreign keys refuse deleting a referenced member, so the project has no story for a member leaving. The accounting answer is NOT to re-divide past expenses — a recorded expense is a fact, its split is frozen, and a departure is settled by a repayment (REQ-001 AC3), not by rewriting history. Needs a REQS/DESIGN decision in a later sprint, not a patch."
+    artefact_type: requirement
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-1004, REQ-005]
+    acceptance_criteria: "A documented rule for a member leaving: what happens to their non-zero balance, an explicit statement that past expenses are never re-split, and whether the member row is kept for history."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: "RVW-1004"
     git:
       branch: null
       branch_status: null

@@ -50,7 +50,7 @@ counters_last_write: "2026-12-10T14:15:36.336045Z"                # ISO 8601 —
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: "d528e4515be0abfd0e5caaca69244c699ed9ebaf"   # HEAD at the start of TASK-005 (the balances worktree's baseline)
+activity_start_sha: ""                 # HEAD SHA at the start of the current creator activity (cleared at TASK-005 closure — RVW-1005 noted it was left populated)
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.
@@ -997,31 +997,149 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-10T15:04:39Z"
     sprint: 2
     summarized: false
+  # --- /gse:fix closure (TASK-005 fix pass) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:fix"
+    decision: disabled
+    observation: "Axis disabled by user choice; no preamble evaluated. /gse:learn remains available on explicit request."
+    evidence: "config.yaml coach.axes.pedagogy: false (disabled 2026-12-10)"
+    severity: low
+    timestamp: "2026-12-10T18:25:22Z"
+    closed_at: "2026-12-10T18:25:22Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "No drift — profile_drift_signals remains empty, and this pass shows deliberate, reasoned dispositions rather than blanket acceptance (RVW-961 declined through a Gate, DEC-016 recording the excluded alternative; RVW-806's trailer deliberately left unamended for history integrity). No new signal beyond the low-ceremony signs already resolved by /gse:hug --update this session."
+    evidence: "profile_drift_signals: {} (empty); profile.yaml updated 2026-12-10 (intermediate / abstract-first / collaborative); DEC-016 Decided by: user"
+    severity: low
+    timestamp: "2026-12-10T18:25:22Z"
+    closed_at: "2026-12-10T18:25:22Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:fix"
+    decision: advise
+    observation: "RECURRING and now doubled. The previous fix close (15:04:39Z) advised that one fix cycle booked 0 complexity points; this is the SECOND this sprint (TASK-004's 5 commits + TASK-005's 4 = 9 commits over two branches), yet plan.yaml's budget now reads a clean {4/4/0}. risks[4] records the understatement, but the coherence budget check and the cross-sprint velocity trend this axis computes still read 4 consumed for a sprint that absorbed two full fix passes."
+    evidence: "plan.yaml budget {total: 4, consumed: 4, remaining: 0}; workflow.completed contains fix twice (15:04:39Z, 18:25:22Z); plan.yaml risks[4]; config complexity.budget_per_sprint: 3"
+    severity: medium
+    timestamp: "2026-12-10T18:25:22Z"
+    closed_at: "2026-12-10T18:25:22Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:fix"
+    decision: advise
+    observation: "NEW record-integrity gap. A full second review pass for TASK-005 (the one whose findings RVW-901..1007 this fix closed, and which transitioned TASK-005 review -> fixing) had no entry in either authority: activity_history's only review was 14:25:00Z 'TASK-004 only', and plan.yaml.workflow.completed likewise — so both records showed produce -> fix -> fix with no review gating the second fix. [ORCHESTRATOR REPAIR at this closure: a review entry for TASK-005 was appended to both authorities, completed_at 2026-12-10T15:26:21Z, reconstructed from commit ccb206c (the commit that recorded the review's output at 15:26:21Z) and the pre-review mini-checkpoint .gse/checkpoints/pre-review-2026-12-10-1525.yaml — the event is evidenced; only the exact closure instant is reconstructed, and it is labelled as such.]"
+    evidence: "status.yaml activity_history before repair: 1 review entry (14:25:00Z, TASK-004 only); plan.yaml.workflow.completed: 1 review; review.md section 'TASK-005 review' (RVW-941 [HIGH], RVW-901..1007) present; .gse/checkpoints/pre-review-2026-12-10-1525.yaml present; commit ccb206c at 2026-12-10T15:26:21Z"
+    severity: medium
+    timestamp: "2026-12-10T18:25:22Z"
+    closed_at: "2026-12-10T18:25:22Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "No new independent trend — the TASK-005 pass continues the signal carried at the previous fix close. Its 1 HIGH (RVW-941) is an atdd-oracle / record defect, the same meta-class as RVW-801 (a certification about the agent's own evidence, not a coding defect), so it restates the carried signal rather than opening a second one. The end state improved (34/34 green, +5 new assertions break-and-run falsified) and no regression appeared. The audit's 6-of-7 false positives is a measurement/tooling signal for COMPOUND Axe 2, not a project quality trend."
+    evidence: "review.md TASK-005 = 1 HIGH/7 MED/17 LOW (25) vs TASK-004's 1 HIGH/16 MED/20 LOW (37); review_findings_open 8 -> 0; TCP-006 falsifiability evidence; audit-2026-12-10T1533.md 6 HIGH false positives (Check 2 unscoped)"
+    severity: low
+    timestamp: "2026-12-10T18:25:22Z"
+    closed_at: "2026-12-10T18:25:22Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:fix"
+    decision: advise
+    observation: "UNRESOLVED, and now confirmed across more transitions. The factual flag raised at the previous fix close is unchanged: counters_last_write still reads 14:15:36Z — earlier than the review (14:25:00Z) and BOTH fix closes (15:04:39Z and this 18:25:22Z) — so no integrity-counter write has occurred since the inferred repair, through four subsequent activity transitions. consecutive_acceptances still carries the inferred value 1, and this pass recorded a modifying Gate disposition (RVW-961 declined -> DEC-016) that the P16 reset rule should have captured. Every engagement reading this sprint remains computed from a counter that has not moved."
+    evidence: "counters_last_write: 2026-12-10T14:15:36.336045Z; consecutive_acceptances: 1 (inferred repair); review closed_at 14:25:00Z, first fix 15:04:39Z, this fix 18:25:22Z; DEC-016 Decided by: user"
+    severity: medium
+    timestamp: "2026-12-10T18:25:22Z"
+    closed_at: "2026-12-10T18:25:22Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "The prior close's deviation is RESOLVED-by-recording, and this pass's one new deviation is owned — neither recurs unowned. The out-of-band sprint-3/4 re-sequencing now has a scope_changes entry (marked LATE-RECORDED) and risks[2] is superseded, though docs/plan.md still carries the stale order (flagged in risks[2] for the next plan run). The one new deviation this pass — a committed red test amended in place (RVW-941), erasing the standalone red evidence — is documented and owned (the violation and its SHAs in the e2710eb test header, TCP-006, the DELIVER notes) rather than left as prose, which is the fix the devil's advocate's aggregate verdict asked for. The earlier resolves_in/TESTS-target workaround stays carried, not re-raised."
+    evidence: "plan.yaml scope_changes 'LATE-RECORDED re-sequencing ... decided 2026-12-10 mid-sprint'; risks[2] marked SUPERSEDED; review.md RVW-941 record + e2710eb header; DEC-015/DEC-016 now exist"
+    severity: low
+    timestamp: "2026-12-10T18:25:22Z"
+    closed_at: "2026-12-10T18:25:22Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "No session-boundary or absence signal (sessions_without_progress 0), and no cadence drift beyond the anchor: sprint 2 now spans ~5h50 for 3 pts consumed plus TWO unbudgeted fix cycles, which only reconciles with the 1 pt ~= 1h anchor once both cycles are counted. That unbudgeted-effort concern is reported once, on sprint_velocity, to avoid duplication."
+    evidence: "sessions_without_progress: 0; sprint-2 span 12:35:30Z -> 18:25:22Z; budget_per_sprint 3 vs accepted 4; two fix cycles at 0 complexity points"
+    severity: low
+    timestamp: "2026-12-10T18:25:22Z"
+    closed_at: "2026-12-10T18:25:22Z"
+    sprint: 2
+    summarized: false
 
 last_activity: "/gse:fix"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T15:04:39Z"            # ISO 8601 timestamp
+last_activity_timestamp: "2026-12-10T18:25:22Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
 activity_history:                      # list of { activity, completed_at, sprint, notes } — reset at sprint promotion; sprint 1 archived in docs/sprints/sprint-01/plan-summary.md
-  - {activity: /gse:plan, completed_at: "2026-12-10T13:03:05Z", sprint: 2, notes: "PLN-002 active; TASK-004 (2 pts) + TASK-005 (1 pt) planned; 3 advisor tickets accepted (TASK-013..015); sprint 2 split in two — TASK-013/TASK-006 deferred to sprint 3"}
-  - {activity: /gse:reqs, completed_at: "2026-12-10T13:23:57Z", sprint: 2, notes: "REQ-001 modified (cap boundary, AC5), REQ-006 added (api-errors, 4 ACs), REQ-003 -> reviewed pending TASK-013; requirements-analyst pass cleared (RVW-401..411: 0 HIGH, 2 MEDIUM resolved, 3 OQs to DESIGN)"}
-  - {activity: /gse:design, completed_at: "2026-12-10T13:49:01Z", sprint: 2, notes: "OQ-003/004/005 resolved; DES-004 + DES-005 (DEC-011/012); security pass RVW-501..507 (0 HIGH, 4 MEDIUM amended into DES-004/005, 2 LOW to Security Notes, TASK-016 filed); REQ-006 spine wired into design.md + test-strategy.md; design approved"}
-  - {activity: /gse:preview, completed_at: "2026-12-10T13:58:37Z", sprint: 2, notes: "static API + data preview (no UI surface); variant Gate skipped silently, UX pass skipped (Inform note); error contract + cap refusal previewed as the literal test contract; approved"}
-  - {activity: /gse:tests, completed_at: "2026-12-10T14:02:53Z", sprint: 2, notes: "TST-025..031 added (7); TST-SPEC pass fired -> RVW-601..610 (1 HIGH blocking, 6 MEDIUM, 3 LOW). RESOLUTION LATER FOUND PARTIAL (RVW-801, /gse:review): TST-029/030/031 re-levelled to unit with the DEC-014 seam, TST-025 both-ends boundary, TST-026/027 canary — but three of those assertions cannot fail (RVW-781/782/783). Traces wired."}
-  - {activity: /gse:produce, completed_at: "2026-12-10T14:15:49Z", sprint: 2, notes: "TASK-004 produced (atdd): red tests 6554b34, code 22e172e; 30/30 tests pass across 7 files (11 new); atomic cap + typed sentinel, bounded 4xx contract, minimal log; scope reconciliation aligned; TASK-004 -> review"}
-  - {activity: /gse:review, completed_at: "2026-12-10T14:25:00Z", sprint: 2, notes: "TASK-004 only (out-of-sequence, operator choice): 5 isolated perspectives + devil's advocate -> 37 findings (1 HIGH RVW-801, 16 MEDIUM, 20 LOW); no regression; TASK-004 -> fixing; fix inserted at the head of workflow.pending"}
-  - {activity: /gse:fix, completed_at: "2026-12-10T15:04:39Z", sprint: 2, notes: "groups A/B/C/D on gse/sprint-02/fix/rvw-701 (a081d73, e6e1675, 77a1f16, 4ff52e2): the 1 HIGH + all 16 MEDIUM resolved; 36/36 tests, coverage 98.8%/92.85%; no HIGH remains -> TASK-004 done"}
+  - activity: plan
+    completed_at: "2026-12-10T13:03:05Z"
+    sprint: 2
+    notes: "PLN-002 active; TASK-004 (2 pts) + TASK-005 (1 pt) planned; 3 advisor tickets accepted (TASK-013..015); sprint 2 split in two — TASK-013/TASK-006 deferred to sprint 3"
+  - activity: reqs
+    completed_at: "2026-12-10T13:23:57Z"
+    sprint: 2
+    notes: "REQ-001 modified (cap boundary, AC5), REQ-006 added (api-errors, 4 ACs), REQ-003 -> reviewed pending TASK-013; requirements-analyst pass cleared (RVW-401..411: 0 HIGH, 2 MEDIUM resolved, 3 OQs to DESIGN)"
+  - activity: design
+    completed_at: "2026-12-10T13:49:01Z"
+    sprint: 2
+    notes: "OQ-003/004/005 resolved; DES-004 + DES-005 (DEC-011/012); security pass RVW-501..507 (0 HIGH, 4 MEDIUM amended into DES-004/005, 2 LOW to Security Notes, TASK-016 filed); REQ-006 spine wired into design.md + test-strategy.md; design approved"
+  - activity: preview
+    completed_at: "2026-12-10T13:58:37Z"
+    sprint: 2
+    notes: "static API + data preview (no UI surface); variant Gate skipped silently, UX pass skipped (Inform note); error contract + cap refusal previewed as the literal test contract; approved"
+  - activity: tests
+    completed_at: "2026-12-10T14:02:53Z"
+    sprint: 2
+    notes: "TST-025..031 added (7); TST-SPEC pass fired -> RVW-601..610 (1 HIGH blocking, 6 MEDIUM, 3 LOW). RESOLUTION LATER FOUND PARTIAL (RVW-801, /gse:review): TST-029/030/031 re-levelled to unit with the DEC-014 seam, TST-025 both-ends boundary, TST-026/027 canary — but three of those assertions cannot fail (RVW-781/782/783). Traces wired."
+  - activity: produce
+    completed_at: "2026-12-10T14:15:49Z"
+    sprint: 2
+    notes: "TASK-004 produced (atdd): red tests 6554b34, code 22e172e; 30/30 tests pass across 7 files (11 new); atomic cap + typed sentinel, bounded 4xx contract, minimal log; scope reconciliation aligned; TASK-004 -> review"
+  - activity: review
+    completed_at: "2026-12-10T14:25:00Z"
+    sprint: 2
+    notes: "TASK-004 only (out-of-sequence, operator choice): 5 isolated perspectives + devil's advocate -> 37 findings (1 HIGH RVW-801, 16 MEDIUM, 20 LOW); no regression; TASK-004 -> fixing; fix inserted at the head of workflow.pending"
+  - activity: fix
+    completed_at: "2026-12-10T15:04:39Z"
+    sprint: 2
+    notes: "groups A/B/C/D on gse/sprint-02/fix/rvw-701 (a081d73, e6e1675, 77a1f16, 4ff52e2): the 1 HIGH + all 16 MEDIUM resolved; 36/36 tests, coverage 98.8%/92.85%; no HIGH remains -> TASK-004 done"
+  - activity: produce
+    completed_at: "2026-12-10T15:20:00Z"
+    sprint: 2
+    notes: "TASK-005 produced (atdd) — red 95f6393, code 6c46296; pure balances module, largest-remainder splits; 29/29 tests; TST-023 perf green. RVW-1005: this entry was missing while plan.yaml claimed the same event, and its timestamp was later than the review that followed it"
+  - activity: review
+    completed_at: "2026-12-10T15:26:21Z"
+    sprint: 2
+    notes: "TASK-005 (the second review pass of the sprint; its entry was MISSING from both authorities until the coach flagged it at the fix close). 5 isolated perspectives + devil's advocate -> 25 findings (1 HIGH RVW-941, 7 MEDIUM, 17 LOW) + the DA's 5 MEDIUM / 2 LOW; no regression. completed_at RECONSTRUCTED from commit ccb206c (2026-12-10T15:26:21Z, the commit that recorded this review's output) and .gse/checkpoints/pre-review-2026-12-10-1525.yaml — the event is evidenced, only the closure instant is inferred."
+  - activity: fix
+    completed_at: "2026-12-10T18:25:22Z"
+    sprint: 2
+    notes: "TASK-005 fix pass on gse/sprint-02/fix/rvw-941 (e2710eb, 7e8b756, 1b3c836, df3fe84), fast-forwarded into gse/sprint-02/feat/balances (df3fe84): the 1 HIGH (RVW-941 — the amended-red-test oracle re-derived in an additional commit) + RVW-901/962/982/1004(a) resolved, RVW-961 dispositioned by decline (DEC-016). 34/34 tests (+5 new), both new assertions break-and-run falsifiable. No HIGH remains open -> TASK-005 done"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # TASK-004 progressed planned -> in-progress (PRODUCE start), so the counter resets
-task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: in-progress, TASK-005: planned, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open}
+task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: done, TASK-005: done, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open}
 
 # Review findings counter (used by hooks)
-review_findings_open: 0               # all TASK-004 findings resolved in fix groups A/B/C/D; RVW-765 (the errors.ts extraction) is deferred as a task, RVW-722 belongs to TASK-016
+review_findings_open: 0                # ALL TASK-005 HIGH/MEDIUM resolved at the /gse:fix pass (RVW-941 fixed; RVW-961 dispositioned by decline under DEC-016) — 13 findings closed. The LOW set (RVW-902/904/905/921/944/945/946/963/964/966/983/984/985) stays open as known limits in the release notes and is not counted here. RVW-1005 flagged that this counter read 0 while a HIGH was open — the push hook reads it
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
 # Capped at last 20 entries; older entries are summarized per audit.md Step 6.
-audit_history: []                      # list of { timestamp, trigger, findings_total, findings_applied, findings_deferred, report_ref }
+audit_history:
+  - {timestamp: "2026-12-10T15:33:00Z", trigger: manual, findings_total: 7, findings_applied: 1, findings_deferred: 6, report_ref: "docs/sprints/sprint-02/audit-2026-12-10T1533.md"}   # first audit of the project, 2 sprints in. 6 HIGH were adjudicated FALSE POSITIVES (Check 2 unscoped) and deliberately NOT 'fixed' (P15: never fabricate state). 1 MEDIUM real and fixed (activity-history format).

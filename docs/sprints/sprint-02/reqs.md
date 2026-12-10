@@ -38,7 +38,7 @@ gse:
   3. Given a repayment (Bob pays Alice 20.00) recorded as an expense (payer Bob, sole participant Alice), then **Bob is +20.00 and Alice is -20.00** — the repayment raises the debtor's balance and lowers the creditor's, on the same payer-credited rule as AC1. *(Corrected at TASK-005: this criterion previously read "Alice is +20.00 and Bob is -20.00", a cash-flow phrasing under REQ-002's net-position convention. Latent since sprint 1 — visible only once TASK-005 implemented the balances assertion. The code already followed the uniform rule, so no implementation changed.)*
   4. Given Alice pays 30.00 shared only by Bob and Carol, then Alice is +30.00, Bob -15.00, Carol -15.00.
   5. Given 5,000 expenses already stored, when a 5,001st expense is submitted, then it is refused with 400 and nothing is stored (the declared `MAX_EXPENSES` cap is enforced on the write path, not merely declared). 400 is the DES-003 uniform refusal for a known, client-visible failure — **OQ-003 was resolved at DESIGN: a capacity refusal stays `400`** (DES-004, DEC-011); the "open for DESIGN" clause this AC used to carry is withdrawn (RVW-744).
-- **Traces:** derives_from (TASK-001, TASK-002, TASK-003, TASK-004, TASK-005) | tested_by (TST-001, TST-002, TST-003, TST-014, TST-015, TST-022, TST-025) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-001, TASK-002, TASK-003, TASK-004, TASK-005) | tested_by (TST-001, TST-002, TST-003, TST-014, TST-015, TST-022, TST-025, TST-032) | supersedes (—) | superseded_by (—)
 
 ### REQ-002 — See each member's net balance
 
@@ -164,7 +164,7 @@ _None yet._
 
 | Req ID  | Feature     | Since    | Design | Tests | Status | Superseded by |
 |---------|-------------|----------|--------|-------|--------|---------------|
-| REQ-001 | add-expense | sprint 1 | DES-003, DES-005 | TST-001, 002, 003, 014, 015, 022, 025 | approved | — |
+| REQ-001 | add-expense | sprint 1 | DES-003, DES-005 | TST-001, 002, 003, 014, 015, 022, 025, 032 | approved | — |
 | REQ-002 | balances    | sprint 1 | DES-001 | TST-004, 005, 006 | approved | — |
 | REQ-003 | settle-up   | sprint 1 | DES-001 | TST-007, 008, 009 | reviewed | — |
 | REQ-004 | persistence | sprint 1 | DES-002 | TST-016, 017, 024 | approved | — |

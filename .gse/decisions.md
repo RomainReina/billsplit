@@ -336,3 +336,44 @@
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** agent
+
+### DEC-015 — REQ-001 AC3's repayment attribution was inverted; corrected (no code change)
+
+- **Sprint:** 2
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:review (found at PRODUCE TASK-005; corrected during the review)
+- **Branch:** gse/sprint-02/feat/balances
+- **Decision:** REQ-001 AC3 now reads **Bob +20.00 / Alice −20.00** for a stored repayment (payer Bob, sole participant Alice). It previously read "Alice +20.00 and Bob −20.00".
+- **Context:** TASK-005 implemented the balances assertion and found AC3 irreconcilable with REQ-002 AC1. AC1 pins the convention (90.00 paid by Alice → **Alice +60**, i.e. positive = in credit); applying that one rule to AC3's row credits the payer and debits the creditor → Bob +20. AC3's version *raises the creditor's* balance when the debtor repays. Latent since sprint 1 — invisible because TST-014's balances half was deferred and never asserted.
+- **Options considered:** apply AC1's uniform rule and correct AC3 (chosen) · special-case repayments to fit AC3 · keep AC3 and flip the expense rule (which would falsify AC1)
+- **Chosen:** correct AC3; no implementation changed
+- **Excluded alternative:** a repayment-specific inversion — excluded because it breaks the uniform derivation DES-001 requires and would still satisfy "sum 0", hiding the contradiction rather than resolving it.
+- **Rationale:** a repayment settles a debt: the debtor's position improves, the creditor's worsens. Independently re-derived from scratch by three readers, and consistent with Tricount's own definition of a balance ("how much you owe or are owed").
+- **Reversibility:** Low cost
+- **Review trigger:** if a second sign ambiguity appears with no prior art.
+- **Traces:** derives_from: [REQ-001, REQ-002, TST-032, RVW-941] · impacts: [REQ-001, TST-014, TST-032]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-016 — The sign convention is left unstated at the interface (declined, recorded for auditability)
+
+- **Sprint:** 2
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:review (proposed; declined by the user; recorded afterwards because RVW-1003 found the choice had left no trace anywhere)
+- **Branch:** gse/sprint-02/feat/balances
+- **Decision:** The **sign convention stays unstated** in REQ-002 and in the design's Balances API contract. Only the instance (AC3) was corrected.
+- **Context:** The agent proposed stating it ("positive = in credit; the payer is credited; each participant debited their share") precisely because its absence is what let AC3 be written inverted. The user chose "AC3 only".
+- **Options considered:** state the convention in REQ-002 + the Balances contract (proposed) · correct AC3 only (chosen)
+- **Chosen:** correct AC3 only
+- **Excluded alternative:** stating the convention — excluded by the user's choice; an independent architect later rated its absence **MEDIUM** (RVW-961), citing AC3 as its own precedent.
+- **Rationale:** the user's choice. Not restated by the user; recorded here so the deviation is auditable rather than absent — which was RVW-1003's finding.
+- **Consequence horizon:** **now** — the instance is fixed, the class is not; **3 months** — a future AC or a new consumer can invert the sign with nothing to contradict it; **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Low cost
+- **Review trigger:** any second sign ambiguity, or a new consumer of `balance_cents` (the SPA in TASK-008, settle-up in TASK-006).
+- **Traces:** derives_from: [RVW-961, RVW-1003] · impacts: [REQ-002, TASK-006, TASK-008]
+- **Status:** accepted
+- **Decided by:** user

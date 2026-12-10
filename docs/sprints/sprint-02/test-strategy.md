@@ -110,7 +110,7 @@ gse:
 - **Level:** integration
 
 ### TST-014 — Repayment recorded as an expense
-- **Validates:** REQ-001 (AC3) · POST repayment (Bob→Alice 20.00) → 201; GET /api/balances → Alice +2000, Bob -2000
+- **Validates:** REQ-001 (AC3) · POST repayment (Bob→Alice 20.00) → 201; GET /api/balances → **Bob +2000, Alice -2000** — *(RVW-942 / RVW-1002: corrected. This line still carried the inverted attribution after AC3 and TST-032 were fixed, so the file asserted both signs for the same criterion at once. The balances assertion is now also stated in TST-032.)*
 - **Level:** integration
 
 ### TST-015 — Expense stored and read back
@@ -146,11 +146,11 @@ gse:
 ### TST-032 — Repayment reflected in the balances (declared; blocked on TASK-005)
 - **Validates:** REQ-001 (AC3, balances half) · **Given** a repayment stored as an ordinary expense (payer Bob, sole participant Alice), **When** `GET /api/balances` runs, **Then** **Bob is `+2000` and Alice is `-2000`** — the debtor's balance rises and the creditor's falls. *(Corrected alongside REQ-001 AC3 at TASK-005: the expectation previously had the two members' signs swapped.)*
 - **Level:** integration · **Implements:** DES-001, DEC-002
-- **Status:** **declared, NOT implemented** — the endpoint is TASK-005. Split out of TST-014 at RVW-784, because TST-014's balances half did not exist while the test name made the deterministic implementation check report TST-014 as done; TST-032 now stays visible as missing until TASK-005 lands.
+- **Status:** **implemented — TASK-005** (branch `gse/sprint-02/feat/balances`, commit `6c46296`; pending merge). *Corrected at RVW-943/RVW-1002: this line read "declared, NOT implemented" and was re-committed 18 minutes AFTER the endpoint became real — two artefacts in one commit contradicting each other.*
 
 ## E2E Tests
 
-> _Inform: the E2E level is **deferred for sprint 1** (no Docker daemon in this environment; TST-018's subject — the deployed container — does not exist until TASK-007/`/gse:deploy`). Per **DEC-007**._
+> _Inform: the E2E level is **deferred for sprints 1–2** (no Docker daemon in this environment; TST-018's subject — the deployed container — does not exist until TASK-007/`/gse:deploy`). Per **DEC-007**. This section is the explicit per-sprint deferral the Step 1.5 level guardrail asks for, so E2E is not counted as an unexecuted declared level._
 
 ### TST-018 — One container serves the app (platform + memory)
 - **Validates:** REQ-101 · build image → `docker inspect` Architecture = **arm64**; start container → `/` returns 200 within 2 min; container RSS ≤ **512 MB**
@@ -189,7 +189,7 @@ gse:
 
 | Requirement | Unit | Integration | E2E | Performance | Risk |
 |-------------|------|-------------|-----|-------------|------|
-| REQ-001 | TST-001, TST-002, TST-003 | TST-014, TST-015, TST-022, TST-025 | — | — | high |
+| REQ-001 | TST-001, TST-002, TST-003 | TST-014, TST-015, TST-022, TST-025, TST-032 | — | — | high |
 | REQ-002 | TST-004, TST-005, TST-006 | — | — | — | high |
 | REQ-003 | TST-007, TST-008, TST-009 | — | — | — | high |
 | REQ-004 | — | TST-016, TST-017 | TST-024 | — | high |

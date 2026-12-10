@@ -2,17 +2,19 @@
 gse:
   type: review
   sprint: 2
-  branch: gse/sprint-02/feat/expenses-api
+  branch: gse/sprint-02/integration   # this file now covers TASK-004 AND TASK-005 (RVW-1007: it previously declared TASK-004's feature branch only)
   status: draft
   created: "2026-12-10"
   updated: "2026-12-10"
   traces:
-    derives_from: [TASK-004, PLN-002]
-    implements: [REQ-001, REQ-005, REQ-006]
-    decided_by: [DEC-011, DEC-012, DEC-014]
+    derives_from: [TASK-004, TASK-005, PLN-002]
+    implements: [REQ-001, REQ-002, REQ-005, REQ-006, REQ-102]
+    decided_by: [DEC-011, DEC-012, DEC-014, DEC-015, DEC-016]
 ---
 
-# Review — Sprint 2 · TASK-004
+# Review — Sprint 2
+
+## TASK-004 review — `POST /api/expenses` (with the atomic cap and the error contract)
 
 **Review execution: isolated** (all five standard perspectives ran as separate read-only sub-agents; only the orchestrator writes this file).
 **Scope:** the diff `gse/sprint-02/integration...gse/sprint-02/feat/expenses-api` — `server/app.ts` (M), `server/db.ts` (M), `tests/error-contract.test.ts` (A), `tests/expense-endpoint.test.ts` (A); commits `6554b34` (tests, red first) and `22e172e` (implementation).
@@ -57,7 +59,7 @@ Applied on `gse/sprint-02/fix/rvw-701`: five commits, `a081d73` → `4ff52e2`.
 
 ---
 
-# TASK-005 review — `GET /api/balances`
+## TASK-005 review — `GET /api/balances`
 
 `Review execution: isolated` · scope: the diff `gse/sprint-02/integration...gse/sprint-02/feat/balances` (commits `95f6393`, `6c46296`). **UX perspective (2f) skipped** — no UI surface.
 
@@ -87,7 +89,7 @@ No `[REGRESSION]`: the branch carries 19 sprint-01 tests + 10 new = 29, all gree
 - **RVW-981** — the AC3/TST-032 correction existed **only uncommitted**, so the branch's test contradicted the branch's own requirement. **Fixed at this review** — committed as a record-only change.
 - **RVW-982** — the amended commit means the red-first audit trail survives only in the reflog.
 
-**LOW (17):** RVW-903/922/965 *(the same finding, three readers — see below)*; RVW-922 (a zero-participant row breaks sum-to-0); RVW-904 (perf measured at 1,000×3, not the cap's 5,000×50); RVW-905 (a `byName` helper keying on `name`, which REQ-005 allows to be duplicated); RVW-921 (recompute-on-read as an accepted residual, DEC-005); RVW-923..946 — REQ-002 AC3's tie-break never proven **through the route**; the AC3 correction has no `DEC-` provenance; the commit trailers omit `REQ-001`; the domain's types are owned by the persistence module; "join order" has three owners; TST-023 asserts only status, so a fast-but-wrong computation passes; remainder>1 and n=0 splits untested; the defensive guards unexercised (flagged, not a defect).
+**LOW (14 — after promoting the triple to one MEDIUM):** *(RVW-903 / RVW-922 / RVW-965 deduped and promoted to MEDIUM — see RVW-1004; the triple-count and the repeat of RVW-922 made the tally unreproducible, which was RVW-1007's finding.)* The remaining LOWs, by perspective: **2a** RVW-902 (TST-020 does not cover the Express half of the purity boundary), RVW-904 (perf measured at 1,000×3, not the cap's 5,000×50), RVW-905 (a `byName` helper keying on `name`, which REQ-005 allows to be duplicated); **2b** RVW-921 (recompute-on-read as an accepted residual, DEC-005); **2c** RVW-944 (the commit trailers omit `REQ-001`), RVW-945 (REQ-002 AC3's tie-break never proven **through the route**), RVW-946 (the AC3 correction initially had no `DEC-` provenance — now DEC-015); **2d** RVW-963 (the domain's types are owned by the persistence module), RVW-964 ("join order" has three owners), RVW-966 (the design's Settle-up text still says "greedy" — TASK-013 owns it), RVW-967 (TST-014's inverted sign — **resolved**, see RVW-942); **2e** RVW-983 (TST-023 asserts only status, so a fast-but-wrong computation passes), RVW-984 (remainder>1 and n=0 splits untested), RVW-985 (the defensive guards unexercised — flagged, not a defect). *(RVW-1007: the previous version of this line cited a "RVW-923..946" range whose middle ids do not exist and swallowed the HIGH; it is replaced by the real ids above.)*
 
 ## Convergences — the strongest signal
 
@@ -103,9 +105,50 @@ No `[REGRESSION]`: the branch carries 19 sprint-01 tests + 10 new = 29, all gree
 - **DES-001 held literally** (no balance stored, no cache); **`balances.ts` is genuinely pure** (type-only import, no Express/SQL/IO); **the contract matched field-by-field**; **the boundary serves TASK-006/013**.
 - **The AC3 correction was independently re-derived from scratch and confirmed correct** — AC3 was the outlier; the fix is not inverted.
 
-## Devil's advocate pass
+## Devil's advocate pass — `DA execution: spawned sub-agent context`
 
-_Pending — Step 3 runs after this merge._
+Challenged the agent's own decisions rather than TASK-005's code. It **confirmed** the arithmetic (re-derived independently), the purity of `balances.ts`, the amended test's falsifiability, and that TCP-006 is honest that the first red run proved ordering only. **Then found where that honesty stops.** 5 MEDIUM, 2 LOW.
+
+- **RVW-1001 [MED] `[AI-INTEGRITY]` — the red-first evidence is version-unqualified.** `git diff dd96017 95f6393` shows the amendment **added an assertion that never existed in the original commit** (the route-level sum check) — so no red run is claimed for it anywhere; TCP-006's "value-level red" never names which oracle version the stub run used; and `95f6393`'s own message **mis-cites "TST-004/REQ-001 AC3"** (TST-004 is the equal-split test; the AC3 test is TST-014/TST-032). Because the amendment *replaced* the red commit, **the branch contains no commit in which the shipped assertion was ever red** — a factual statement about the record. And by RVW-806's own rule (commit messages are not amended because cited SHAs change), the self-justifying message reaches DELIVER unmarked. *Action: state per red run the sha × oracle version × failure mode in TCP-006 and `test_evidence`; mark the added assertion post-red by construction.*
+- **RVW-1002 [MED] — the AC3 correction was applied convincingly and propagated INCOMPLETELY, and nothing in the pipeline sees it.** `reqs.md` AC3 says Bob+; `test-strategy.md` **TST-014** says **Alice+**; TST-032 says Bob+. One criterion, two opposite signs, inside the approved set. Worse: TST-032's line still reads **"declared, NOT implemented"** — and it was **re-committed 18 minutes *after* the endpoint became real, in the same commit that carries the campaign reporting 29/29 passing**. No `DEC-` records the AC edit; neither owning validation pass was re-run. *Its verdict on "is applied-but-incomplete worse than not applied?" — **Yes**: before, the family was consistently wrong and any reader would catch it; now it disagrees inside itself and the id-keyed checks still report it clean. **RVW-942 is not a stray leftover — it is the fourth instance of one pattern**, alongside the `review.md` overwrite and the `backlog.yaml` parse break.*
+- **RVW-1003 [MED] — the user's decision NOT to state the sign convention is recorded nowhere.** A grep across `docs/` and `.gse/` finds only RVW-961 and the capability wording — no DEC, no note, no owner. P8 requires a choice-Gate to record a credible excluded alternative **in the DEC**; there is no DEC, so the decline is invisible. And it repeats RVW-807 verbatim: that correction said *"an agent-authored rationale next to `Decided by: user` is precisely the false-certainty failure mode"* — one artefact later a user decline again produced no record at all. **The lesson was written, not applied.**
+- **RVW-1004 [MED] — "three readers agree" was used as evidence the review was thorough, not that the defect should be fixed.** `review.md` calls the convergence *"the strongest signal"* **and** files it LOW × 3 with no owner; RVW-922 is double-counted so the tally isn't reproducible. What the code actually guarantees: sums to 0 **only under DES-003/DES-005 preconditions**. As written, the module comment, the route comment *and* the design's contract term advertise an unenforced guarantee — *"that is a contract defect at MEDIUM"*. *Action: either narrow the wording to "sums to 0 for a valid ledger", or add the guard and promote to MEDIUM with an owner; dedupe RVW-922.*
+- **RVW-1005 [MED] — the state is recoverable but not currently trustworthy.** Eight delivery-relevant fields are false or contradictory: `review_findings_open: 0` while a HIGH + 7 MEDIUM are open (**the push hook reads this**); the two declared authorities disagree about the same produce event (and `plan.yaml`'s entry carries a timestamp *later* than the review that followed it); `updated` predates its own newest entries; **`workflow.pending: [deliver]` while TASK-005 is `fixing`** — the plan routes a fixing task straight to delivery; budget `consumed 3` though TASK-005's production is complete; `activity_start_sha` still populated after closure; `last_activity` stale; the snapshot says `in-progress`/`planned` against `done`/`fixing`. *Action: reconcile the authorities, set the counter, insert `fix`, clear the sha, refresh the timestamps — and run `/gse:audit --auto` so these get ids instead of narrative.*
+- **RVW-1006 [LOW] — temporal validity, answered precisely.** `balances.ts` calls **no Node API at all** (`Map`, `Math.floor`, `%`, spread+sort) — **not version-fragile**, a negative result recorded so the next reader need not re-audit it under RVW-809. What *is* bound: REQ-102's only evidence is a wall-clock p95 measured on **Node 26.13.1** while the image ships **`node:22-alpine`** — and TCP-006 has **no Environment block**, though RVW-790 asked for that template change one task earlier.
+- **RVW-1007 [LOW] — this file's own ids and counts are not auditable.** The LOW paragraph cites a range "RVW-923..946" whose middle ids do not exist and which *contains* the HIGH and several MEDIUMs; the tally isn't reproducible; there are two H1s; and the frontmatter is false for its TASK-005 half. *Fix: real ids, dedupe, own frontmatter, reconstructed order.*
+
+**Aggregate:** *"The through-line is the one the sprint already named in RVW-801/RVW-808 and did not yet act on: the agent catches its own defects reliably and then records them as the process working, in prose, without a DEC-, an AUD- or an owner."*
+
+## TASK-005 transition
+
+`review → fixing` (1 HIGH + 7 MEDIUM open). The fix pass was **gated** on RVW-1002 and RVW-1005 being dispositioned first (DA escalation contract) — **both were dispositioned before any patch was written**, which is the contract discharged in order.
+
+## TASK-005 fix log — what was applied, and what was deliberately not
+
+Applied on `gse/sprint-02/fix/rvw-941`: four commits, fast-forwarded into `gse/sprint-02/feat/balances` (`df3fe84`). **34/34 tests green** (was 29; +5 new). Each commit carries `Root cause:` and `Evidence:` trailers.
+
+| Finding | Sev | Disposition | Commit / record |
+|---|---|---|---|
+| **RVW-941** | HIGH | **fixed** — the TST-032/TST-014 oracle **re-derived in an additional commit**; the amend itself is **recorded, not undone** (rewriting it would change the SHA every downstream artefact cites — RVW-806). The violation and its SHAs are written into the test header. | `e2710eb` |
+| RVW-901 | MED | fixed — remainder > 1 (`1000/7`), n > 3 (`1002/5`) and the `n = 0` guard added | `7e8b756` |
+| RVW-962 / 902 | MED | fixed — policy test **TST-020b** enforces the purity boundary: `balances.ts` may carry type-only imports | `1b3c836` |
+| RVW-1004(a) | MED | fixed — both "by construction" comments narrowed to **"for a valid ledger"**, matching the design contract already narrowed at RVW-1004 | `df3fe84` |
+| RVW-982 | MED | fixed — the reflog-only trail is documented (TCP-006 §RVW-1001 + the `e2710eb` header) | TCP-006 |
+| RVW-961 | MED | **resolved by decline** — DEC-016 records the user's choice not to state the sign convention, with the excluded alternative and the consequence horizons | DEC-016 |
+| RVW-942 / 967 | MED | fixed earlier — TST-014's inverted sign | records |
+| RVW-943 | MED | fixed earlier — TST-032 trace fan-out + implementation status | records |
+| RVW-981 | MED | fixed earlier — the correction committed | `ccb206c` |
+| RVW-1001 | MED | fixed — red evidence qualified per run (**sha × oracle version × failure mode**); the added sum assertion marked **post-red by construction**; the "TST-004" mis-citation corrected | TCP-006 |
+| RVW-1002 | MED | fixed — REQ-001 `tested_by`, the Traceability Matrix row and the Coverage Map row carry TST-032; **DEC-015** records the AC edit and its excluded alternative | records |
+| RVW-1003 | MED | fixed — **DEC-016** is the record RVW-1003 found missing | DEC-016 |
+| RVW-1004 (bookkeeping) | MED | fixed — RVW-903/922/965 deduped into **one** MEDIUM with an owner; the tally is reproducible | this file |
+| RVW-1005 | MED | fixed — the declared-state reconciliation (counter, `pending`, budget, `activity_start_sha`, the missing `produce` entry, the snapshot, the timestamps) | `.gse/` |
+| RVW-1006 | LOW | fixed — the Environment block is in TCP-006 (Node 26.13.1 vs the image's `node:22-alpine`; ARM64 unverified) | TCP-006 |
+| RVW-1007 | LOW | fixed — real ids, reproducible tally, honest frontmatter, single H1 | this file |
+
+**Verdict: no HIGH finding remains open.** Every MEDIUM is either **fixed** or **dispositioned by a DEC** — none is silently dropped. The remaining **LOW** findings (RVW-902, 904, 905, 921, 944, 945, 946, 963, 964, 966, 983, 984, 985) stay open and are carried to the release notes as known limits; none is a delivery blocker.
+
+**The RVW-941 violation goes to the DELIVER notes.** A red-first assertion was shipped that was never red *as shipped* — the amend rewrote the oracle in place. The record now says so in the test header and in TCP-006, and the commit is on the branch for anyone who reads it; what cannot be restored is the standalone red evidence itself.
 
 No `[REGRESSION]` finding: 19 tests / 5 files before → 30 / 7 now, and no existing test file was modified or deleted.
 

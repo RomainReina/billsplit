@@ -35,18 +35,20 @@ budget, so it was shipped as specified rather than declared flaky.
 endpoint or the fix commits — those live on their own branches — so the integration tests seed
 through the persistence layer rather than `POST /api/expenses`.)*
 
-## Red-first evidence — and why it is stronger than the usual run
+## Red-first evidence — qualified per run (RVW-1001)
 
-The first red run (no module) was `Cannot find module '../server/balances'` / `expected 404 to be 200`.
-That proves only **ordering**, so two stronger checks were added:
+**The claim this section used to make was unqualified, and one of its two runs cannot be recovered.** Per run: commit × oracle version × failure mode.
 
-1. **Value-level red against a deliberately wrong stub** — a plausible-but-wrong `server/balances.ts`
-   produced `{Alice:-12000,…}` vs `{Alice:6000,…}` (TST-004), `[333,333,333]` vs `[334,333,333]`
-   (TST-006) and payer-sign failures. The assertions failed **on values**, not on a missing symbol.
-   The stub was deleted before the test commit.
-2. **Break-and-run on the real module** — `shares.set(id, base + (index < remainder ? 1 : 0))` changed
-   to `shares.set(id, base)`, dropping the remainder cent. TST-006 failed exactly:
-   `AssertionError: expected [ 333, 333, 333 ] to deeply equal [ 334, 333, 333 ]`. Reverted immediately.
+| Run | Commit | Oracle as it existed then | Failure | What it proves |
+|---|---|---|---|---|
+| 1 | `dd96017` (the **original** red commit; reachable **only via reflog** — amended into `95f6393`) | TST-032 asserting the *inverted* AC3 (`Alice +2000`) | `Cannot find module '../server/balances'`; API/perf `expected 404 to be 200` | **Ordering only** — a missing symbol, not a failing assertion |
+| 2 | working tree, pre-commit | a deliberately wrong `balances.ts` stub (later deleted) | value mismatches: `{Alice:-12000,…}` vs `{Alice:6000,…}` (TST-004); `[333,333,333]` vs `[334,333,333]` (TST-006) | The assertions fail **on values**, not on absence |
+| 3 | `6c46296` (post-implement) | the **amended** oracle `95f6393` | **break-and-run**: `base + (index < remainder ? 1 : 0)` → `base` ⇒ `expected [333,333,333] to deeply equal [334,333,333]` | The shipped assertion is **falsifiable** |
+
+**Two qualifications the earlier text omitted:**
+
+- **The route-level sum assertion was added *in the amendment* and was never red.** `git diff dd96017 95f6393 -- tests/` shows it did not exist in the original oracle. It is **post-red by construction** — falsified by run 3 (the break-and-run), not by run 2.
+- **The mis-citation is corrected here, not in the commit.** `95f6393`'s message says *"TST-004/REQ-001 AC3 should be corrected in a successor"* — **TST-004 is the equal-split test**; the AC3 test is **TST-014 / TST-032**. The message is **not amended** (RVW-806's own rule: cited SHAs must stay stable), so this line is the correction. And it is recorded plainly: **no commit on this branch contains the shipped assertion in a red state** — run 1 was red but against a *different* oracle.
 
 ## Coverage
 
@@ -64,12 +66,31 @@ That proves only **ordering**, so two stronger checks were added:
   repayment row (payer Bob, sole participant Alice) yields **Bob +2000 / Alice −2000** — Bob owed
   Alice, he repaid, so his debt falls and her credit falls. AC3 states the opposite (**Alice +20 /
   Bob −20**), which reads as cash flow under a net-position sign convention. The implementation
-  follows the uniform rule and TST-032's expectation was corrected in-test; **REQ-001 AC3, TST-014
-  and test-strategy TST-032 still carry the inverted attribution and must be corrected** — a
-  requirement-level fix, deliberately not forced with a special case (which would break AC1 and the
-  sum-0 invariant). A latent defect since sprint 1, visible only now that the balances assertion exists.
+  follows the uniform rule and TST-032's expectation was corrected in-test. **CORRECTED EVERYWHERE
+  SINCE — DEC-015, taken at the /gse:review Gate as the user's choice: REQ-001 AC3, test-strategy
+  TST-014 and TST-032 now all read Bob +2000 / Alice −2000.** The requirement-level correction was
+  made at a Gate rather than forced with a special case (which would break AC1 and the sum-0
+  invariant). A latent defect since sprint 1, visible only now that the balances assertion exists.
 - **Assumptions not pinned by a REQ/DES:** participant join order = member id ascending for the
   remainder tie-break (DEC-001 + `db.ts` ordering); output row order follows `listMembers`;
   expenses referencing a non-member id are dropped defensively; `Balance` type lives in `balances.ts`;
   `[]` for a zero-member store vs `[{…, 0}]` once members exist.
 - **Scope Reconciliation:** all deltas aligned (every file traced to the task's declared set); no Gate.
+
+## Environment (RVW-1006)
+
+_Added because RVW-790 requested exactly this block one task earlier, and it was not carried forward. Without it, no reader can judge whether a run represents the shipped system._
+
+- **Node:** **v26.13.1** on every run here — **not the shipped runtime.** The `Dockerfile` builds `node:22-alpine` and `engines` allows `>=22.13.0` (RVW-809).
+- **OS / arch:** linux x64. REQ-101 targets linux/**arm64** — unverified (TST-018 deferred, DEC-007).
+- **Coverage:** **not measured on this branch** (`@vitest/coverage-v8` was missing until the group-A fix on the *other* branch, RVW-785). Across the merged tree the figure is 98.8% statements / 92.85% branches.
+- **Version-fragility specifically checked (RVW-1006):** `server/balances.ts` calls **no Node API at all** — `Map`, `Math.floor`, `%`, spread + `sort` only — so it is **not** version-fragile between Node 22 and 26. Recorded as a negative result so the next reader need not re-audit it. What *is* runtime-bound is REQ-102's only evidence: a wall-clock `p95 ≤ 300 ms` measured on Node 26 in a dev worktree.
+
+## Post-fix run — the TASK-005 fix pass
+
+_Not a canonical campaign of its own; recorded here so the numbers in `backlog.yaml → TASK-005.test_evidence` are traceable._
+
+- **Command:** `npx vitest run` in `.worktrees/sprint-02-feat-balances`, **after** the fix branch was fast-forward-merged (`df3fe84`).
+- **Result: 34/34 passing, 8 files** (29 before — the `29/29` above is the produce-time canonical run).
+- **+5 assertions:** `TST-006b` (1000/7 — remainder 6), `TST-006c` (1002/5 — n > 3), the `n = 0` guard, the re-derived repayment-settles-to-zero test (RVW-941), and `TST-020b` (the purity boundary).
+- **Falsifiability of the new assertions, verified by break-and-run (the RVW-781/782/783 class):** prepending `import express from "express";` to `server/balances.ts` fails `TST-020b` (1 failed | 3 passed); skipping the participant debit fails `TST-004`, `TST-032/TST-014` and the re-derived settlement test (6 failed | 7 passed). Both reverted; suite green again.

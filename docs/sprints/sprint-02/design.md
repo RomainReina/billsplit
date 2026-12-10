@@ -150,7 +150,7 @@ reachable by any anonymous client. It runs on the course server over platform TL
 - **Provider:** Express API · **Consumer:** React SPA
 - **Contract:**
   - `GET /api/balances` → `200` `[{ member_id, name, balance_cents }]`
-  - **Invariants:** the sum of `balance_cents` is exactly `0`; each expense splits equally (integer cents, largest remainder, ties by member join order — DEC-001).
+  - **Invariants:** the sum of `balance_cents` is exactly `0` **for a valid ledger** — i.e. every referenced `payer_id` and `participant_id` exists in `members`, guaranteed by the DES-003 boundary validation and the foreign keys; each expense splits equally (integer cents, largest remainder, ties by member join order — DEC-001). *(RVW-1004: this was previously stated unconditionally — "by construction" — while `computeBalances` silently skips an unknown id, so the sum can be non-zero with nothing erroring. The precondition is now explicit, and the four layers that enforce it are: no delete-member route · `PRAGMA foreign_keys = ON` · DES-003 validation · the TASK-008 member picker.)*
   - **Errors:** none expected for a valid store.
 
 ### Interface: Settle-up API

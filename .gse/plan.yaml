@@ -20,8 +20,8 @@ tasks:
 
 budget:
   total: 4
-  consumed: 3
-  remaining: 1
+  consumed: 4
+  remaining: 0
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -35,13 +35,15 @@ workflow:
     - {activity: tests, completed_at: "2026-12-10T14:02:53Z", notes: "strategy updated: TST-025..031 (7 new); STRATEGY pass skipped (no trigger), TST-SPEC pass fired (TST-023 quality_gap) -> RVW-601..610 (1 HIGH, 6 MEDIUM, 3 LOW). The 'all resolved' claim was later found INACCURATE (RVW-801): three of the assertions the fixes produced cannot fail (RVW-781/782/783). DEC-014 test seam; reqs/design tested_by filled"}
     - {activity: produce, completed_at: "2026-12-10T15:20:00Z", notes: "BOTH tasks: TASK-004 (red 6554b34, code 22e172e — atomic cap + typed sentinel, bounded 4xx contract, minimal log) and TASK-005 (red 95f6393, code 6c46296 — pure balances module, largest-remainder splits, TST-023 perf 5x green); both -> review"}
     - {activity: review, completed_at: "2026-12-10T14:25:00Z", notes: "TASK-004 only — NOT the canonical position (operator chose review before producing TASK-005). 5 isolated perspectives + devil's advocate: 37 findings (1 HIGH RVW-801, 16 MEDIUM, 20 LOW); no regression; a second review pass follows TASK-005"}
+    - {activity: review, completed_at: "2026-12-10T15:26:21Z", notes: "TASK-005 (the second review pass). MISSING from both authorities until the coach flagged it at the TASK-005 fix close; appended then, with completed_at RECONSTRUCTED from commit ccb206c (2026-12-10T15:26:21Z) and .gse/checkpoints/pre-review-2026-12-10-1525.yaml. 5 isolated perspectives + devil's advocate: 25 findings (1 HIGH RVW-941, 7 MEDIUM, 17 LOW) + the DA's 5 MEDIUM / 2 LOW; no regression; TASK-005 -> fixing"}
     - {activity: fix, completed_at: "2026-12-10T15:04:39Z", notes: "groups A/B/C/D applied on gse/sprint-02/fix/rvw-701 (5 commits): the 1 HIGH + all 16 MEDIUM resolved; 36/36 tests, coverage 98.8%/92.85%; TASK-004 -> done"}
-  active: review
-  pending: [deliver]
+    - {activity: fix, completed_at: "2026-12-10T18:25:22Z", notes: "TASK-005 fix pass on gse/sprint-02/fix/rvw-941 (4 commits), fast-forwarded into gse/sprint-02/feat/balances (df3fe84): the 1 HIGH (RVW-941, the amended-red-test oracle re-derived in an ADDITIONAL commit) + RVW-901/962/982/1004(a) resolved; RVW-961 dispositioned by decline (DEC-016); 34/34 tests (+5). No HIGH open -> TASK-005 done. Branch deleted after the ff-merge; worktree removed."}
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T15:04:39Z"
+  last_evaluated: "2026-12-10T18:25:22Z"
   scope_changes:
     - {timestamp: "2026-12-10T12:44:41Z", trigger: assess, description: "gap analysis — 0 new tasks; 4 backlog-hygiene defects flagged (TASK-004..009 traces.implements, TASK-010 artefact_type, RVW-218 anchor)", budget_impact: "0"}
     - {timestamp: "2026-12-10T13:03:05Z", trigger: advisor-tickets, description: "3 advisor tickets accepted into the sprint plan (TASK-013/014/015, 4 pts); sprint 2 split in two — TASK-004 (2 pts, absorbs TASK-014 + TASK-015) + TASK-005 (1 pt) now; TASK-013 (2 pts) + TASK-006 deferred to sprint 3", budget_impact: "+4"}
@@ -49,6 +51,7 @@ coherence:
     - {timestamp: "2026-12-10T14:20:00Z", trigger: operator-choice, description: "REVIEW of TASK-004 runs BEFORE PRODUCE of TASK-005 — the user's explicit choice; the canonical order is produce-all then review. TASK-005 stays planned and will need its own review pass afterwards (two passes for this sprint).", budget_impact: "0"}
     - {timestamp: "2026-12-10T14:25:00Z", trigger: review, description: "37 findings (1 HIGH, 16 MEDIUM, 20 LOW) -> fix inserted at the head of workflow.pending (Sprint Plan Maintenance Step 1.2). TASK-004 -> fixing.", budget_impact: "0"}
     - {timestamp: "2026-12-10T15:04:39Z", trigger: tactical-replan, description: "LATE-RECORDED re-sequencing (decided 2026-12-10 mid-sprint, unrecorded until now; flagged by the coach at the fix close, T08's trigger). Sprint 3 = TASK-008 UI + TASK-009 README/demo (2 pts); TASK-013 + TASK-006 settle-up move to sprint 4. Consequence: sprint 4 = 4 pts against the 3-pt policy (5 if TASK-013 picks an unbounded rule) — sprint 4 must size itself AFTER that rule is chosen.", budget_impact: "+1 (sprint 4)"}
+    - {timestamp: "2026-12-10T18:25:22Z", trigger: fix, description: "TASK-005 fix pass (4 commits on gse/sprint-02/fix/rvw-941, ff into feat/balances at df3fe84): the 1 HIGH + 4 MEDIUM resolved, RVW-961 declined (DEC-016). No task added/removed — no scope drift. SECOND fix cycle this sprint costing a full activity and 0 complexity points, confirming risks[4]: plan.yaml 'consumed' now reads a clean 4/4 for a sprint that ran two fix cycles.", budget_impact: "0 pts (effort understated — see risks[4])"}
   alerts: ["over-budget: sprint 2 planned at 4 pts against budget_per_sprint 3 (DEC-013, accepted by the user at the /gse:design close)"]
 
 risks:
@@ -60,4 +63,4 @@ risks:
   - "TASK-008 (UI) and TASK-009 (README) have no REQ-side reference at all (no REQ traces to them) — the UI's requirement trace must be established at the sprint-4 REQS."
 
 created: "2026-12-10T13:03:05Z"
-updated: "2026-12-10T14:25:00Z"
+updated: "2026-12-10T18:25:22Z"
