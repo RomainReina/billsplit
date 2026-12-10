@@ -48,11 +48,23 @@ _Optional section. Structured ambiguities auto-consumed by the **activity-entry 
 - **OQ-001** — Rounding: do we compute in whole cents to avoid 0.01 leftovers, and where?
   - resolves_in: REQS
   - impact: behavioral
-  - status: pending
+  - status: resolved
   - raised_at: INT-001
+  - resolved_at: "2026-12-10"
+  - resolved_in: REQS
+  - answer: "All amounts are stored and computed in integer cents; rounding happens only at display. Uneven splits use largest-remainder (10.00 across 3 -> 3.34, 3.33, 3.33) so balances still sum to 0."
+  - answered_by: user
+  - confidence: High
+  - traces: [REQ-002]
 
 - **OQ-002** — Is the payer always among the participants, or may they pay for a subset?
   - resolves_in: REQS
   - impact: behavioral
-  - status: pending
+  - status: resolved
   - raised_at: INT-001
+  - resolved_at: "2026-12-10"
+  - resolved_in: REQS
+  - answer: "The payer is any member and need not be a participant. Participants are any non-empty subset of members; a repayment is payer=debtor with the creditor as sole participant."
+  - answered_by: user
+  - confidence: High
+  - traces: [REQ-001]

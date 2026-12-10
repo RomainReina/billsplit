@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # stamped by /gse:hug from VERSION registry at project init
 current_sprint: 1                      # PLAN promoted sprint 1 at 2026-12-10T10:18:49Z
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC02                    # LC00 | LC01 | LC02 | LC03 (REQS closed → engineering phase)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -154,16 +154,17 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 0
     summarized: false
 
-last_activity: "/gse:plan"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T10:18:49Z"            # ISO 8601 timestamp
+last_activity: "/gse:reqs"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T10:27:42Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []                   # reset when PLAN promoted sprint 1; sprint 0 LC01 history is in .gse/plan.yaml workflow.completed
+activity_history:                      # list of { activity, completed_at, sprint, notes }
+  - {activity: /gse:reqs, completed_at: "2026-12-10T10:27:42Z", sprint: 1, notes: "7 REQs approved; OQ-001/002 resolved; requirements-analyst pass cleared"}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
+sessions_without_progress: 1           # /gse:go with no TASK status change since the sprint-1 plan
 task_status_snapshot: {TASK-001: planned, TASK-002: planned, TASK-003: planned, TASK-004: open, TASK-005: open, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open}   # map TASK-id → status at sprint-1 planning
 
 # Review findings counter (used by hooks)
