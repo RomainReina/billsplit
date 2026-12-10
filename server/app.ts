@@ -2,6 +2,7 @@
 import express from "express";
 import type { NextFunction, Request, Response } from "express";
 import type { DatabaseSync } from "node:sqlite";
+import { computeBalances } from "./balances.js";
 import {
   addExpense,
   addItem,
@@ -162,6 +163,12 @@ export function createApp(db: DatabaseSync) {
 
   app.get("/api/expenses", (_req, res) => {
     res.json(listExpenses(db));
+  });
+
+  // Balances API (design §Interface Contracts): derived on read from the ledger; the balances sum
+  // to exactly 0 for a valid ledger — every referenced member exists (RVW-1004; see server/balances.ts).
+  app.get("/api/balances", (_req, res) => {
+    res.json(computeBalances(listMembers(db), listExpenses(db)));
   });
 
   app.post("/api/expenses", (req, res) => {
