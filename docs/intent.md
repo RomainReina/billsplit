@@ -1,0 +1,58 @@
+---
+id: INT-001
+artefact_type: intent
+title: "BillSplit — Project Intent"
+sprint: 0
+status: approved
+created: "2026-12-10"
+author: pair
+traces:
+  derives_from: []
+---
+
+# BillSplit — Project Intent
+
+_Derived from the finished project card at `docs/project.md`._
+
+## Description (verbatim user statement)
+
+> BillSplit — a person who shares a flat adds the bills they paid, sees each flatmate's net balance, and settles up with the smallest number of transfers.
+
+## Reformulated understanding
+
+- One person tracks a shared flat's bills in the browser; there are no accounts and no server.
+- Each expense records who paid and who shares it, always split equally — one share per participant.
+- Net balances are derived from the expense list and always sum to zero.
+- The app suggests a short settle-up (greedy: the largest debtor pays the largest creditor).
+- A repayment is recorded as an ordinary expense (the debtor is the payer, the creditor is the sole participant), so no separate ledger is stored.
+- Expenses persist in the browser (`localStorage`); money is computed in integer cents.
+
+## Users
+
+One person sharing a flat, entering expenses for themselves and 2–4 flatmates on a single device. No accounts; browser-local.
+
+## Boundaries (explicit out-of-scope)
+
+- No accounts or login.
+- No server component or database — browser-local only (`localStorage`).
+- No multi-device sync, no real-time collaboration.
+- Only one group at a time (not several separate groups).
+- No currencies or exchange rates.
+- No weighted or unequal shares — always one equal share per participant.
+- No recurring-bill automation, receipts/photos, charts, reminders, or editing/undo history.
+
+## Open Questions
+
+_Optional section. Structured ambiguities auto-consumed by the **activity-entry scan** (spec P6). Each entry is scanned at the first step of `/gse:assess`, `/gse:plan`, `/gse:reqs`, or `/gse:design` based on its `resolves_in` tag._
+
+- **OQ-001** — Rounding: do we compute in whole cents to avoid 0.01 leftovers, and where?
+  - resolves_in: REQS
+  - impact: behavioral
+  - status: pending
+  - raised_at: INT-001
+
+- **OQ-002** — Is the payer always among the participants, or may they pay for a subset?
+  - resolves_in: REQS
+  - impact: behavioral
+  - status: pending
+  - raised_at: INT-001
