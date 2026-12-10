@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # stamped by /gse:hug from VERSION registry at project init
 current_sprint: 2                      # PLAN promoted sprint 2 at 2026-12-10T13:03:05Z
-current_phase: LC02                    # LC00 | LC01 | LC02 | LC03 (first LC02 activity closed → engineering)
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — LC02 -> LC03 on /gse:deliver closure with plan.yaml.status: completed (both conditions met 2026-12-10T19:46:05Z; sprint 2 transitions to capitalization)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 8.3
+  score: 7.1                            # DELIVERY SNAPSHOT (sprint 2, v0.2.0). DOWN from 8.3 — read the basis below before treating it as a regression.
   dimensions:
-    requirements_coverage: 6
-    test_pass_rate: 10
-    design_debt: 8
-    review_findings: 9
-    complexity_budget: 8
-    traceability: 8
-    git_hygiene: 9
-    ai_integrity: 8
-  last_computed: "2026-12-10T14:15:49Z"
+    requirements_coverage: 6.3           # 5 of 8 active REQs have delivered, tested code (REQ-003/004/101 do not). Basis: active REQs in the latest reqs.md with a delivered TASK and an implemented test.
+    test_pass_rate: 10                   # 51/51 on main at v0.2.0 (11 files)
+    design_debt: 7.5                     # 10 - (1 MED x1.0 + 3 LOW x0.5) — open architect-perspective findings (RVW-961 declined under DEC-016, RVW-963/964/966 carried)
+    review_findings: 6.1                 # 10 - (0 HIGH x1.5 + 0 MED x0.8 + 13 LOW x0.3). Every HIGH and MEDIUM is closed; the 13 LOWs are the TASK-005 set (TASK-004's LOW set is not per-finding tracked in review.md — Moderate confidence, the true count may be higher)
+    complexity_budget: 0                 # literal formula: remaining 0 / total 4 x 10. NOTE: this is 0 at EVERY sprint close by construction, so it always triggers "budget nearly exhausted" at delivery. Flagged, not fudged — a candidate metric-design issue for COMPOUND Axe 2
+    traceability: 8                      # both delivered TASKs fully traced REQ->design->code->test; TASK-001..003's traces.implements were never wired (a sprint-1 gap) and several pool tasks have partial traces
+    git_hygiene: 10                      # 1 branch (main), 0 stale, 0 uncommitted, 0 conflicts, main clean + tagged v0.2.0, 0 unreviewed
+    ai_integrity: 8.5                    # 0.4x7.0 (9 [AI-INTEGRITY] findings across 2 DA passes, all dispositioned — the volume is itself the signal) + 0.3x9.0 (no hallucination findings; the audit tool's 6 false positives are tool defects) + 0.3x10 (consecutive_acceptances 1, healthy band)
+  last_computed: "2026-12-10T19:46:05Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -1078,9 +1078,90 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-10T18:25:22Z"
     sprint: 2
     summarized: false
+  # --- /gse:deliver closure + SPRINT CLOSE + phase transition LC02 -> LC03 — coach invocation ---
+  - axis: profile_calibration
+    moment: "activity_close:/gse:deliver"
+    decision: skip
+    observation: "No new drift. The three low-ceremony signals that once pointed at this dimension were RESOLVED by /gse:hug --update during PRODUCE (profile_drift_signals still empty), and the delivery Gate shows the opposite pattern: the operator chose the non-default merge strategy (--no-ff) explicitly over the configured squash default, for a stated reason, rather than accepting the default."
+    evidence: "profile_drift_signals: {}; profile.yaml updated 2026-12-10; git.merge_strategy_default: squash vs --no-ff chosen at the Step 2/3 Gate; DEC-016 Decided by: user"
+    severity: low
+    timestamp: "2026-12-10T19:46:05Z"
+    closed_at: "2026-12-10T19:46:05Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:deliver"
+    decision: skip
+    observation: "DEFERRED, not silent — recurrence already advised twice (both fix closes) and now recorded in five places at delivery (plan-summary Outcome Metrics, risks[4], release.md Known Issues, the coherence alert). Sprint 2 consumed 4/4 against a 3-pt policy (133%) while absorbing two unbudgeted fix cycles worth 0 complexity points, so the cross-sprint velocity trend this axis computes from 'consumed' stays optimistic. Kept capped in favour of the higher-severity closure signals."
+    evidence: "plan.yaml budget {total 4, consumed 4, remaining 0}; velocity_points 4/4 vs budget_per_sprint 3 (133%); review_rounds 2 / fix_rounds 2; findings_per_point 17.3"
+    severity: medium
+    timestamp: "2026-12-10T19:46:05Z"
+    closed_at: "2026-12-10T19:46:05Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:deliver"
+    decision: advise
+    observation: "RECURRING, and now confirmed systemic — the sprint-1 DELIVER-finalize gap flagged as a watch item at promotion (13:03:05Z) REPEATED at this close. plan.yaml held `deliver` in workflow.active with workflow.completed ending at the second `fix`, while the same event was already in status.yaml.activity_history and plan.yaml.status was already `completed` — the two authorities disagreeing about this exact event, in the same shape as sprint 1. Together with the TASK-005 review entry missing from both authorities until the fix close, DELIVER-finalize is the project's recurring unclosed-transition defect, not a one-off. [ORCHESTRATOR REPAIR at this close: `deliver` appended to workflow.completed with its full notes, active set to null. The gap itself is left visible here rather than smoothed over.]"
+    evidence: "plan.yaml before repair {status: completed, workflow.active: deliver, workflow.completed 12 entries ending at fix}; status.yaml last_activity /gse:deliver @19:46:05Z; sprint-1 gap at promotion 13:03:05Z; TASK-005 review repaired at 18:25:22Z"
+    severity: medium
+    timestamp: "2026-12-10T19:46:05Z"
+    closed_at: "2026-12-10T19:46:05Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:deliver"
+    decision: advise
+    observation: "NEW — the first cross-sprint reading is possible (n=2 review archives) and it points DOWN on findings density, sideways on tests. Findings-per-point nearly doubled (sprint 1 ~9.0/pt over 3 pts; sprint 2 17.3/pt over 4 pts), exactly the trigger DEC-013 named ('a rising finding count is the signal that this trade was mispriced') — it FIRED. The distinguishing feature is the FAILURE CLASS, not the count: both HIGHs are meta-defects about the agent's own evidence (RVW-801, a false 'no vacuous test' certification; RVW-941, an amended red oracle), while the shipped artefact stays strong (51/51, 0 HIGH/MED open). Health is NOT comparable across the two closes (8.5 -> 8.3 -> 7.1) because complexity_budget is 0 at every close by construction — a metric-design item for COMPOUND Axe 2, not a quality regression."
+    evidence: "sprint-1 review 27 findings (3/12/12) on 3 pts; sprint-2 review.md 69 findings (TASK-004 37 + TASK-005 32) on 4 pts = 17.3/pt; test_pass_rate 10 (51/51) both sprints; health 8.5 -> 8.3 -> 7.1; complexity_budget 0 by construction"
+    severity: medium
+    timestamp: "2026-12-10T19:46:05Z"
+    closed_at: "2026-12-10T19:46:05Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:deliver"
+    decision: advise
+    observation: "UNRESOLVED at the sprint close, and the most severe closure signal. The counter-integrity failure raised at the previous two fix closes is unchanged at delivery: counters_last_write still reads 14:15:36Z — earlier than the review (14:25:00Z), both fix closes and this delivery close — so no integrity-counter write has occurred through four activity transitions after the inferred repair. The P16 pushback mechanism therefore never fired for a sprint whose acceptance run crossed the intermediate threshold (5), and the one value that should have reset the counter (DEC-016, a modifying user decline) was not captured. The seven sprint-2 engagement readings are already marked INVALID; this close adds an eighth stale data point, so sprint 2 ends with NO trustworthy engagement measurement."
+    evidence: "counters_last_write: 2026-12-10T14:15:36.336045Z vs closes 14:25:00Z / 15:04:39Z / 18:25:22Z / 19:46:05Z; consecutive_acceptances: 1 (inferred repair); pushback_dismissed: 0; record-correction:/gse:fix (RVW-808) invalidation notice; DEC-016 Decided by: user"
+    severity: high
+    timestamp: "2026-12-10T19:46:05Z"
+    closed_at: "2026-12-10T19:46:05Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:deliver"
+    decision: skip
+    observation: "No recurring DEC-typed deviation — the journal holds one methodology-deviation DEC per sprint (DEC-007 sprint 1, DEC-013 sprint 2, distinct causes). The one deviation at this close is the merge strategy: --no-ff chosen at the always_gate merge-strategy Gate instead of the configured squash default, deliberately, to preserve the red-first commits and every cited SHA. It was sanctioned-by-Gate and evidenced in the merge commit message and activity_history, but no DEC- entry was written for an always_gate choice — a low-severity record-location gap of the same family as RVW-1003 (a decision recorded in prose, not in a DEC). [ORCHESTRATOR: DEC-017 written at this close to close that gap.]"
+    evidence: "decisions.md methodology-deviation entries [DEC-007, DEC-013]; git.merge_strategy_default squash vs --no-ff at the Step 2/3 Gate; DEC-017 now exists; workflow.skipped []"
+    severity: low
+    timestamp: "2026-12-10T19:46:05Z"
+    closed_at: "2026-12-10T19:46:05Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:deliver"
+    decision: skip
+    observation: "No cadence or absence signal at the boundary: sessions_without_progress 0, no long gap, single-day sessions. Sprint 2 spanned ~7h10 for an accepted 4-pt envelope that in reality absorbed two full review passes and two fix cycles — the elapsed effort only reconciles with the 1 pt ~= 1h anchor once the two unbudgeted cycles are counted, which is the same understatement already reported once on sprint_velocity (carried, not duplicated here). The over-policy total (4 vs 3) is the DEC-013 accepted trade, not a cadence drift."
+    evidence: "sprint-2 span 12:35:30Z -> 19:46:05Z (~7h10); budget_per_sprint 3 vs accepted 4; sessions_without_progress 0; two fix cycles at 0 complexity points; DEC-013"
+    severity: low
+    timestamp: "2026-12-10T19:46:05Z"
+    closed_at: "2026-12-10T19:46:05Z"
+    sprint: 2
+    summarized: false
+  - axis: pedagogy
+    moment: "activity_close:/gse:deliver"
+    decision: disabled
+    observation: "Axis disabled by user choice (config coach.axes.pedagogy: false, 2026-12-10); no preamble evaluated at this closure. /gse:learn remains available on explicit request."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-10T19:46:05Z"
+    closed_at: "2026-12-10T19:46:05Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:fix"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T18:25:22Z"            # ISO 8601 timestamp
+last_activity: "/gse:deliver"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T19:46:05Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1130,6 +1211,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T18:25:22Z"
     sprint: 2
     notes: "TASK-005 fix pass on gse/sprint-02/fix/rvw-941 (e2710eb, 7e8b756, 1b3c836, df3fe84), fast-forwarded into gse/sprint-02/feat/balances (df3fe84): the 1 HIGH (RVW-941 — the amended-red-test oracle re-derived in an additional commit) + RVW-901/962/982/1004(a) resolved, RVW-961 dispositioned by decline (DEC-016). 34/34 tests (+5 new), both new assertions break-and-run falsifiable. No HIGH remains open -> TASK-005 done"
+  - activity: deliver
+    completed_at: "2026-12-10T19:46:05Z"
+    sprint: 2
+    notes: "Sprint 2 delivered as v0.2.0. --no-ff throughout (chosen at the Step 2/3 Gate to preserve the red-first commits 6554b34/95f6393 and every cited SHA). main 1dc9b78 -> 51a1289: 3 branch merges into integration + integration into main; ONE conflict (server/app.ts, both branches appending a route) resolved at a Gate — keep both routes, drop feat/balances' superseded inline 500-handler. 51/51 tests green on integration AND on main. Tagged v0.2.0 (minor). Cleanup: 4 worktrees removed, 4 branches deleted, backup tags refreshed and retained. TASK-004/005 -> delivered. NEXT: /gse:compound"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # TASK-004 progressed planned -> in-progress (PRODUCE start), so the counter resets

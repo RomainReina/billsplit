@@ -5,7 +5,7 @@ version: 1
 id: "PLN-002"
 sprint: 2
 mode: full
-status: active
+status: completed
 goal: "Sprint 2 — write path and balances: the add-expense endpoint (enforcing the 5,000-expense cap and the DES-003 error contract) and derived net balances."
 
 tasks:
@@ -38,7 +38,8 @@ workflow:
     - {activity: review, completed_at: "2026-12-10T15:26:21Z", notes: "TASK-005 (the second review pass). MISSING from both authorities until the coach flagged it at the TASK-005 fix close; appended then, with completed_at RECONSTRUCTED from commit ccb206c (2026-12-10T15:26:21Z) and .gse/checkpoints/pre-review-2026-12-10-1525.yaml. 5 isolated perspectives + devil's advocate: 25 findings (1 HIGH RVW-941, 7 MEDIUM, 17 LOW) + the DA's 5 MEDIUM / 2 LOW; no regression; TASK-005 -> fixing"}
     - {activity: fix, completed_at: "2026-12-10T15:04:39Z", notes: "groups A/B/C/D applied on gse/sprint-02/fix/rvw-701 (5 commits): the 1 HIGH + all 16 MEDIUM resolved; 36/36 tests, coverage 98.8%/92.85%; TASK-004 -> done"}
     - {activity: fix, completed_at: "2026-12-10T18:25:22Z", notes: "TASK-005 fix pass on gse/sprint-02/fix/rvw-941 (4 commits), fast-forwarded into gse/sprint-02/feat/balances (df3fe84): the 1 HIGH (RVW-941, the amended-red-test oracle re-derived in an ADDITIONAL commit) + RVW-901/962/982/1004(a) resolved; RVW-961 dispositioned by decline (DEC-016); 34/34 tests (+5). No HIGH open -> TASK-005 done. Branch deleted after the ff-merge; worktree removed."}
-  active: deliver
+    - {activity: deliver, completed_at: "2026-12-10T19:46:05Z", notes: "Sprint 2 delivered as v0.2.0 — main 51a1289 (3 branch merges into integration, then integration into main, --no-ff throughout); ONE conflict in server/app.ts (both branches append a route) resolved at a Gate; 51/51 green on integration AND on main; tag v0.2.0 (minor); 4 worktrees removed, 4 branches deleted, backup tags refreshed and retained; plan-summary.md + release.md written; TASK-004/005 -> delivered. RECORDED LATE: delivery was missing from workflow.completed while status.yaml already carried it and plan.yaml.status was already completed — the SAME shape as sprint 1's PLN-001 gap, which the coach flagged as a watch item at promotion (13:03:05Z) and which RECURRED here. Fixed at the coach's advise."}
+  active: null
   pending: []
   skipped: []
 
@@ -63,4 +64,4 @@ risks:
   - "TASK-008 (UI) and TASK-009 (README) have no REQ-side reference at all (no REQ traces to them) — the UI's requirement trace must be established at the sprint-4 REQS."
 
 created: "2026-12-10T13:03:05Z"
-updated: "2026-12-10T18:25:22Z"
+updated: "2026-12-10T19:46:05Z"

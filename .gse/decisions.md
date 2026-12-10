@@ -377,3 +377,25 @@
 - **Traces:** derives_from: [RVW-961, RVW-1003] · impacts: [REQ-002, TASK-006, TASK-008]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-017 — Sprint 2 delivered with `--no-ff` throughout, deliberately overriding the configured `squash` default
+
+- **Sprint:** 2
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:deliver Step 2/3
+- **Branch:** gse/sprint-02/integration → main
+- **Decision:** the three code branches (`feat/expenses-api`, `fix/rvw-701`, `feat/balances`) and `integration` were merged with **`--no-ff`**, not with the configured `git.merge_strategy_default: squash`.
+- **Context:** `merge-strategy` is in `decisions.always_gate`, so the choice was presented as a Gate and the default was `squash`. Squashing would have collapsed each branch's commits into one, so the branch commits — including the atdd red-first commits `6554b34` (TASK-004) and `95f6393` (TASK-005) and TASK-005's HIGH fix `e2710eb` — would have become unreachable from `main`, and every SHA cited across `review.md`, `TCP-005/006`, `design.md`, `plan.yaml` and `status.yaml` would have stopped resolving.
+- **Options considered:** `--no-ff` throughout (chosen) · the configured `squash` (the default) · `rebase`, then `--no-ff` (linear but rewrites every cited SHA)
+- **Chosen:** `--no-ff` throughout
+- **Excluded alternative:** the configured `squash` default — credible, and it would have produced a visibly cleaner `main`. Excluded because this sprint's HIGH finding was precisely *"the evidence that an assertion was ever red no longer exists in history"* (RVW-941): squashing would have applied the same erasure to every test commit, permanently, in the very commit that delivers the sprint that named the defect.
+- **Rationale:** the user's choice at the Gate, after being shown concretely what a squash would remove. Cost: 9 additional commits on `main`.
+- **Consequence horizon:** **now** — the red-first trail and all cited SHAs remain resolvable; **3 months** — `main` is noisier, and a reader sees implementation and fix commits interleaved; **1 year** — n/a (demo lifetime, DEC-004), and the class-2 backup tags plus the delivery tag keep both shapes recoverable.
+- **Reversibility:** Moderate — the merges can be undone via `gse-backup/sprint-02-pre-main-merge`, but re-squashing would again invalidate the cited SHAs.
+- **Review trigger:** if a future sprint's history becomes unreadable, or if a delivery must be squashed for an external reason — re-check which artefacts cite branch SHAs before squashing.
+- **Traces:** derives_from: [RVW-941, RVW-982, RVW-806] · impacts: [TASK-004, TASK-005, release.md (v0.2.0)]
+- **Status:** accepted
+- **Decided by:** user
+- *(Recorded after the fact: the coach's `process_deviation` observation at the delivery close noted that an `always_gate` choice had been recorded only in prose — in the merge commit message and `activity_history` — and not as a DEC-. This entry closes that gap.)*

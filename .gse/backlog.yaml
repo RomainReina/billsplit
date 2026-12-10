@@ -118,17 +118,17 @@ items:
       implements: [REQ-001, REQ-004, REQ-005, REQ-006]
       derives_from: [INT-001, RVW-218, RVW-210, RVW-213, DEC-009, DEC-010]
     acceptance_criteria: "POST /api/expenses stores a valid expense and returns 400 for each invalid case; a repayment (Bob pays Alice 20.00) is stored as an ordinary expense; the 5,000th expense is accepted and the 5,001st refused with 400; a malformed JSON body returns 400 and an oversized body 413 (not 500)."
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-10T19:44:58Z"
     completed_at: "2026-12-10T15:04:39Z"
     origin: plan
     origin_ref: "docs/plan.md#T4"
     git:
       branch: "gse/sprint-02/feat/expenses-api"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-02-feat-expenses-api"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "2026-12-10T14:15:00Z"
       uncommitted_changes: 0
     test_evidence:
@@ -150,18 +150,18 @@ items:
       implements: [REQ-001, REQ-002, REQ-102]
       derives_from: [INT-001]
     acceptance_criteria: "GET /api/balances for 90.00 (Alice) + 15.00 (Bob), both equal split -> Alice +55.00, Bob -20.00, Carol -35.00, sum 0.00."
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-10T19:44:58Z"
     completed_at: "2026-12-10T18:25:22Z"
     review_findings_fixed: 13
     origin: plan
     origin_ref: "docs/plan.md#T5"
     git:
       branch: "gse/sprint-02/feat/balances"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-02-feat-balances"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "2026-12-10T18:24:38Z"
       uncommitted_changes: 0
     test_evidence:
@@ -374,7 +374,7 @@ items:
     github_issue: 1
   - id: TASK-014
     title: "Enforce the 5,000-expense cap on the write path"
-    description: "Advisor ticket #2. server/db.ts declares MAX_EXPENSES = 5_000 but nothing uses it; addExpense stored 5,001. Enforce the cap where expenses are written, with a boundary test, and set RVW-210 / DEC-005 to 'partially fixed' until the test proves it. ABSORBED into TASK-004 (sprint 2) — same write path, one branch."
+    description: "Advisor ticket #2. server/db.ts declares MAX_EXPENSES = 5_000 but nothing uses it; addExpense stored 5,001. Enforce the cap where expenses are written, with a boundary test, and set RVW-210 / DEC-005 to 'partially fixed' until the test proves it. ABSORBED into TASK-004 (sprint 2) — same write path, one branch. OUTCOME: the work SHIPPED in v0.2.0 (TASK-004 delivered) and advisor issue #2 is CLOSED. This task keeps status `deferred` because it was never worked as its own task; its content is delivered."
     artefact_type: code
     sprint: null
     priority: must
@@ -399,7 +399,7 @@ items:
     github_issue: 2
   - id: TASK-015
     title: "Error handler passes through 4xx instead of masking them as 500"
-    description: "Advisor ticket #3. The error handler answers every failure with 500, so a malformed JSON body and an oversized body look like server crashes. Pass through errors that already carry a 4xx status (400 invalid JSON, 413 too large) and add API tests for malformed, oversized and a forced internal error. ABSORBED into TASK-004 (sprint 2) — same file, one branch."
+    description: "Advisor ticket #3. The error handler answers every failure with 500, so a malformed JSON body and an oversized body look like server crashes. Pass through errors that already carry a 4xx status (400 invalid JSON, 413 too large) and add API tests for malformed, oversized and a forced internal error. ABSORBED into TASK-004 (sprint 2) — same file, one branch. OUTCOME: the work SHIPPED in v0.2.0 (TASK-004 delivered) and advisor issue #3 is CLOSED. This task keeps status `deferred` because it was never worked as its own task; its content is delivered."
     artefact_type: code
     sprint: null
     priority: must
