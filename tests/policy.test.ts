@@ -1,0 +1,37 @@
+// Policy tests (structural rules, static analysis — no runtime). RVW-218: TST-019/020/021.
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+function walk(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) out.push(...walk(full));
+    else if (/\.(ts|tsx)$/.test(full)) out.push(full);
+  }
+  return out;
+}
+
+describe("policy", () => {
+  it("TST-020 — no runtime import of node:sqlite outside server/db.ts", () => {
+    const offenders = [...walk("server"), ...walk("src")].filter((f) => {
+      if (f.endsWith("server/db.ts") || f.endsWith("db.ts")) return false;
+      const text = readFileSync(f, "utf8");
+      // runtime import (not `import type`)
+      return /^\s*import\s+(?!type\b)[^;]*from\s+["']node:sqlite["']/m.test(text);
+    });
+    expect(offenders).toEqual([]);
+  });
+
+  it("TST-021 — ledger fields are rendered as text (no dangerouslySetInnerHTML in src)", () => {
+    const offenders = walk("src").filter((f) => readFileSync(f, "utf8").includes("dangerouslySetInnerHTML"));
+    expect(offenders).toEqual([]);
+  });
+
+  it("TST-019 — money is integer cents (validation enforces Number.isInteger)", () => {
+    const text = readFileSync("server/validation.ts", "utf8");
+    expect(text).toContain("Number.isInteger");
+    expect(text).not.toMatch(/parseFloat|toFixed/);
+  });
+});

@@ -1,58 +1,58 @@
 // TASK-003 acceptance test — REQ-001 AC2: expense validation (accept / reject + boundaries).
+// RVW-215/302: validateExpense is pure — the caller passes the member-id set.
 import { describe, expect, it } from "vitest";
-import { addMember, openDb } from "../server/db";
+import { addMember, listMembers, openDb } from "../server/db";
 import { validateExpense } from "../server/validation";
 
-function dbWithMembers() {
+function memberSet(...names: string[]) {
   const db = openDb(":memory:");
-  const a = addMember(db, "Alice");
-  const b = addMember(db, "Bob");
-  const c = addMember(db, "Carol");
-  return { db, a, b, c };
+  const ids = names.map((n) => addMember(db, n).id);
+  const set = new Set(listMembers(db).map((m) => m.id));
+  return { db, ids, set };
 }
 
 describe("validateExpense (REQ-001 AC2, TASK-003)", () => {
-  it("TST-002 accepts a valid expense (90.00 by Alice shared by all three)", () => {
-    const { db, a, b, c } = dbWithMembers();
-    const result = validateExpense(db, {
-      description: "rent",
-      amount_cents: 9000,
-      payer_id: a.id,
-      participant_ids: [a.id, b.id, c.id],
-    });
+  it("TST-001 accepts a valid expense (90.00 by Alice shared by all three)", () => {
+    const { ids, set } = memberSet("Alice", "Bob", "Carol");
+    const result = validateExpense(
+      { description: "rent", amount_cents: 9000, payer_id: ids[0], participant_ids: ids },
+      set,
+    );
     expect(result.ok).toBe(true);
+    if (result.ok) expect(result.value.amount_cents).toBe(9000);
   });
 
   it("TST-002 rejects every invalid input", () => {
-    const { db, a, b, c } = dbWithMembers();
-    const invalid = [
-      { description: "rent", amount_cents: 0, payer_id: a.id, participant_ids: [a.id] },
-      { description: "rent", amount_cents: -5, payer_id: a.id, participant_ids: [a.id] },
-      { description: "rent", amount_cents: 1.5, payer_id: a.id, participant_ids: [a.id] },
-      { description: "rent", amount_cents: "100", payer_id: a.id, participant_ids: [a.id] },
-      { description: "rent", amount_cents: 100000001, payer_id: a.id, participant_ids: [a.id] },
-      { description: "", amount_cents: 9000, payer_id: a.id, participant_ids: [a.id] },
-      { description: "x".repeat(201), amount_cents: 9000, payer_id: a.id, participant_ids: [a.id] },
-      { description: "rent", amount_cents: 9000, payer_id: 999, participant_ids: [a.id] },
-      { description: "rent", amount_cents: 9000, payer_id: a.id, participant_ids: [] },
-      { description: "rent", amount_cents: 9000, payer_id: a.id, participant_ids: [a.id, a.id] },
-      { description: "rent", amount_cents: 9000, payer_id: a.id, participant_ids: [999] },
+    const { ids, set } = memberSet("Alice", "Bob", "Carol");
+    const [a] = ids;
+    const invalid: unknown[] = [
+      null,
+      { description: "rent", amount_cents: 0, payer_id: a, participant_ids: [a] },
+      { description: "rent", amount_cents: -5, payer_id: a, participant_ids: [a] },
+      { description: "rent", amount_cents: 1.5, payer_id: a, participant_ids: [a] },
+      { description: "rent", amount_cents: "100", payer_id: a, participant_ids: [a] },
+      { description: "rent", amount_cents: null, payer_id: a, participant_ids: [a] },
+      { description: "rent", amount_cents: 100000001, payer_id: a, participant_ids: [a] },
+      { description: "", amount_cents: 9000, payer_id: a, participant_ids: [a] },
+      { description: "x".repeat(201), amount_cents: 9000, payer_id: a, participant_ids: [a] },
+      { description: "rent", amount_cents: 9000, payer_id: 999, participant_ids: [a] },
+      { description: "rent", amount_cents: 9000, payer_id: a, participant_ids: [] },
+      { description: "rent", amount_cents: 9000, payer_id: a, participant_ids: [a, a] },
+      { description: "rent", amount_cents: 9000, payer_id: a, participant_ids: [999] },
     ];
     for (const input of invalid) {
-      expect(validateExpense(db, input).ok, JSON.stringify(input)).toBe(false);
+      expect(validateExpense(input, set).ok, JSON.stringify(input)).toBe(false);
     }
-    // unused members b/c keep the fixture honest
-    expect(b.id).toBeGreaterThan(0);
-    expect(c.id).toBeGreaterThan(0);
   });
 
   it("TST-002 accepts the valid boundaries (amount 1 and 100000000, description 200)", () => {
-    const { db, a } = dbWithMembers();
+    const { ids, set } = memberSet("Alice");
+    const [a] = ids;
     expect(
-      validateExpense(db, { description: "x".repeat(200), amount_cents: 1, payer_id: a.id, participant_ids: [a.id] }).ok,
+      validateExpense({ description: "x".repeat(200), amount_cents: 1, payer_id: a, participant_ids: [a] }, set).ok,
     ).toBe(true);
     expect(
-      validateExpense(db, { description: "rent", amount_cents: 100000000, payer_id: a.id, participant_ids: [a.id] }).ok,
+      validateExpense({ description: "rent", amount_cents: 100000000, payer_id: a, participant_ids: [a] }, set).ok,
     ).toBe(true);
   });
 });

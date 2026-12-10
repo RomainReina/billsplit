@@ -23,5 +23,21 @@ describe("expenses data model (REQ-001, TASK-002)", () => {
     expect([...list[0].participant_ids].sort((a, b) => a - b)).toEqual(
       [alice.id, bob.id, carol.id],
     );
+    // RVW-210 normalization: create and list agree on participant order.
+    expect(created.participant_ids).toEqual(list[0].participant_ids);
+  });
+
+  it("rolls back and stores nothing when a participant is unknown (RVW-212)", () => {
+    const db = openDb(":memory:");
+    const alice = addMember(db, "Alice");
+    expect(() =>
+      addExpense(db, {
+        description: "rent",
+        amount_cents: 9000,
+        payer_id: alice.id,
+        participant_ids: [999],
+      }),
+    ).toThrow();
+    expect(listExpenses(db)).toEqual([]);
   });
 });

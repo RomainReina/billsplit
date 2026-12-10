@@ -1,11 +1,15 @@
 // The database: one SQLite file, $DATA_DIR/$DB_FILE (default app.db; /data on the server, ./data on your laptop).
-// node:sqlite is built into Node 22: no native module to compile, it runs on ARM64 as is.
-import { mkdirSync } from "node:fs";
+// node:sqlite is built into Node (requires Node >= 22.13): no native module, it runs on ARM64 as is.
+import { chmodSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
+// Bounded row caps (DEC-005 / design §Security Notes) — the interim mitigation for the unauthenticated DoS risk.
+export const MAX_MEMBERS = 50;
+export const MAX_EXPENSES = 5_000;
+
 export type Item = { id: number; title: string; created_at: string };
-export type Member = { id: number; name: string; created_at: string };
+export type Member = { id: number; name: string };
 
 export type Expense = {
   id: number;
@@ -27,11 +31,18 @@ export type NewExpense = {
 export function openDb(dataDir: string, dbFile = "app.db"): DatabaseSync {
   let file = ":memory:";
   if (dataDir !== ":memory:") {
-    mkdirSync(dataDir, { recursive: true });
+    mkdirSync(dataDir, { recursive: true, mode: 0o700 });
     file = join(dataDir, dbFile);
   }
   const db = new DatabaseSync(file);
-  // Add a table: one more CREATE TABLE IF NOT EXISTS here (see docs/stack.md).
+  if (file !== ":memory:") {
+    // Restrictive permissions on the shared /data volume (DES-002).
+    try {
+      chmodSync(file, 0o600);
+    } catch {
+      /* best effort: some filesystems cannot chmod */
+    }
+  }
   db.exec("PRAGMA foreign_keys = ON");
   db.exec(`
     CREATE TABLE IF NOT EXISTS items (
@@ -41,13 +52,13 @@ export function openDb(dataDir: string, dbFile = "app.db"): DatabaseSync {
     );
     CREATE TABLE IF NOT EXISTS members (
       id         INTEGER PRIMARY KEY AUTOINCREMENT,
-      name       TEXT NOT NULL,
+      name       TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 60),
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
     CREATE TABLE IF NOT EXISTS expenses (
       id           INTEGER PRIMARY KEY AUTOINCREMENT,
-      description  TEXT NOT NULL,
-      amount_cents INTEGER NOT NULL,
+      description  TEXT NOT NULL CHECK (length(description) BETWEEN 1 AND 200),
+      amount_cents INTEGER NOT NULL CHECK (amount_cents BETWEEN 1 AND 100000000),
       payer_id     INTEGER NOT NULL REFERENCES members(id),
       created_at   TEXT NOT NULL DEFAULT (datetime('now'))
     );
@@ -65,23 +76,32 @@ export function listItems(db: DatabaseSync): Item[] {
 }
 
 export function addItem(db: DatabaseSync, title: string): Item {
-  const row = db
+  return db
     .prepare("INSERT INTO items (title) VALUES (?) RETURNING id, title, created_at")
     .get(title) as Item;
-  return row;
 }
 
 export function listMembers(db: DatabaseSync): Member[] {
-  return db.prepare("SELECT id, name, created_at FROM members ORDER BY id").all() as Member[];
+  return db.prepare("SELECT id, name FROM members ORDER BY id").all() as Member[];
+}
+
+export function countMembers(db: DatabaseSync): number {
+  return (db.prepare("SELECT COUNT(*) AS n FROM members").get() as { n: number }).n;
+}
+
+export function countExpenses(db: DatabaseSync): number {
+  return (db.prepare("SELECT COUNT(*) AS n FROM expenses").get() as { n: number }).n;
 }
 
 export function addMember(db: DatabaseSync, name: string): Member {
   return db
-    .prepare("INSERT INTO members (name) VALUES (?) RETURNING id, name, created_at")
+    .prepare("INSERT INTO members (name) VALUES (?) RETURNING id, name")
     .get(name) as Member;
 }
 
 export function addExpense(db: DatabaseSync, expense: NewExpense): Expense {
+  // Normalise participant order (by member id) so create and list agree (DEC-001 join order).
+  const participantIds = [...expense.participant_ids].sort((a, b) => a - b);
   db.exec("BEGIN");
   try {
     const row = db
@@ -95,30 +115,53 @@ export function addExpense(db: DatabaseSync, expense: NewExpense): Expense {
     const insertParticipant = db.prepare(
       "INSERT INTO expense_participants (expense_id, member_id) VALUES (?, ?)",
     );
-    for (const memberId of expense.participant_ids) {
+    for (const memberId of participantIds) {
       insertParticipant.run(row.id, memberId);
     }
     db.exec("COMMIT");
-    return { ...row, participant_ids: [...expense.participant_ids] };
+    return { ...row, participant_ids: participantIds };
   } catch (error) {
-    db.exec("ROLLBACK");
+    try {
+      db.exec("ROLLBACK");
+    } catch {
+      /* no active transaction: keep the original error */
+    }
     throw error;
   }
 }
 
 export function listExpenses(db: DatabaseSync): Expense[] {
+  // Single query (LEFT JOIN) instead of 1 + N (RVW-216); grouped in memory.
   const rows = db
     .prepare(
-      "SELECT id, description, amount_cents, payer_id, created_at FROM expenses ORDER BY id",
+      `SELECT e.id, e.description, e.amount_cents, e.payer_id, e.created_at, ep.member_id
+       FROM expenses e
+       LEFT JOIN expense_participants ep ON ep.expense_id = e.id
+       ORDER BY e.id, ep.member_id`,
     )
-    .all() as Omit<Expense, "participant_ids">[];
-  const participantsStmt = db.prepare(
-    "SELECT member_id FROM expense_participants WHERE expense_id = ? ORDER BY member_id",
-  );
-  return rows.map((row) => ({
-    ...row,
-    participant_ids: (participantsStmt.all(row.id) as { member_id: number }[]).map(
-      (p) => p.member_id,
-    ),
-  }));
+    .all() as {
+    id: number;
+    description: string;
+    amount_cents: number;
+    payer_id: number;
+    created_at: string;
+    member_id: number | null;
+  }[];
+  const byId = new Map<number, Expense>();
+  for (const r of rows) {
+    let expense = byId.get(r.id);
+    if (!expense) {
+      expense = {
+        id: r.id,
+        description: r.description,
+        amount_cents: r.amount_cents,
+        payer_id: r.payer_id,
+        created_at: r.created_at,
+        participant_ids: [],
+      };
+      byId.set(r.id, expense);
+    }
+    if (r.member_id !== null) expense.participant_ids.push(r.member_id);
+  }
+  return [...byId.values()];
 }
