@@ -56,6 +56,27 @@ describe("computeBalances (REQ-002, TASK-005)", () => {
     expect([...shares.values()].reduce((s, v) => s + v, 0)).toBe(1000);
   });
 
+  it("TST-006b — remainder > 1 spreads one cent over the lowest-index ids (1000 / 7)", () => {
+    // RVW-901: the split was under-tested — no case had a remainder greater than 1.
+    // 1000 = 7*142 + 6, so the six lowest-index participants get 143 and the last gets 142.
+    const shares = splitEqually(1000, [1, 2, 3, 4, 5, 6, 7]);
+    expect([...shares.values()]).toEqual([143, 143, 143, 143, 143, 143, 142]);
+    expect([...shares.values()].reduce((s, v) => s + v, 0)).toBe(1000);
+  });
+
+  it("TST-006c — n > 3 with remainder == 2 (1002 / 5)", () => {
+    // RVW-901: nothing exercised a split across more than three participants.
+    // 1002 = 5*200 + 2 -> the two lowest ids get 201.
+    const shares = splitEqually(1002, [1, 2, 3, 4, 5]);
+    expect([...shares.values()]).toEqual([201, 201, 200, 200, 200]);
+    expect([...shares.values()].reduce((s, v) => s + v, 0)).toBe(1002);
+  });
+
+  it("returns an empty map for zero participants (no division by zero)", () => {
+    // RVW-984: the n === 0 early return was never exercised.
+    expect(splitEqually(1000, [])).toEqual(new Map());
+  });
+
   it("returns an empty list when there are no members (empty store)", () => {
     expect(computeBalances([], [])).toEqual([]);
   });
