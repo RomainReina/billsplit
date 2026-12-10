@@ -1,10 +1,12 @@
 // The JSON API. Add a route: one more app.get / app.post here, with its test in tests/api.test.ts.
 import express from "express";
 import type { DatabaseSync } from "node:sqlite";
+import { computeBalances } from "./balances.js";
 import {
   addItem,
   addMember,
   countMembers,
+  listExpenses,
   listItems,
   listMembers,
   MAX_MEMBERS,
@@ -57,6 +59,11 @@ export function createApp(db: DatabaseSync) {
       return;
     }
     res.status(201).json(addMember(db, name));
+  });
+
+  // Balances API (design §Interface Contracts): derived on read from the ledger, sum exactly 0.
+  app.get("/api/balances", (_req, res) => {
+    res.json(computeBalances(listMembers(db), listExpenses(db)));
   });
 
   // Uniform error contract (DES-003 / M6): log server-side, never leak internals.
