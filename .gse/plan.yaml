@@ -2,55 +2,56 @@
 # Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
 
 version: 1
-id: "PLN-005"
-sprint: 5
+id: "PLN-006"
+sprint: 6
 mode: full
-status: completed
-goal: "Sprint 5 — settle-up: re-take the rule, then build GET /api/settle-up (the demo's last step)."
+status: active
+goal: "Sprint 6 — make the app work end-to-end: the Settle-up screen on the page, the persistence guarantee, and the dev-server CSP fix that makes UI work visible."
 
 tasks:
-  - id: TASK-013
+  - id: TASK-024
     order: 1
-    complexity: 2
-    branch: gse/sprint-05/docs/settle-up-rule
-  - id: TASK-006
+    complexity: 1
+    branch: gse/sprint-06/feat/settle-up-screen
+  - id: TASK-007
     order: 2
     complexity: 1
-    branch: gse/sprint-05/feat/settle-up
+    branch: gse/sprint-06/feat/persistence
+  - id: TASK-020
+    order: 3
+    complexity: 1
+    branch: gse/sprint-06/fix/dev-csp
 
 budget:
   total: 3
-  consumed: 3
-  remaining: 0
+  consumed: 0
+  remaining: 3
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
-    - {activity: collect, completed_at: "2026-12-11T10:34:00Z", notes: "sprint-5 opening inventory — 108 files; sprints 3/4/5; 68/68 green; 16 pool tasks; advisor #1 open (this sprint's scope)"}
-    - {activity: assess, completed_at: "2026-12-11T10:36:00Z", notes: "gap analysis over 12 goals: 8 covered / 2 partial (persistence, deploy) / 1 at risk (settle-up -> TASK-013+TASK-006) / 1 uncovered (README -> TASK-009); 0 new tasks"}
-    - {activity: plan, completed_at: "2026-12-11T10:40:00Z", notes: "PLN-005; sprint 5 = TASK-013 (2 pts, the rule re-take + alignment) + TASK-006 (1 pt, GET /api/settle-up); budget 3/3; adopts the seeded sprint-05 folder; advisor issue #1 answered by TASK-013"}
-    - {activity: reqs, completed_at: "2026-12-11T11:00:00Z", notes: "REQ-003 re-taken (DEC-023: exact <=8 non-zero balances, greedy fallback beyond; AC4 = the RVW-211 counterexample that fails under greedy; capability and criteria now agree; approved) + REQ-102 metric widened to include GET /api/settle-up; OQ-008 raised for DESIGN (deterministic tie-break); TASK-013 delivered its REQS half."}
-    - {activity: design, completed_at: "2026-12-11T11:20:00Z", notes: "DES-010: the settle-up algorithm in a pure server/settle-up.ts (exact <=8 via countNonZero guard, deterministic tie-break, bounded greedy fallback with a stated sum==0 precondition + bounded termination); DEC-024 (lexicographically smallest minimum); OQ-008 resolved; intent.md aligned (no longer 'greedy'); TASK-006 redefined + held at 1 pt; security pass 0 HIGH/1 MEDIUM/1 LOW, both folded in. TASK-013's DESIGN half delivered."}
-    - {activity: tests, completed_at: "2026-12-11T11:35:00Z", notes: "Strategy: 9 new TSTs (TST-050..057) for the two changed REQs — AC1-AC6 + the DES-010 precondition + a REQ-102 perf test; TST-053 is the AC4 counterexample (fails under greedy); TST-050/051 supersede the archived TST-007/008. Strategy + TST-spec review passes not auto-triggered (web domain, budget<=15, <20 TSTs)."}
-    - {activity: produce, completed_at: "2026-12-11T12:10:00Z", notes: "TASK-006 delivered (atdd): 20ce43a the failing acceptance tests (TST-050..057), 645ca77 server/settle-up.ts + GET /api/settle-up; 77/77 tests pass (was 68). Scope Reconciliation aligned (4 files, all traced to REQ-003/REQ-102/DES-010). TASK-006 -> review; TASK-013 -> review (artefact-only production across REQS/DESIGN/TESTS, disposition revisited at REVIEW per the user's choice). Branch-only in the main checkout (DEC-020 practice); integration branch fast-forwarded to main first (the sprint-5 docs had been committed on main — recorded as DEC-025)."}
-    - {activity: review, completed_at: "2026-12-11T12:30:00Z", notes: "6 perspectives (2a inline-degraded — its sub-agent was cancelled) + the devil's advocate: 0 CRITICAL / 1 HIGH (RVW-1610, DEC-024's 'all minimum solutions' contract is false of the code) / 5 MEDIUM / 10 LOW / 2 INFO. TASK-006 + TASK-013 -> fixing. Regression clean (77/77). TST-053's falsifiability independently PROVEN (greedy emits 4). FIX inserted into the workflow."}
-    - {activity: fix, completed_at: "2026-12-11T12:45:00Z", notes: "Fixed the HIGH + all 5 MEDIUM (8a40e6d): RVW-1610 (DEC-024/DES-010/OQ-008 narrowed to the enumerated-partition contract + TST-053c pins it), RVW-1607 (TASK-013 AC -> TST-050/051), RVW-1608 (TST-051 level -> unit), RVW-1609 (AC6 property loop on the fallback), RVW-1621 (greedy canary test committed), RVW-1622 (precondition reworded). 79/79 tests pass (+2). TASK-006 + TASK-013 -> done. 10 LOW tracked."}
-  active: null
-  pending: []
-  skipped:
-    - {activity: preview, reason: "API-only sprint (GET /api/settle-up); no UI element in scope — the settle-up display stays deferred until after TASK-006. Preview will not run."}
+    - {activity: collect, completed_at: "2026-12-11T13:20:00Z", notes: "sprint-6 opening inventory — 126 files; sprints 04/05/06(seeded); pool 16 tasks; 0 pending OQ(resolves_in: PLAN); v0.5.0 on main"}
+    - {activity: assess, completed_at: "2026-12-11T13:22:00Z", notes: "gap analysis: 8 covered / 2 partial (REQ-004 persistence code exists but unverified; REQ-007 settle-up display deferred) / 2 uncovered (deploy, README); the dev-CSP defect (RVW-1419). Sprint 6 = TASK-024 + TASK-007 + TASK-020 (3/3)"}
+    - {activity: plan, completed_at: "2026-12-11T13:25:00Z", notes: "PLN-006; TASK-024 (1 pt, the settle-up button + list) + TASK-007 (1 pt, persistence) + TASK-020 (1 pt, dev CSP); budget 3/3; adopts the seeded sprint-06 folder. TASK-025 (deploy) + TASK-009 (README/demo script) deferred to sprint 7"}
+    - {activity: reqs, completed_at: "2026-12-11T13:35:00Z", notes: "REQ-007 modified — AC8 added (the Settle-up button + list); the Deferred note lifted now TASK-006 exists. REQ-103 modified (four -> five sections). REQ-004 unchanged (TASK-007 verifies). TASK-020 traces to RVW-1419 (no REQ). Approved."}
+    - {activity: design, completed_at: "2026-12-11T13:45:00Z", notes: "DES-011 (the page's fifth section: a click-to-reveal Settle-up button via src/api.ts::settleUp(); states; text rendering; the click-time limitation) + DEC-026 (the page is five sections, amending DEC-022). Design security pass: no new threat surface (text rendering, no input)."}
+    - {activity: preview, completed_at: "2026-12-11T13:55:00Z", notes: "Wireframe preview of the Settle-up section (increment on the existing page): placement below Balances, the button -> Refresh, the explicit empty state, server order + no client arithmetic, the disabled-with-no-members state; 5 edge cases for TESTS. Approved."}
+    - {activity: tests, completed_at: "2026-12-11T14:05:00Z", notes: "5 new TSTs (TST-058..062): TST-058/059/060 (AC8 jsdom — list, empty, error), TST-061 (dev-CSP policy — dev allows the preamble, production unchanged), TST-062 (restart persistence). TASK-007 re-uses TST-016/017/024. Review passes not auto-triggered."}
+  active: produce
+  pending: [review, deliver]
+  skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T12:55:00Z"
-  scope_changes:
-    - {trigger: review, description: "1 HIGH + 5 MEDIUM findings → fix inserted into workflow.pending (post-REVIEW mutation)", at: "2026-12-11T12:30:00Z"}
+  last_evaluated: "2026-12-11T13:25:00Z"
+  scope_changes: []
   alerts: []
 
 risks:
-  - "TASK-006 is sized 1 pt CONDITIONALLY — it holds only if TASK-013 chooses a bounded settle-up rule (exact up to N non-zero balances, greedy fallback). An unbounded exact rule (~2^n over non-zero balances) pushes TASK-006 to 2-3 pts and over-runs the 3-pt sprint. The coach advises sequencing TASK-013's rule Gate BEFORE TASK-006's re-estimate (sprint-5 collect close). Re-size TASK-006 at DESIGN once the rule is chosen."
-  - "TASK-013 is 2 pts of decision + document-alignment work (REQ-003, design, TST-007/008, TASK-006, intent.md) — the largest requirement-type task in the project; assess at REQS/DESIGN whether the alignment fits 2 pts."
-  - "REQ-003's capability says 'exact minimum' (DEC-006) while its ACs and the carried design/tests still describe greedy — TASK-013 must reconcile them; the chosen rule's cost must be checked against REQ-102."
-  - "The estimate-class risk is now 3-for-3: every single-task sprint (S2 TASK-004, S3 TASK-008, S4 TASK-022) was re-sized upward mid-sprint."
+  - "TASK-007 may be largely ALREADY implemented: the app has persisted in SQLite under DATA_DIR since sprint 1 (server/db.ts), so REQ-004's reload/restart/2-browser ACs are likely met by construction. TASK-007 is then a VERIFY+MISSING-TEST task (the concurrent-write AC3), not new code — size it honestly at REQS (it may shrink or fold)."
+  - "TASK-024 is the sprint's UI task → PREVIEW runs (sprint 5 skipped it, API-only). The user chose a BUTTON that reveals the list (fetch on click), so the list reflects the balances at click time."
+  - "TASK-020 (dev CSP): fix the Vite dev HTML under the server CSP WITHOUT loosening the production CSP — the two must not be conflated (RVW-1419)."
+  - "REQ-004 has no delivered-code trace yet (requirements_coverage gap); TASK-007 should close it or re-scope it."
+  - "The estimate-class risk is PARKED: sprint 5 was the first single-task sprint with no mid-sprint re-size; watch TASK-007's 'maybe-already-done' drift."
 
-created: "2026-12-11T10:40:00Z"
-updated: "2026-12-11T12:55:00Z"
+created: "2026-12-11T13:25:00Z"
+updated: "2026-12-11T13:25:00Z"

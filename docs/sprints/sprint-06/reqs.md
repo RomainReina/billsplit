@@ -3,11 +3,11 @@ gse:
   type: requirement
   sprint: 6
   branch: gse/sprint-05/integration
-  elicitation_summary: "Carried user words (sprint 1): wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo. Agent reformulation (sprint 2, advisor-driven): a flatmate records an expense through the API (including a repayment as an ordinary expense); the store refuses writes past its declared cap of 5,000 expenses; the API answers with the honest status code (known input problem -> 400, oversized body -> 413, unexpected failure -> 500) so a client mistake never looks like a server crash; each member's net balance derives from the ledger and sums to exactly 0. Settle-up (REQ-003) rule is re-taken with TASK-013 in sprint 3. Sprint-3 elicitation (2026-12-11): 'I want to do the UI now' — make the first BillSplit page visible on the existing API: the member list, the add-expense form and the balances. Advisor ticket #4 agrees and scopes it to the three screens the API supports; the settle-up screen is deferred until TASK-006 exists. Quality expectation: the page must show the data the API already returns and surface the API's error messages (REQ-006) instead of failing. Sprint-4 elicitation (2026-12-11): 'can you add the details by lines?' — under each expense, show each participant and their share (the per-participant split). The user's example: 'meal: 50.00 — paid by Romain for Romain, Mom, Dad, and below, Romain 16.66, Mom 16.66, Dad 16.67, the details for each person'; the shares must follow the same exact-cent rule as the balances (corrected to 16.67/16.67/16.66), computed server-side. Quality expectation: the split must never disagree with the balances (one money rule). Sprint-5 elicitation (2026-12-11): 'can you do a concrete example?' — before choosing, the user asked to see the rules side by side. Shown: on the demo's 3 members every rule agrees (2 payments); on the counterexample [-8,-8,-7,+8,+15] the minimum is 3 while greedy is 4; and exact-always costs 2^n (8 balances = 256 tries, 50 = ~10^15, which breaks REQ-102). The user then chose 'exact up to 8 non-zero balances, greedy beyond' — a threshold that switches methods, NOT a new member cap (REQ-005's 50-member cap is unchanged). Quality expectation: the exact rule must be proven, not self-certified — the counterexample is recorded as an acceptance criterion that FAILS under greedy and PASSES under the chosen rule."
+  elicitation_summary: "Carried user words (sprint 1): wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo. Agent reformulation (sprint 2, advisor-driven): a flatmate records an expense through the API (including a repayment as an ordinary expense); the store refuses writes past its declared cap of 5,000 expenses; the API answers with the honest status code (known input problem -> 400, oversized body -> 413, unexpected failure -> 500) so a client mistake never looks like a server crash; each member's net balance derives from the ledger and sums to exactly 0. Settle-up (REQ-003) rule is re-taken with TASK-013 in sprint 3. Sprint-3 elicitation (2026-12-11): 'I want to do the UI now' — make the first BillSplit page visible on the existing API: the member list, the add-expense form and the balances. Advisor ticket #4 agrees and scopes it to the three screens the API supports; the settle-up screen is deferred until TASK-006 exists. Quality expectation: the page must show the data the API already returns and surface the API's error messages (REQ-006) instead of failing. Sprint-4 elicitation (2026-12-11): 'can you add the details by lines?' — under each expense, show each participant and their share (the per-participant split). The user's example: 'meal: 50.00 — paid by Romain for Romain, Mom, Dad, and below, Romain 16.66, Mom 16.66, Dad 16.67, the details for each person'; the shares must follow the same exact-cent rule as the balances (corrected to 16.67/16.67/16.66), computed server-side. Quality expectation: the split must never disagree with the balances (one money rule). Sprint-5 elicitation (2026-12-11): 'can you do a concrete example?' — before choosing, the user asked to see the rules side by side. Shown: on the demo's 3 members every rule agrees (2 payments); on the counterexample [-8,-8,-7,+8,+15] the minimum is 3 while greedy is 4; and exact-always costs 2^n (8 balances = 256 tries, 50 = ~10^15, which breaks REQ-102). The user then chose 'exact up to 8 non-zero balances, greedy beyond' — a threshold that switches methods, NOT a new member cap (REQ-005's 50-member cap is unchanged). Quality expectation: the exact rule must be proven, not self-certified — the counterexample is recorded as an acceptance criterion that FAILS under greedy and PASSES under the chosen rule. Sprint-6 elicitation (2026-12-11): 'can we create a button on the page to access to it?' — add a Settle-up section with a button that reveals the payments (from GET /api/settle-up); the user chose the button-that-reveals style over an always-visible section. Also: 'I have a key' for the deploy (advisor #5) — deferred to sprint 7."
   traces:
-    derives_from: [PLN-002, PLN-003, PLN-004, PLN-005]
+    derives_from: [PLN-002, PLN-003, PLN-004, PLN-005, PLN-006]
     decided_by: [DEC-001, DEC-002, DEC-006, DEC-009, DEC-010, DEC-018, DEC-021, DEC-023]
-  status: seeded
+  status: approved
   carried_from: 5
   created: "2026-12-10T20:02:46Z"
   updated: "2026-12-11"
@@ -20,9 +20,10 @@ gse:
 > REQ-001..099 functional · REQ-101..199 non-functional. IDs project-unique, never reused.
 > Carry-over: this file holds the complete current state of the project's requirements (every REQ, active and retired). `Since` = the sprint that created a REQ (never changes); `Changed` = the last sprint that modified it.
 > Sprint-2 changes (carried): **REQ-001 modified** (cap boundary, advisor ticket #2 / DEC-009; **and AC3's attribution corrected** at TASK-005) and **REQ-006 added** (API error contract, advisor ticket #3 / DEC-010); **REQ-003 lowered to `reviewed`** pending the TASK-013 re-take.
-> Sprint-3 changes (carried): **REQ-007 added** (feature `ui` — the first page; advisor ticket #4 / DEC-018) and **REQ-103 added** (page browser compatibility); the settle-up display is deferred to TASK-006.
+> Sprint-3 changes (carried): **REQ-007 added** (feature `ui` — the first page; advisor ticket #4 / DEC-018) and **REQ-103 added** (page browser compatibility); the settle-up display was deferred to TASK-006 *(resolved in sprint 6)*.
 > **Sprint-4 changes:** **REQ-008 added** (feature `expense-split` — the per-participant split under each expense; user request / DEC-021); the money rule is shared with the balances (REQ-002 AC3). No REQ retired.
 > **Sprint-5 changes:** **REQ-003 modified** — the settle-up rule re-taken as a Gate (TASK-013, advisor ticket #1 / DEC-023): the exact minimum when ≤ 8 non-zero balances, a bounded greedy fallback beyond; the RVW-211 counterexample is now an acceptance criterion (AC4) and the fallback boundary is AC5. Status restored to `approved` (the capability and its criteria now agree). **REQ-102 modified** — its metric widened to include `GET /api/settle-up`, closing the ticket's "cost not checked" gap. No REQ retired.
+> **Sprint-6 changes:** **REQ-007 modified** — AC8 added (the **Settle-up section**: a button that reveals one line per payment from `GET /api/settle-up`), lifting the deferral now that TASK-006 shipped. **REQ-103 modified** — its Metric updated `four` → **`five`** sections (DEC-026 / DES-011). **REQ-004 unchanged** — no new criterion; TASK-007 *verifies* its reload/restart/concurrency criteria (the code has persisted since sprint 1). TASK-020 (the dev-CSP fix, RVW-1419) touches no REQ. No REQ retired.
 
 ## Functional Requirements
 
@@ -97,7 +98,7 @@ gse:
   1. Given 2 expenses added, when the page is reloaded and a second browser is opened, then both expenses and the balances are still shown.
   2. Given the server is restarted, when the app is opened again, then the data is unchanged (SQLite under `DATA_DIR`).
   3. Given two browsers submit an expense at nearly the same time, when both are accepted, then both are stored (safe append in one transaction) with no lost update; concurrent editing of the same expense is out of scope.
-- **Traces:** derives_from (TASK-007) | tested_by (TST-016, TST-017, TST-024) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-007) | tested_by (TST-016, TST-017, TST-024, TST-062) | supersedes (—) | superseded_by (—)
 
 ### REQ-005 — Manage the flat's members
 
@@ -138,7 +139,7 @@ gse:
 - **Feature:** ui
 - **Status:** approved
 - **Since:** sprint 3
-- **Changed:** sprint 3 — AC7 (the expenses list) added at PRODUCE
+- **Changed:** sprint 3 — AC7 (the expenses list) added at PRODUCE; **sprint 6** — AC8 added (the Settle-up section: a button that reveals the payments from `GET /api/settle-up`), lifting the `Deferred` note now that TASK-006 exists
 - **Type:** functional
 - **Actor:** flatmate
 - **Capability:** see the flat's data, add a member and add an expense from a web page, not through the API only
@@ -152,8 +153,9 @@ gse:
   5. Given the API refuses a form submission with a client-visible error (invalid amount, empty or over-200-character description, unknown payer, zero participants), when it is submitted, then the page shows the message the API returned (REQ-006) and does not crash. *(Transport-level failures — malformed or oversized bodies — are REQ-006's concern and are not reachable from the form.)*
   6. Given any user-supplied value (member name, expense description) or any API error message, when it is displayed, then it is rendered as text, never as HTML.
   7. Given expenses stored, when the page loads, then it lists the expenses (description, amount, payer and participants). *(AC7 added at PRODUCE 2026-12-11 — the user asked for an expenses list for the demo.)*
-- **Deferred:** the settle-up display is out of scope until TASK-006 (`GET /api/settle-up`) exists (advisor ticket #4).
-- **Traces:** derives_from (TASK-008) | tested_by (TST-033, TST-034, TST-035, TST-036, TST-037, TST-038, TST-041) | supersedes (—) | superseded_by (—)
+  8. Given the flat has non-zero balances, when the **Settle-up button** is clicked, then the page shows one line per payment from `GET /api/settle-up` — payer → payee with the amount (e.g. *Bob → Alice 20.00*) — in the endpoint's deterministic order (REQ-003, DEC-024); with nothing owed it shows an explicit empty state ("Nothing to settle up."); a second click refreshes; an API error is shown as the API's message and does not crash. *(AC8 added at sprint 6 — the user asked for a button on the page to reach the settle-up. The list reflects the balances at click time.)*
+- **Resolved deferral:** the settle-up display was previously deferred "until TASK-006 exists" (advisor ticket #4); TASK-006 shipped in v0.5.0, so AC8 now covers it.
+- **Traces:** derives_from (TASK-008, TASK-024) | tested_by (TST-033, TST-034, TST-035, TST-036, TST-037, TST-038, TST-041, TST-058, TST-059, TST-060) | supersedes (—) | superseded_by (—)
 
 ### REQ-008 — See how each expense is split among its participants
 - **Feature:** expense-split
@@ -207,12 +209,12 @@ gse:
 - **Feature:** ui
 - **Status:** approved
 - **Since:** sprint 3
-- **Changed:** —
+- **Changed:** sprint 6 — Metric updated `four` → **`five`** sections (the Settle-up section, DEC-026/DES-011)
 - **Type:** non-functional
 - **Category:** compatibility
-- **Metric:** the page renders and its **four** sections work in a current desktop browser
+- **Metric:** the page renders and its **five** sections work in a current desktop browser
 - **Target:** current stable Chromium and Firefox (the browsers used in the demo); no legacy-browser support
-- **Measurement:** the jsdom render test for the three sections plus one manual check in a browser at PREVIEW
+- **Measurement:** the jsdom render test for the sections plus one manual check in a browser at PREVIEW
 - **Priority:** Should
 - **Traces:** derives_from (TASK-008) | tested_by (TST-040) | supersedes (—) | superseded_by (—)
 

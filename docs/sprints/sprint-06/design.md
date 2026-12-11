@@ -2,13 +2,13 @@
 gse:
   type: design
   sprint: 6
-  branch: gse/sprint-05/integration
+  branch: gse/sprint-06/integration
   traces:
-    derives_from: [PLN-005]
+    derives_from: [PLN-005, PLN-006]
     implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-101, REQ-102, REQ-103]
     tested_by: [TST-053, TST-053b, TST-054, TST-055, TST-056]
-    decided_by: []
-  status: seeded
+    decided_by: [DEC-026]
+  status: approved
   carried_from: 5
   created: "2026-12-10T20:02:46Z"
   updated: "2026-12-11"
@@ -121,6 +121,24 @@ _Carried over from sprint 2._
 | Persistence | `node:sqlite` (built into Node) | no native module; ARM64-safe; satisfies REQ-004/REQ-101 | Postgres (needs a second service), `localStorage` (fails REQ-004) |
 | Money | integer cents (DEC-001) | exact sums, balances sum to 0 | floats |
 | Tests | Vitest (API with supertest, pages with jsdom) | course stack; runs in the Docker build | Jest, pytest |
+
+## Design Decisions
+
+_This sprint's DES- decisions. Earlier sprints' DES- stay in their own sprint folders._
+
+### DES-011 — The page gains a fifth section (Settle-up), and the client reads it through `api.ts`
+
+- **Sprint:** 6
+- **Traces:** derives_from: [REQ-007, DES-010, DEC-024, DEC-022] · implements: [REQ-007] · decided_by: [DEC-026]
+- **Context:** REQ-007 AC8 (the Settle-up button + list). The settle-up **engine** exists (DES-010, `GET /api/settle-up`); this decides how the page **consumes** it. DEC-022 fixed the page at four sections (Members, Add expense, Expenses, Balances).
+- **Component:** the page's **fifth section**, "Settle-up", below Balances. It fetches on a **button click** (the user's choice) via a new client call `src/api.ts::settleUp(): Promise<Payment[]>` (a typed `{from_member_id, to_member_id, amount_cents}`), then renders **one line per payment** — the `member_id`s resolved to names from the members the page already loads — **in the order the endpoint returns** (DEC-024).
+- **States:** not-yet-clicked (button only); shown, non-empty (the payment list); shown, empty ("Nothing to settle up."); error (the API's message, no crash — the REQ-006 pattern the page already uses).
+- **Security (design pass):** the section renders **member names** (user-supplied) and amounts from `GET /api/settle-up` — React escapes text by default, so the list is rendered as text (**REQ-007 AC6**), no `dangerouslySetInnerHTML`; no new input path (the button sends no data); the endpoint is a read of server-derived balances. No new threat surface.
+- **Deliberate limitation:** the list reflects the balances **at click time**; adding an expense afterwards requires a second click (the button refreshes). This is the trade-off of a click-to-fetch button over an always-on section.
+- **Reversibility:** Low cost — a UI section and one client function; no API/schema change (the endpoint is unchanged).
+- **Review trigger:** if the page grows a router or a second settle-up view.
+- **Status:** accepted
+- **Note:** this makes the page **five** sections — amending DEC-022's "four" (DEC-026).
 
 ## Open Questions
 
