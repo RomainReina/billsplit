@@ -98,7 +98,7 @@ gse:
   1. Given 2 expenses added, when the page is reloaded and a second browser is opened, then both expenses and the balances are still shown.
   2. Given the server is restarted, when the app is opened again, then the data is unchanged (SQLite under `DATA_DIR`).
   3. Given two browsers submit an expense at nearly the same time, when both are accepted, then both are stored (safe append in one transaction) with no lost update; concurrent editing of the same expense is out of scope.
-- **Traces:** derives_from (TASK-007) | tested_by (TST-016, TST-017, TST-024) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-007) | tested_by (TST-016, TST-017, TST-024, TST-062) | supersedes (—) | superseded_by (—)
 
 ### REQ-005 — Manage the flat's members
 
@@ -155,7 +155,7 @@ gse:
   7. Given expenses stored, when the page loads, then it lists the expenses (description, amount, payer and participants). *(AC7 added at PRODUCE 2026-12-11 — the user asked for an expenses list for the demo.)*
   8. Given the flat has non-zero balances, when the **Settle-up button** is clicked, then the page shows one line per payment from `GET /api/settle-up` — payer → payee with the amount (e.g. *Bob → Alice 20.00*) — in the endpoint's deterministic order (REQ-003, DEC-024); with nothing owed it shows an explicit empty state ("Nothing to settle up."); a second click refreshes; an API error is shown as the API's message and does not crash. *(AC8 added at sprint 6 — the user asked for a button on the page to reach the settle-up. The list reflects the balances at click time.)*
 - **Resolved deferral:** the settle-up display was previously deferred "until TASK-006 exists" (advisor ticket #4); TASK-006 shipped in v0.5.0, so AC8 now covers it.
-- **Traces:** derives_from (TASK-008, TASK-024) | tested_by (TST-033, TST-034, TST-035, TST-036, TST-037, TST-038, TST-041 + the sprint-6 jsdom test) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-008, TASK-024) | tested_by (TST-033, TST-034, TST-035, TST-036, TST-037, TST-038, TST-041, TST-058, TST-059, TST-060) | supersedes (—) | superseded_by (—)
 
 ### REQ-008 — See how each expense is split among its participants
 - **Feature:** expense-split
