@@ -254,3 +254,29 @@ items:
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
+
+  - id: TASK-026
+    title: "Write the final demo slides (docs/demo/slides.md)"
+    description: "Final 7-minute demo deck, one slide per part separated by `---`: (1) Intro — domain/user/goals; (2) Delivered — three tables (features, qualities, artefacts with paths); (3) Numbers — LOC (git ls-files + wc -l) and the test-coverage table (vitest v8); (4) GSE-One — empty Strengths/Weaknesses lists for the presenter; plus an Appendix slide with the commands run and their raw output. No number is invented."
+    artefact_type: doc
+    sprint: 9
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-009]
+      derives_from: []
+    acceptance_criteria: "docs/demo/slides.md is a Markdown deck, one slide per part separated by a `---` line, covering the four parts + the Appendix; every figure is counted (git ls-files + wc -l) or produced by the coverage tool — none invented; the Strengths/Weaknesses lists are left empty."
+    status: done
+    requires_review: false
+    delivered_at: null
+    completed_at: "2026-12-11T14:16:00Z"
+    origin: ad-hoc
+    origin_ref: null
+    git:
+      branch: gse/sprint-09/task/demo-slides
+      branch_status: active
+      worktree: .worktrees/sprint-09-task-demo-slides
+      worktree_status: active
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null

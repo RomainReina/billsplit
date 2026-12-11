@@ -8,15 +8,19 @@ mode: full
 status: active
 goal: "Sprint 9 — the final demo deliverable: the 7-minute presentation slides (docs/demo/slides.md), traced to REQ-009."
 
-tasks: []
+tasks:
+  - id: TASK-026
+    order: 1
+    complexity: 1
+    branch: gse/sprint-09/task/demo-slides
   # The sprint's work is the ad-hoc doc task created by /gse:task (TASK-026).
-  # Added to this list at task creation; budget.total is the configured sprint
-  # allowance (config.yaml complexity.budget_per_sprint: 3), not a pre-selected set.
+  # budget.total is the configured sprint allowance (config.yaml
+  # complexity.budget_per_sprint: 3), not a pre-selected set.
 
 budget:
   total: 3
-  consumed: 0
-  remaining: 3
+  consumed: 1
+  remaining: 2
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
