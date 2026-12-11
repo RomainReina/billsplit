@@ -2288,8 +2288,8 @@ activity_history:                      # list of { activity, completed_at, sprin
     notes: "Sprint 4 integration. Axe 1: TASK-023 (src/api.ts client tests + the sprint-4 review LOWs, 2 pts, could) added to the pool. Axe 2: no-op BY DESIGN — the compound route was local export only, so no draft file exists and nothing was submitted upstream. Axe 3: nothing persisted (the LEARN proposal is unanswered)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 4 promotion, 2026-12-11) per the rule.
-task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: delivered, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open, TASK-022: planned}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 4): TASK-022 -> planned. TASK-001..005 + TASK-008 archived in backlog-archive.yaml.
+sessions_without_progress: 0           # /gse:go 2026-12-11: TASK-022 progressed planned -> delivered (and was archived) -> reset to 0 per the rule.
+task_status_snapshot: {TASK-006: open, TASK-007: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open, TASK-023: open}   # Refreshed at /gse:go 2026-12-11 (sprint 4 close): TASK-001..005, 008, 022 archived in backlog-archive.yaml; TASK-023 added at /gse:integrate.
 
 # Review findings counter (used by hooks)
 review_findings_open: 0                # sprint-4 TASK-022: the HIGH (RVW-1501) + all 11 MEDIUM (RVW-1502..1512) fixed at /gse:fix. LOW (RVW-1513..1524) tracked but not counted. 16 sprint-3 MEDIUMs remain carried on TASK-021 (not this sprint's counter).
