@@ -21,7 +21,7 @@ items:
       derives_from:
       - INT-001
     acceptance_criteria: The README shows the pitch, how to run the app, the live address and the known limits; a 5-7 min demo script lists the steps to show.
-    status: planned
+    status: review
     requires_review: false
     delivered_at: null
     completed_at: null
@@ -29,12 +29,19 @@ items:
     origin_ref: docs/plan.md#T9
     git:
       branch: gse/sprint-07/docs/readme-demo
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
+    test_evidence:
+      status: pass
+      timestamp: "2026-12-11T16:05:00Z"
+      pass_rate: 100
+      code_coverage: 98.0
+      summary: "86/86 tests pass; the README + demo script covered by TST-063 (policy, 2 tests). The live address (REQ-009 AC3) answered 200 at the deploy."
+
   - id: TASK-010
     title: Remove the starter items entity and /api/items routes
     description: Delete items table + listItems/addItem + the example SPA screen; align code with the design data model (RVW-231/308).
