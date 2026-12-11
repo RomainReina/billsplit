@@ -369,7 +369,7 @@ items:
       implements: [REQ-101]
       derives_from: [REQ-101]
     acceptance_criteria: "The app answers HTTP 200 at a public URL; GET /api/settle-up and the page work there; the deploy is recorded (server, app URL) so it can be re-run."
-    status: planned
+    status: review
     requires_review: false
     delivered_at: null
     completed_at: null
@@ -377,9 +377,16 @@ items:
     origin_ref: https://github.com/RomainReina/billsplit/issues/5
     git:
       branch: gse/sprint-07/config/deploy
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: 5
+    test_evidence:
+      status: pass
+      timestamp: "2026-12-11T15:55:00Z"
+      pass_rate: 100
+      code_coverage: 0
+      summary: "Deployed to https://miniproject-v05.gse.streamtex.org — Coolify build healthy, / HTTP 200, /api/health ok, /api/settle-up live. REQ-101 verified by the deploy (not a unit). /data persisted via tutor data."
+

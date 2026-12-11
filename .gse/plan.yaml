@@ -20,8 +20,8 @@ tasks:
 
 budget:
   total: 3
-  consumed: 0
-  remaining: 3
+  consumed: 2
+  remaining: 1
 
 workflow:
   expected: [collect, assess, plan, reqs, design, tests, produce, review, deliver]
