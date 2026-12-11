@@ -11,7 +11,7 @@ const dataDir = process.env.DATA_DIR ?? "./data";
 const dbFile = process.env.DB_FILE ?? "app.db";
 const production = process.env.NODE_ENV === "production";
 
-const app = createApp(openDb(dataDir, dbFile));
+const app = createApp(openDb(dataDir, dbFile), { dev: !production });
 
 if (production) {
   const client = resolve("dist/client");
