@@ -13,17 +13,17 @@ pause_checkpoint: ""                    # filename of the active checkpoint (cle
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 5.5                            # /gse:review on TASK-008 (sprint 3). DOWN from 7.1 — one CRITICAL + three HIGH findings, all verification/process rather than fabrication.
+  score: 5.8                            # /gse:review on TASK-022 (sprint 4). Slightly UP from 5.5 — 0 CRITICAL, 1 HIGH (a verification-strength gap, not fabrication).
   dimensions:
-    requirements_coverage: 6.3           # 5 of 8 active REQs have delivered, tested code; REQ-007/REQ-103 now have tests (TST-033..041) but their reqs.md back-links are not yet wired (RVW-1406)
-    test_pass_rate: 10                   # 58/58 on gse/sprint-03/feat/ui (11 files)
-    design_debt: 7.5                     # design drift found: DES-006/DEC-019 still say three sections while the page builds four (RVW-1405)
-    review_findings: 0                   # 10 - (1 CRITICAL x1.5 + 3 HIGH x1.5 + 17 MEDIUM x0.8) = clamped to 0 — an unusually dense first review for one task
-    complexity_budget: 0                 # sprint 3 consumed 2/2 by construction
-    traceability: 6                      # TASK-008->REQ-007/103 wired; REQ-007/REQ-103 tested_by + matrix still empty; test-strategy header stale
-    git_hygiene: 8                       # feature branch clean; branch-only deviation from git.strategy: worktree (RVW-1404); untracked docs + coverage-verify/
-    ai_integrity: 6.5                    # RVW-1401 CRITICAL (a test asserting the opposite of its AC, self-certified as covered); RVW-1402/1403 verification/process HIGHs
-  last_computed: "2026-12-11T08:50:00Z"
+    requirements_coverage: 7            # REQ-008 now has delivered, tested code (TST-042..048); REQ-003 (settle-up) still has none
+    test_pass_rate: 10                  # 67/67 on gse/sprint-04/feat/expense-split (14 files)
+    design_debt: 7.5                     # the "three sections" drift persists (RVW-1510); the Expenses contract is stale (RVW-1506)
+    review_findings: 0                   # 10 - (1 HIGH x1.5 + 11 MEDIUM x0.8) = clamped to 0
+    complexity_budget: 0                 # sprint 4 consumed 2/2
+    traceability: 6                      # RVW-1504 (REQ-008 tested_by empty); REQ-102 half-traced (RVW-1516)
+    git_hygiene: 8                       # feature branch clean; branch-only deviation again (DEC-020)
+    ai_integrity: 8                      # 0 CRITICAL; 1 HIGH (TST-047 evadable); figures reproducible (a turnaround vs sprint 3's RVW-1403)
+  last_computed: "2026-12-11T10:15:00Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -2169,8 +2169,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 4
     summarized: false
 
-last_activity: "/gse:produce"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T10:10:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:review"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T10:15:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2205,13 +2205,17 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T10:10:00Z"
     sprint: 4
     notes: "TASK-022 produced on gse/sprint-04/feat/expense-split: splitExpense() in server/balances.ts (reuses splitEqually — one money rule); GET /api/expenses gains shares[] (DES-009/DEC-021); src/App.tsx lists each participant with their share. 67/67 tests (14 files), typecheck 0, coverage 63.2%. Budget 2/2. TASK-022 -> review. Scope Reconciliation skipped (no activity_start_sha — the branch-only deviation, DEC-020)."
+  - activity: review
+    completed_at: "2026-12-11T10:15:00Z"
+    sprint: 4
+    notes: "7 perspectives + devil's advocate (isolated). 24 findings: 0 CRITICAL, 1 HIGH (RVW-1501 — TST-047 is a name-grep that a real duplicate evades), 11 MEDIUM, 12 LOW. Core design faithfully implemented; regression CLEAN (59 -> 67); figures reproducible (the sprint-3 wrong-figure mode absent). TASK-022 -> fixing. Health 5.5 -> 5.8."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 4 promotion, 2026-12-11) per the rule.
 task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: delivered, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open, TASK-022: planned}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 4): TASK-022 -> planned. TASK-001..005 + TASK-008 archived in backlog-archive.yaml.
 
 # Review findings counter (used by hooks)
-review_findings_open: 16               # sprint-3 TASK-008: CRITICAL (RVW-1401) + 3 HIGH (RVW-1402..1404) fixed at /gse:fix; RVW-1406 (traceability) fixed when wiring DELIVER; 16 MEDIUM (RVW-1405, 1407..1421) remain open (carried). LOW (RVW-1422..1437) tracked but not counted.
+review_findings_open: 12               # sprint-4 TASK-022 review: 1 HIGH (RVW-1501, TST-047 is evadable) + 11 MEDIUM unresolved. LOW (RVW-1513..1524) tracked but not counted. Decremented by /gse:fix.
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
