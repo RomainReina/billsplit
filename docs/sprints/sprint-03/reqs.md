@@ -133,7 +133,7 @@ gse:
 - **Feature:** ui
 - **Status:** approved
 - **Since:** sprint 3
-- **Changed:** —
+- **Changed:** sprint 3 — AC7 (the expenses list) added at PRODUCE
 - **Type:** functional
 - **Actor:** flatmate
 - **Capability:** see the flat's data, add a member and add an expense from a web page, not through the API only
@@ -146,8 +146,9 @@ gse:
   4. Given expenses stored, when the balances are shown, then each member's net balance is displayed and their sum is 0.00 (REQ-002); with no expenses every balance is 0.00.
   5. Given the API refuses a form submission with a client-visible error (invalid amount, empty or over-200-character description, unknown payer, zero participants), when it is submitted, then the page shows the message the API returned (REQ-006) and does not crash. *(Transport-level failures — malformed or oversized bodies — are REQ-006's concern and are not reachable from the form.)*
   6. Given any user-supplied value (member name, expense description) or any API error message, when it is displayed, then it is rendered as text, never as HTML.
+  7. Given expenses stored, when the page loads, then it lists the expenses (description, amount, payer and participants). *(AC7 added at PRODUCE 2026-12-11 — the user asked for an expenses list for the demo.)*
 - **Deferred:** the settle-up display is out of scope until TASK-006 (`GET /api/settle-up`) exists (advisor ticket #4).
-- **Traces:** derives_from (TASK-008) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-008) | tested_by (TST-033, TST-034, TST-035, TST-036, TST-037, TST-038, TST-041) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -190,7 +191,7 @@ gse:
 - **Target:** current stable Chromium and Firefox (the browsers used in the demo); no legacy-browser support
 - **Measurement:** the jsdom render test for the three sections plus one manual check in a browser at PREVIEW
 - **Priority:** Should
-- **Traces:** derives_from (TASK-008) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-008) | tested_by (TST-040) | supersedes (—) | superseded_by (—)
 
 ## Retired Requirements
 
@@ -206,10 +207,10 @@ _None yet._
 | REQ-004 | persistence | sprint 1 | DES-002 | TST-016, 017, 024 | approved | — |
 | REQ-005 | members     | sprint 1 | DES-003 | TST-010, 011, 012, 013 | approved | — |
 | REQ-006 | api-errors  | sprint 2 | DES-003, DES-004 | TST-026, 027, 028, 029, 030, 031 | approved | — |
-| REQ-007 | ui          | sprint 3 | —                | —                                | approved | — |
+| REQ-007 | ui          | sprint 3 | DES-006, DES-007, DES-008 | TST-033..038, 041 | approved | — |
 | REQ-101 | deployment  | sprint 1 | DES-002 | TST-018 | approved | — |
 | REQ-102 | balances    | sprint 1 | DES-001 | TST-023 | approved | — |
-| REQ-103 | ui          | sprint 3 | —       | —       | approved | — |
+| REQ-103 | ui          | sprint 3 | DES-006 | TST-040 | approved | — |
 
 ## Quality Coverage Matrix
 

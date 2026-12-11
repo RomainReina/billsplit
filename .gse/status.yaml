@@ -13,17 +13,17 @@ pause_checkpoint: ""                    # filename of the active checkpoint (cle
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 7.1                            # DELIVERY SNAPSHOT (sprint 2, v0.2.0). DOWN from 8.3 — read the basis below before treating it as a regression.
+  score: 5.5                            # /gse:review on TASK-008 (sprint 3). DOWN from 7.1 — one CRITICAL + three HIGH findings, all verification/process rather than fabrication.
   dimensions:
-    requirements_coverage: 6.3           # 5 of 8 active REQs have delivered, tested code (REQ-003/004/101 do not). Basis: active REQs in the latest reqs.md with a delivered TASK and an implemented test.
-    test_pass_rate: 10                   # 51/51 on main at v0.2.0 (11 files)
-    design_debt: 7.5                     # 10 - (1 MED x1.0 + 3 LOW x0.5) — open architect-perspective findings (RVW-961 declined under DEC-016, RVW-963/964/966 carried)
-    review_findings: 6.1                 # 10 - (0 HIGH x1.5 + 0 MED x0.8 + 13 LOW x0.3). Every HIGH and MEDIUM is closed; the 13 LOWs are the TASK-005 set (TASK-004's LOW set is not per-finding tracked in review.md — Moderate confidence, the true count may be higher)
-    complexity_budget: 0                 # literal formula: remaining 0 / total 4 x 10. NOTE: this is 0 at EVERY sprint close by construction, so it always triggers "budget nearly exhausted" at delivery. Flagged, not fudged — a candidate metric-design issue for COMPOUND Axe 2
-    traceability: 8                      # both delivered TASKs fully traced REQ->design->code->test; TASK-001..003's traces.implements were never wired (a sprint-1 gap) and several pool tasks have partial traces
-    git_hygiene: 10                      # 1 branch (main), 0 stale, 0 uncommitted, 0 conflicts, main clean + tagged v0.2.0, 0 unreviewed
-    ai_integrity: 8.5                    # 0.4x7.0 (9 [AI-INTEGRITY] findings across 2 DA passes, all dispositioned — the volume is itself the signal) + 0.3x9.0 (no hallucination findings; the audit tool's 6 false positives are tool defects) + 0.3x10 (consecutive_acceptances 1, healthy band)
-  last_computed: "2026-12-10T19:46:05Z"
+    requirements_coverage: 6.3           # 5 of 8 active REQs have delivered, tested code; REQ-007/REQ-103 now have tests (TST-033..041) but their reqs.md back-links are not yet wired (RVW-1406)
+    test_pass_rate: 10                   # 58/58 on gse/sprint-03/feat/ui (11 files)
+    design_debt: 7.5                     # design drift found: DES-006/DEC-019 still say three sections while the page builds four (RVW-1405)
+    review_findings: 0                   # 10 - (1 CRITICAL x1.5 + 3 HIGH x1.5 + 17 MEDIUM x0.8) = clamped to 0 — an unusually dense first review for one task
+    complexity_budget: 0                 # sprint 3 consumed 2/2 by construction
+    traceability: 6                      # TASK-008->REQ-007/103 wired; REQ-007/REQ-103 tested_by + matrix still empty; test-strategy header stale
+    git_hygiene: 8                       # feature branch clean; branch-only deviation from git.strategy: worktree (RVW-1404); untracked docs + coverage-verify/
+    ai_integrity: 6.5                    # RVW-1401 CRITICAL (a test asserting the opposite of its AC, self-certified as covered); RVW-1402/1403 verification/process HIGHs
+  last_computed: "2026-12-11T08:50:00Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -1884,8 +1884,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 3
     summarized: false
 
-last_activity: "/gse:tests"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T08:40:33Z"            # ISO 8601 timestamp
+last_activity: "/gse:produce"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:44:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1920,13 +1920,17 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T08:40:33Z"
     sprint: 3
     notes: "strategy carried (web: 50/30/15/5, coverage 60%, Vitest); TST-033..TST-040 added (8): TST-033..038 jsdom unit tests for REQ-007's 6 ACs, TST-039 a policy test for the DES-007 api.ts boundary, TST-040 the REQ-103 manual e2e browser check. No STRATEGY/TST-SPEC review trigger fired. test-strategy approved."
+  - activity: produce
+    completed_at: "2026-12-11T08:44:00Z"
+    sprint: 3
+    notes: "TASK-008 produced (branch-only on gse/sprint-03/feat/ui — deviation from git.strategy: worktree, recorded as DEC-020). src/api.ts gained members/expenses/balances functions + error surfacing (DES-007); src/App.tsx is the real page (fetch + re-read after a mutation DES-008; add member; add expense with payer + participants; live balances; output-encoded). TEST-AFTER, not atdd (RVW-1402): the acceptance test and the code were committed together, with no red-first run. Evidence on the frozen review SHA: 59/59 tests (11 files); src coverage 62.85% stmts (App.tsx 92.95%, api.ts 0% — mocked, RVW-1407). Sprint budget 2/2. TASK-008: review -> fixing -> done. Scope Reconciliation run at /gse:fix (baseline 0e2ee15; no out-of-plan code deltas; AC7 amended into REQ-007)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 3 promotion, 2026-12-11) per the rule; the MOOT sprint-2 value (3) is superseded.
 task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: planned, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 3): TASK-008 -> planned. TASK-001..005 archived in .gse/backlog-archive.yaml, kept here as delivered for continuity.
 
 # Review findings counter (used by hooks)
-review_findings_open: 0                # ALL TASK-005 HIGH/MEDIUM resolved at the /gse:fix pass (RVW-941 fixed; RVW-961 dispositioned by decline under DEC-016) — 13 findings closed. The LOW set (RVW-902/904/905/921/944/945/946/963/964/966/983/984/985) stays open as known limits in the release notes and is not counted here. RVW-1005 flagged that this counter read 0 while a HIGH was open — the push hook reads it
+review_findings_open: 16               # sprint-3 TASK-008: CRITICAL (RVW-1401) + 3 HIGH (RVW-1402..1404) fixed at /gse:fix; RVW-1406 (traceability) fixed when wiring DELIVER; 16 MEDIUM (RVW-1405, 1407..1421) remain open (carried). LOW (RVW-1422..1437) tracked but not counted.
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
