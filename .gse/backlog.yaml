@@ -417,38 +417,6 @@ items:
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
-  - id: TASK-022
-    title: "Show each expense's participants and their shares on the page"
-    description: "Sprint-4 user request. Each expense on the page lists its participants with each one's share, computed SERVER-SIDE (one source of truth, beside balances.ts — equal split, integer cents, largest remainder, ties by member join order). Extends TASK-008's page. New requirement REQ-008, written at sprint-4 REQS."
-    artefact_type: code
-    sprint: 4
-    priority: must
-    complexity: 2
-    traces:
-      implements:
-      - REQ-008
-      derives_from: [TASK-008, REQ-007, DEC-019]
-    acceptance_criteria: "Each expense lists its participants with each one's share (largest remainder, ties by join order); the shares sum exactly to the amount; a jsdom test proves it."
-    status: delivered
-    requires_review: true
-    delivered_at: "2026-12-11T10:25:00Z"
-    completed_at: "2026-12-11T10:20:00Z"
-    origin: user
-    origin_ref: "sprint-4 planning (2026-12-11)"
-    git:
-      branch: gse/sprint-04/feat/expense-split
-      branch_status: deleted
-      worktree: null
-      worktree_status: null
-      last_commit: null
-      uncommitted_changes: 0
-    test_evidence:
-      status: pass
-      timestamp: "2026-12-11T10:10:00Z"
-      pass_rate: 100
-      code_coverage: 63.2
-      summary: "67/67 tests pass (14 files); typecheck clean; src coverage 63.2% (min 60%). TST-042..TST-048."
-    github_issue: null
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title

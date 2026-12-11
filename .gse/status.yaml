@@ -2168,6 +2168,71 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T09:50:00Z"
     sprint: 4
     summarized: false
+  # --- SPRINT 4 CONDENSATION (COMPOUND Step 2.7) — the sprint-4 raw entries condensed into 8 per-axis summaries; raw entries retained un-flagged ---
+  - axis: pedagogy
+    sprint: 4
+    summarized: true
+    timestamp: "2026-12-11T10:25:00Z"
+    summary_text: "Disabled by user choice throughout — every pedagogy reading is `decision: disabled`; no preamble evaluated. COMPOUND Axe 3's LEARN proposal ('a test that cannot fail') offered, unanswered."
+    key_observations: ["all sprint-4 pedagogy entries — disabled"]
+    severity_trend: stable
+    count_raw_entries: 4
+  - axis: profile_calibration
+    sprint: 4
+    summarized: true
+    timestamp: "2026-12-11T10:25:00Z"
+    summary_text: "No drift — profile_drift_signals empty; the deliberate scope reshaping (S4 = the split, S5 = settle-up) and the fix-scope choice (HIGH + all MEDIUM) match the collaborative/intermediate profile."
+    key_observations: ["collect/assess closes — skip", "the user's deliberate dispositions"]
+    severity_trend: stable
+    count_raw_entries: 4
+  - axis: sprint_velocity
+    sprint: 4
+    summarized: true
+    timestamp: "2026-12-11T10:25:00Z"
+    summary_text: "Sprint 4 was 1 pt planned, re-sized to 2 at DESIGN (the third sprint running with a mid-sprint re-size — the coach's estimate-class caveat). Budget 2/2; the sprint is the second below the 3-pt policy. Debt inflow again exceeded delivery (this sprint added 0 tasks, but the sprint-3 MEDIUM set is TASK-021)."
+    key_observations: ["collect close — advise: TASK-022's 1 pt is the least-reliable estimate class", "DESIGN re-size 1 -> 2"]
+    severity_trend: stable
+    count_raw_entries: 6
+  - axis: workflow_health
+    sprint: 4
+    summarized: true
+    timestamp: "2026-12-11T10:25:00Z"
+    summary_text: "Canonical opening (collect → assess → plan → reqs → design → [preview skipped by user] → tests → produce → review → fix → deliver). The recurring RECORD-COMPLETION class appeared again (plan.yaml's workflow initially omitted review/fix; repaired in-activity) and the coach Step-5 observations were again absent for design/preview/tests/produce/review/fix/deliver — the sprint-3 condensation had flagged both. Persistence (a card must-goal) remains outside any committed sprint (the assess-close advise)."
+    key_observations: ["assess close — advise: persistence parked in an 'optional' sprint", "promotion close — advise: the record-completion defect class"]
+    severity_trend: stable
+    count_raw_entries: 6
+  - axis: quality_trends
+    sprint: 4
+    summarized: true
+    timestamp: "2026-12-11T10:25:00Z"
+    summary_text: "FIRST IMPROVEMENT in 4 sprints: findings density fell 18.5 → ~12.0 per point (24 findings on 2 pts). The failure CLASS held — the HIGH was again a self-certification defect (TST-047, a guard that cannot fail) — but unlike sprint 3 the headline figures were REPRODUCIBLE (RVW-1403's mode absent) and the review's correction was clean. The 3-archive threshold is met, so the calibration-falsifiability review could now run (it found the P16 thresholds have never fired)."
+    key_observations: ["promotion close — advise: recompute sprint-3's 33 -> 37 (done)", "review close — 1 HIGH (TST-047); 24 findings"]
+    severity_trend: improving
+    count_raw_entries: 6
+  - axis: engagement_pattern
+    sprint: 4
+    summarized: true
+    timestamp: "2026-12-11T10:25:00Z"
+    summary_text: "Carried HIGH, still unresolved — the P16 counters have not written in a third sprint (counters_last_write frozen at 2026-12-10T14:15:36Z), so no acceptance-streak measurement is trustworthy. Independently, the dispositions were deliberate (settle-up scoped to S5; the fix scope chosen by the user)."
+    key_observations: ["counters still frozen", "the user's deliberate dispositions"]
+    severity_trend: stable
+    count_raw_entries: 4
+  - axis: process_deviation
+    sprint: 4
+    summarized: true
+    timestamp: "2026-12-11T10:25:00Z"
+    summary_text: "Two sanctioned skips with real consequences: PREVIEW skipped by user choice (REQ-103's declared manual browser check dropped — RVW-1523) and Scope Reconciliation skipped again (branch-only, DEC-020, so activity_start_sha unset). No DEC-typed USER deviation. The recurring resolves_in/TESTS workaround stays carried."
+    key_observations: ["preview skipped (user)", "Scope Reconciliation skipped (DEC-020)"]
+    severity_trend: stable
+    count_raw_entries: 4
+  - axis: sustainability
+    sprint: 4
+    summarized: true
+    timestamp: "2026-12-11T10:25:00Z"
+    summary_text: "No cadence drift — sprint 4 ran ~2h across the opening → delivery (collect 09:45 → deliver 10:25 + the long plan-mode discussion before), consistent with the ~1 pt ≈ 1h anchor once the family of activities is counted. No absence signal (sessions_without_progress 0). The sprint-2 outlier remains resolved."
+    key_observations: ["sprint-4 span ~2h; 2 pts"]
+    severity_trend: stable
+    count_raw_entries: 4
 
 last_activity: "/gse:deliver"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T10:25:00Z"            # ISO 8601 timestamp
