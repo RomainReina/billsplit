@@ -189,3 +189,39 @@ items:
     code_coverage: null
     summary: 34/34 tests pass (8 files) — the TASK-005 fix pass (RVW-941/901/962/1004a) after the merge; 29/29 at the canonical produce-time run, +5 new assertions. TST-023 perf 5x green; red evidenced at VALUE level and by break-and-run, not by an absent symbol
   github_issue: null
+- id: TASK-008
+  title: 'UI (first BillSplit page): members, add expense, balances'
+  description: 'React pages calling the server only through src/api.ts. Scope shaped by advisor ticket #4 plus the sprint-3 REQS: the member list with an add-member form, the add-expense form, the expenses list and the balances, on the endpoints that already exist. The settle-up screen is DEFERRED until TASK-006 (GET /api/settle-up) is built.'
+  artefact_type: code
+  sprint: 3
+  priority: must
+  complexity: 2
+  traces:
+    implements:
+    - REQ-007
+    - REQ-103
+    derives_from:
+    - INT-001
+  acceptance_criteria: 'The page lists and adds members, adds an expense through the form, shows the expenses list, and shows the balances list; jsdom tests prove it. (The settle-up display is deferred to when TASK-006 exists — advisor ticket #4.)'
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-11T08:55:00Z'
+  completed_at: '2026-12-11T08:52:00Z'
+  origin: plan
+  origin_ref: docs/plan.md#T8
+  note: 'Sprint-3 scope narrowed to this task only (user choice). Advisor ticket #4 accepted into sprint 3. Delivered in v0.3.0.'
+  git:
+    branch: gse/sprint-03/feat/ui
+    branch_status: deleted
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-03/test-reports/campaign-uii.md
+    timestamp: '2026-12-11T08:52:00Z'
+    pass_rate: 100
+    code_coverage: 62.85
+    summary: 59/59 tests pass (11 files); typecheck clean; src coverage 62.85% (min 60%). TST-033..041. Corrected at /gse:fix (RVW-1403 — the earlier 57/57 · 97.94% figure predated TST-041).
+  github_issue: 4
