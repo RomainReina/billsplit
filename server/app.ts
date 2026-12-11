@@ -3,6 +3,7 @@ import express from "express";
 import type { NextFunction, Request, Response } from "express";
 import type { DatabaseSync } from "node:sqlite";
 import { computeBalances, splitExpense, type Share } from "./balances.js";
+import { settleUp } from "./settle-up.js";
 import {
   addExpense,
   addItem,
@@ -178,6 +179,13 @@ export function createApp(db: DatabaseSync) {
   // to exactly 0 for a valid ledger — every referenced member exists (RVW-1004; see server/balances.ts).
   app.get("/api/balances", (_req, res) => {
     res.json(computeBalances(listMembers(db), listExpenses(db)));
+  });
+
+  // Settle-up API (DES-010 / DEC-023 / DEC-024, REQ-003): the transfers that clear the balances —
+  // the exact minimum when <= 8 non-zero balances, a bounded greedy fallback beyond. Deterministic
+  // order (from_member_id, to_member_id). An unexpected throw reaches the shared handler -> 500.
+  app.get("/api/settle-up", (_req, res) => {
+    res.json(settleUp(computeBalances(listMembers(db), listExpenses(db))));
   });
 
   app.post("/api/expenses", (req, res) => {
