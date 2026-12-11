@@ -2043,9 +2043,134 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T09:45:00Z"
     sprint: 4
     summarized: false
+  # --- /gse:assess closure (sprint 4) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:assess"
+    decision: disabled
+    observation: "Axis disabled by user choice; no preamble evaluated."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-11T09:47:00Z"
+    closed_at: "2026-12-11T09:47:00Z"
+    sprint: 4
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No new divergence — ASSESS produced no user Gate; the sprint-4 reshape is a deliberate scope choice."
+    evidence: "profile_drift_signals: {} (empty)"
+    severity: low
+    timestamp: "2026-12-11T09:47:00Z"
+    closed_at: "2026-12-11T09:47:00Z"
+    sprint: 4
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No new sizing signal — ASSESS created 0 tasks; the sizing advise is already recorded at the collect close."
+    evidence: "0 tasks created; collect-close advise @09:45:00Z"
+    severity: low
+    timestamp: "2026-12-11T09:47:00Z"
+    closed_at: "2026-12-11T09:47:00Z"
+    sprint: 4
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:assess"
+    decision: advise
+    observation: "The gap map exposes a coverage/plan mismatch the reshaped docs/plan.md still carries: Persistence — card requirement R4 (REQ-004/REQ-101), still 'partial' — is committed only to Sprint 6, which the plan marks '(optional)', while S4 holds a single user-origin item. The same must-goal has now been screened partial for two sprints while outside any committed sprint. 'deploy' also has no home."
+    evidence: "assess sprint-4: 2 partial (persistence R4, deploy); docs/plan.md 'Sprint 6 ... (optional, ≤6 pts)'; TASK-007 {must, REQ-004/101, sprint null, open}"
+    recommended_action: "Either commit TASK-007 to a non-optional sprint or drop the 'optional' label from the sprint carrying R4; give 'deploy' a recorded home."
+    severity: medium
+    timestamp: "2026-12-11T09:47:00Z"
+    closed_at: "2026-12-11T09:47:00Z"
+    sprint: 4
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No new measurement — the cross-sprint trend was advised at the pause close and condensed."
+    evidence: "review archives: sprint-01/02/03; test_pass_rate 10 (59/59); health 5.5"
+    severity: low
+    timestamp: "2026-12-11T09:47:00Z"
+    closed_at: "2026-12-11T09:47:00Z"
+    sprint: 4
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "Carried, not re-advised — the counter-integrity failure is already HIGH and pending; the counter has not moved."
+    evidence: "counters_last_write 2026-12-10T14:15:36.336045Z; consecutive_acceptances 1 (inferred)"
+    severity: high
+    timestamp: "2026-12-11T09:47:00Z"
+    closed_at: "2026-12-11T09:47:00Z"
+    sprint: 4
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No new DEC-typed deviation — canonical collect → assess; carried items not re-raised."
+    evidence: "decisions.md methodology-deviation [DEC-007, DEC-013, DEC-017, DEC-020]; workflow.skipped []"
+    severity: low
+    timestamp: "2026-12-11T09:47:00Z"
+    closed_at: "2026-12-11T09:47:00Z"
+    sprint: 4
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No cadence signal — two closes in, sprint 4 not yet opened; the sprint-2 session-length signal was RESOLVED at the pause close."
+    evidence: "closes 09:45:00Z -> 09:47:00Z; sprint-3 sustainability improving"
+    severity: low
+    timestamp: "2026-12-11T09:47:00Z"
+    closed_at: "2026-12-11T09:47:00Z"
+    sprint: 4
+    summarized: false
+  # --- sprint promotion (/gse:plan --strategic, sprint 4) — coach invocation ---
+  - axis: quality_trends
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: advise
+    observation: "The first genuine cross-sprint quality reading is due here (3 archives) and it reads DEGRADING — but its substrate was inconsistent. The sprint-3 plan-summary reported 33 findings (~16.5/pt) while the review archive it summarizes totals 37 (1 CRITICAL + 3 HIGH + 17 MEDIUM + 16 LOW ≈ 18.5/pt): 33 = MEDIUM+LOW only, so the archive omitted the CRITICAL and all three HIGH — the severities that define the sprint — making the two canonical archives non-comparable and flipping the reading from 'still rising' to 'flat'."
+    evidence: "review.md sprint-3: CRITICAL 1 / HIGH 3 / MEDIUM 17 / LOW 16 / Total 37; plan-summary '33 (~16.5/pt)'; sprint-2 17.3/pt (HIGHs counted)"
+    recommended_action: "Recompute sprint-3's density to 37 (~18.5/pt) in plan-summary.md and pin the sprint-2 formula (CRITICAL/HIGH included) so the next promotion reads a comparable series. Carry the failure class: S4's ONLY stated oracle is 'a jsdom test proves it' — the falsifiable-oracle shape that produced RVW-1401/RVW-801."
+    severity: medium
+    timestamp: "2026-12-11T09:50:00Z"
+    closed_at: "2026-12-11T09:50:00Z"
+    sprint: 4
+    summarized: false
+  - axis: workflow_health
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: advise
+    observation: "Cross-sprint retrospective: the project's recurring defect is not one missing transition but a RECORD-COMPLETION class. DELIVER-finalize recurred in S1/S2/S3 (repaired thrice, the third at /gse:pause not DELIVER); sprint 3's design/preview/tests/produce closures recorded NO coach Step-5 observations; its Step 2.7 ledger condensation ran at /gse:pause instead of COMPOUND. TASK-005's review entry went missing from both authorities in S2 until the fix close."
+    evidence: "plan.yaml.workflow completion shortfalls S1-S3; status.yaml S3 NOTE (4 Step-5 omissions); Step 2.7 at pause; TASK-005 review reconstructed 15:26:21Z"
+    recommended_action: "Treat as a structural remedy at the next /gse:audit (T30) or COMPOUND Axe 2 — a finalize invariant (DELIVER advances workflow.active → completed before closure) plus a Step-5 paired-observation check on the same atomic write. No sprint-4 action needed; PLN-004's workflow is canonical."
+    severity: medium
+    timestamp: "2026-12-11T09:50:00Z"
+    closed_at: "2026-12-11T09:50:00Z"
+    sprint: 4
+    summarized: false
+  - axis: sprint_velocity
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: skip
+    observation: "No new increment — the sizing reading is in PLN-004 risks[0]; the over-policy S2, the two 0-point fix cycles, the S3 debt-inflow and the runway are carried. The metric-design note (each budget re-baselined mid-flight → every close reads ~100%) belongs to COMPOUND Axe 2."
+    evidence: "PLN-004 risks[0]/[1]; sprint-2/3 condensed summaries"
+    severity: low
+    timestamp: "2026-12-11T09:50:00Z"
+    closed_at: "2026-12-11T09:50:00Z"
+    sprint: 4
+    summarized: false
+  - axis: sustainability
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: skip
+    observation: "No cadence/absence signal — the sprint-2 ~9h50 outlier was RESOLVED (sprint 3 ran ~1h24); S4's 1 pt is below policy; forward runway carried."
+    evidence: "sprint-3 sustainability improving; S4 1 pt vs policy 3"
+    severity: low
+    timestamp: "2026-12-11T09:50:00Z"
+    closed_at: "2026-12-11T09:50:00Z"
+    sprint: 4
+    summarized: false
 
-last_activity: "/gse:assess"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T09:47:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:plan"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:50:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.

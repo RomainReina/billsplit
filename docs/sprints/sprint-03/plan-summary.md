@@ -49,7 +49,7 @@ Sprint 3 — the first BillSplit page: members, add-expense and balances on the 
 | Metric | Value |
 |---|---|
 | Velocity | 2 / 2 pts — 100% of the accepted budget |
-| Findings density | 33 findings on 2 pts (~16.5 per pt) — comparable to sprint 2's 17.3 |
+| Findings density | **37** findings on 2 pts (~**18.5** per pt) — sprint 2 was 17.3. **CORRECTED at sprint-4 promotion** (the earlier "33 (~16.5/pt)" counted MEDIUM+LOW only, omitting the CRITICAL + 3 HIGH — the coach flagged it; the review.md summary total is 37). |
 | Review rounds | 1 |
 | Fix rounds | 1 |
 | P16 counters at close | `consecutive_acceptances` 1 (inferred); `pushback_dismissed` 0 — **the counter writes were broken all sprint** (see the `status.yaml` invalidity notice); engagement measurement for sprint 3 is unreliable. |
