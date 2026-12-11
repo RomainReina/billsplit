@@ -13,17 +13,17 @@ pause_checkpoint: ""                    # cleared by /gse:resume 2026-12-11
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 6.8                            # /gse:deliver final snapshot (sprint 7). requirements_coverage now 10/10 (REQ-101 deployed + REQ-009 documented); the 2 HIGHs were found by the review and fixed.
+  score: 6.9                            # /gse:health recompute (sprint-7 close). UP — requirements_coverage reached 10/10 (every REQ delivered); the 2 HIGHs were review-caught and fixed.
   dimensions:
-    requirements_coverage: 10            # ALL 11 active REQs delivered (REQ-101 deploy + REQ-009 docs now in)
+    requirements_coverage: 10            # 12/12 active REQs delivered (REQ-009 docs + REQ-101 deploy now in)
     test_pass_rate: 10                  # 87/87 (20 files)
-    design_debt: 8
-    review_findings: 0                   # floored (carried sprint-3 MEDIUMs + LOW sets)
+    design_debt: 9.5                     # open design findings: RVW-1813 (CSP base-uri/form-action, LOW, deferred)
+    review_findings: 0                   # floored: 9 sprint-7 LOWs + 16 carried sprint-3 MEDIUMs (TASK-021)
     complexity_budget: 0                 # 3/3 consumed — 0 at every close by construction
-    traceability: 9                      # TASK-025/009 <-> REQ-101/REQ-009 delivered
-    git_hygiene: 10                      # main clean + tagged v0.7.0; branches cleaned
-    ai_integrity: 7                      # the recurring class recurred twice (RVW-1801/1802), both caught+fixed by the review; sprint-6 review permanently waived (DEC-029)
-  last_computed: "2026-12-11T16:50:00Z"
+    traceability: 9                      # sprint-7 tasks <-> REQ-101/REQ-009 delivered; the pool still lacks `implements`
+    git_hygiene: 9.5                     # main clean + tagged v0.7.0; 1 branch; 2 untracked USER files (no merges/conflicts)
+    ai_integrity: 7.5                    # the recurring class recurred twice (RVW-1801/1802), both review-caught+fixed; sprint-6 review permanently waived (DEC-029)
+  last_computed: "2026-12-11T17:05:00Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.

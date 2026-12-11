@@ -23,3 +23,18 @@ entries:
     dimensions: {requirements_coverage: 7.3, test_pass_rate: 10.0, design_debt: 8.0, review_findings: 0.0, complexity_budget: 0.0, traceability: 8.0, git_hygiene: 10.0, ai_integrity: 8.5}
     recorded: "2026-12-11"
     note: "v0.4.0 (the per-expense split); UP — the HIGH fixed, the design drift resolved. review_findings is 0 because the 16 carried sprint-3 MEDIUMs (TASK-021) + 12 sprint-4 LOWs count as open; complexity_budget is 0 by construction."
+  - sprint: 5
+    overall: 6.4
+    dimensions: {requirements_coverage: 8.2, test_pass_rate: 10.0, design_debt: 7.5, review_findings: 0.0, complexity_budget: 0.0, traceability: 8.5, git_hygiene: 10.0, ai_integrity: 7.0}
+    recorded: "2026-12-11"
+    note: "v0.5.0 (the settle-up engine); REQ-003 delivered. Complexity_budget 0 by construction; design_debt carried the sprint-5 doc-drift LOWs."
+  - sprint: 6
+    overall: 6.6
+    dimensions: {requirements_coverage: 9.1, test_pass_rate: 10.0, design_debt: 8.5, review_findings: 0.0, complexity_budget: 0.0, traceability: 9.0, git_hygiene: 10.0, ai_integrity: 6.0}
+    recorded: "2026-12-11"
+    note: "v0.6.0 (the Settle-up screen + dev-CSP + persistence verified); DELIVERED UNREVIEWED (DEC-028) -> ai_integrity docked; no review, so findings density is 'not measured'."
+  - sprint: 7
+    overall: 6.9
+    dimensions: {requirements_coverage: 10.0, test_pass_rate: 10.0, design_debt: 9.5, review_findings: 0.0, complexity_budget: 0.0, traceability: 9.0, git_hygiene: 9.5, ai_integrity: 7.5}
+    recorded: "2026-12-11"
+    note: "v0.7.0 (the first ONLINE release — deploy + README); requirements_coverage reached 10/10 (every REQ delivered). The review found 2 HIGH + 9 MEDIUM (the recurring self-certification class, twice) and all were fixed. review_findings stays 0 (carried sprint-3 MEDIUMs)."
