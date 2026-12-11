@@ -67,31 +67,32 @@ items:
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-008
-    title: 'UI: members, add expense, balances, settle-up'
-    description: React pages calling the server only through src/api.ts.
+    title: 'UI (first BillSplit page): members, add expense, balances'
+    description: 'React pages calling the server only through src/api.ts. Scope shaped by advisor ticket #4: the member list, the add-expense form and the balances, on the endpoints that already exist. The settle-up screen is DEFERRED until TASK-006 (GET /api/settle-up) is built.'
     artefact_type: code
-    sprint: null
+    sprint: 3
     priority: must
     complexity: 1
     traces:
-      implements: []
+      implements: []                     # to be filled at sprint-3 REQS (UI requirement) — the UI has no REQ yet; see PLN-003 risks
       derives_from:
       - INT-001
-    acceptance_criteria: A test adds an expense and sees the balances list and the settle-up payments on the page.
-    status: open
+    acceptance_criteria: 'The page lists the members, adds an expense through the form, and shows the balances list; a jsdom test proves it. (The settle-up display is deferred to when TASK-006 exists — advisor ticket #4.)'
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: plan
     origin_ref: docs/plan.md#T8
+    note: 'Sprint-3 scope narrowed to this task only (user choice, /gse:plan --strategic 2026-12-11). Advisor ticket #4 accepted into sprint 3 and scopes it to the 3 screens the API supports.'
     git:
-      branch: null
-      branch_status: null
+      branch: gse/sprint-03/feat/ui
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
-    github_issue: null
+    github_issue: 4
   - id: TASK-009
     title: README and demo script
     description: Pitch, how to run, live address, known limits; 5-7 min demo script.

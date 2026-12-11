@@ -2,66 +2,46 @@
 # Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
 
 version: 1
-id: "PLN-002"
-sprint: 2
+id: "PLN-003"
+sprint: 3
 mode: full
-status: completed
-goal: "Sprint 2 — write path and balances: the add-expense endpoint (enforcing the 5,000-expense cap and the DES-003 error contract) and derived net balances."
+status: active
+goal: "Sprint 3 — the first BillSplit page: members, add-expense and balances on the existing API (advisor ticket #4)."
 
 tasks:
-  - id: TASK-004
+  - id: TASK-008
     order: 1
-    complexity: 3
-    branch: gse/sprint-02/feat/expenses-api
-  - id: TASK-005
-    order: 2
     complexity: 1
-    branch: gse/sprint-02/feat/balances
+    branch: gse/sprint-03/feat/ui
 
 budget:
-  total: 4
-  consumed: 4
-  remaining: 0
+  total: 1
+  consumed: 0
+  remaining: 1
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
-    - {activity: collect, completed_at: "2026-12-10T12:35:30Z", notes: "sprint-2 opening inventory — 46 files, 19 tracked artefacts"}
-    - {activity: assess, completed_at: "2026-12-10T12:44:41Z", notes: "gap analysis — 8 goals: 1 covered / 2 partial / 1 at risk / 4 uncovered; 0 new tasks (pool already covered every gap)"}
-    - {activity: plan, completed_at: "2026-12-10T13:03:05Z", notes: "PLN-002; 3 advisor tickets accepted (TASK-013..015); sprint 2 split in two (Split A)"}
-    - {activity: reqs, completed_at: "2026-12-10T13:23:57Z", notes: "REQ-001 modified (cap boundary, AC5); REQ-006 added (API error contract, new slug api-errors); REQ-003 demoted to reviewed pending TASK-013; 11 analyst findings routed (2 MEDIUM resolved, OQ-003..005 to DESIGN)"}
-    - {activity: design, completed_at: "2026-12-10T13:49:01Z", notes: "OQ-003/004/005 resolved; DES-004 (413 + bounded 4xx passthrough) + DES-005 (atomic cap) with DEC-011/012; security pass RVW-501..507 (0 HIGH, 4 MEDIUM amended into the design, TASK-016 filed); design approved"}
-    - {activity: preview, completed_at: "2026-12-10T13:58:37Z", notes: "static API + data preview (no UI surface); Step 1.5 variant Gate skipped silently, Step 2.5 UX pass skipped with Inform; error contract (400/413/500) and the 5,001st-expense refusal previewed as the test contract; approved"}
-    - {activity: tests, completed_at: "2026-12-10T14:02:53Z", notes: "strategy updated: TST-025..031 (7 new); STRATEGY pass skipped (no trigger), TST-SPEC pass fired (TST-023 quality_gap) -> RVW-601..610 (1 HIGH, 6 MEDIUM, 3 LOW). The 'all resolved' claim was later found INACCURATE (RVW-801): three of the assertions the fixes produced cannot fail (RVW-781/782/783). DEC-014 test seam; reqs/design tested_by filled"}
-    - {activity: produce, completed_at: "2026-12-10T15:20:00Z", notes: "BOTH tasks: TASK-004 (red 6554b34, code 22e172e — atomic cap + typed sentinel, bounded 4xx contract, minimal log) and TASK-005 (red 95f6393, code 6c46296 — pure balances module, largest-remainder splits, TST-023 perf 5x green); both -> review"}
-    - {activity: review, completed_at: "2026-12-10T14:25:00Z", notes: "TASK-004 only — NOT the canonical position (operator chose review before producing TASK-005). 5 isolated perspectives + devil's advocate: 37 findings (1 HIGH RVW-801, 16 MEDIUM, 20 LOW); no regression; a second review pass follows TASK-005"}
-    - {activity: review, completed_at: "2026-12-10T15:26:21Z", notes: "TASK-005 (the second review pass). MISSING from both authorities until the coach flagged it at the TASK-005 fix close; appended then, with completed_at RECONSTRUCTED from commit ccb206c (2026-12-10T15:26:21Z) and .gse/checkpoints/pre-review-2026-12-10-1525.yaml. 5 isolated perspectives + devil's advocate: 25 findings (1 HIGH RVW-941, 7 MEDIUM, 17 LOW) + the DA's 5 MEDIUM / 2 LOW; no regression; TASK-005 -> fixing"}
-    - {activity: fix, completed_at: "2026-12-10T15:04:39Z", notes: "groups A/B/C/D applied on gse/sprint-02/fix/rvw-701 (5 commits): the 1 HIGH + all 16 MEDIUM resolved; 36/36 tests, coverage 98.8%/92.85%; TASK-004 -> done"}
-    - {activity: fix, completed_at: "2026-12-10T18:25:22Z", notes: "TASK-005 fix pass on gse/sprint-02/fix/rvw-941 (4 commits), fast-forwarded into gse/sprint-02/feat/balances (df3fe84): the 1 HIGH (RVW-941, the amended-red-test oracle re-derived in an ADDITIONAL commit) + RVW-901/962/982/1004(a) resolved; RVW-961 dispositioned by decline (DEC-016); 34/34 tests (+5). No HIGH open -> TASK-005 done. Branch deleted after the ff-merge; worktree removed."}
-    - {activity: deliver, completed_at: "2026-12-10T19:46:05Z", notes: "Sprint 2 delivered as v0.2.0 — main 51a1289 (3 branch merges into integration, then integration into main, --no-ff throughout); ONE conflict in server/app.ts (both branches append a route) resolved at a Gate; 51/51 green on integration AND on main; tag v0.2.0 (minor); 4 worktrees removed, 4 branches deleted, backup tags refreshed and retained; plan-summary.md + release.md written; TASK-004/005 -> delivered. RECORDED LATE: delivery was missing from workflow.completed while status.yaml already carried it and plan.yaml.status was already completed — the SAME shape as sprint 1's PLN-001 gap, which the coach flagged as a watch item at promotion (13:03:05Z) and which RECURRED here. Fixed at the coach's advise."}
-  active: null
-  pending: []
+    - {activity: collect, completed_at: "2026-12-11T08:11:22Z", notes: "sprint-3 opening inventory — 68 files, ~35 tracked artefacts, no external sources; sprint-3 seeded folder present"}
+    - {activity: assess, completed_at: "2026-12-11T08:13:03Z", notes: "gap analysis over 10 goals: 5 covered / 2 partial / 1 at risk / 2 uncovered (UI + README); 0 new tasks"}
+    - {activity: plan, completed_at: "2026-12-11T08:20:53Z", notes: "PLN-003; sprint 3 = TASK-008 (UI) only, 1 pt (user choice); advisor ticket #4 accepted and scopes TASK-008 to members + add-expense + balances; docs/plan.md reconciled; risks[2] cleared and risks[5] corrected"}
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T18:25:22Z"
+  last_evaluated: "2026-12-11T08:20:53Z"
   scope_changes:
-    - {timestamp: "2026-12-10T12:44:41Z", trigger: assess, description: "gap analysis — 0 new tasks; 4 backlog-hygiene defects flagged (TASK-004..009 traces.implements, TASK-010 artefact_type, RVW-218 anchor)", budget_impact: "0"}
-    - {timestamp: "2026-12-10T13:03:05Z", trigger: advisor-tickets, description: "3 advisor tickets accepted into the sprint plan (TASK-013/014/015, 4 pts); sprint 2 split in two — TASK-004 (2 pts, absorbs TASK-014 + TASK-015) + TASK-005 (1 pt) now; TASK-013 (2 pts) + TASK-006 deferred to sprint 3", budget_impact: "+4"}
-    - {timestamp: "2026-12-10T13:55:24Z", trigger: tactical-replan, description: "TASK-004 re-estimated 2 -> 3 pts (atomic cap guard, typed capacity sentinel, busy_timeout, the DES-004 error-contract hardening and the REQ-006 TSTs); sprint 2 ACCEPTED OVER BUDGET -> 4/3 (Hard-guardrail option 3, DEC-013)", budget_impact: "+1"}
-    - {timestamp: "2026-12-10T14:20:00Z", trigger: operator-choice, description: "REVIEW of TASK-004 runs BEFORE PRODUCE of TASK-005 — the user's explicit choice; the canonical order is produce-all then review. TASK-005 stays planned and will need its own review pass afterwards (two passes for this sprint).", budget_impact: "0"}
-    - {timestamp: "2026-12-10T14:25:00Z", trigger: review, description: "37 findings (1 HIGH, 16 MEDIUM, 20 LOW) -> fix inserted at the head of workflow.pending (Sprint Plan Maintenance Step 1.2). TASK-004 -> fixing.", budget_impact: "0"}
-    - {timestamp: "2026-12-10T15:04:39Z", trigger: tactical-replan, description: "LATE-RECORDED re-sequencing (decided 2026-12-10 mid-sprint, unrecorded until now; flagged by the coach at the fix close, T08's trigger). Sprint 3 = TASK-008 UI + TASK-009 README/demo (2 pts); TASK-013 + TASK-006 settle-up move to sprint 4. Consequence: sprint 4 = 4 pts against the 3-pt policy (5 if TASK-013 picks an unbounded rule) — sprint 4 must size itself AFTER that rule is chosen.", budget_impact: "+1 (sprint 4)"}
-    - {timestamp: "2026-12-10T18:25:22Z", trigger: fix, description: "TASK-005 fix pass (4 commits on gse/sprint-02/fix/rvw-941, ff into feat/balances at df3fe84): the 1 HIGH + 4 MEDIUM resolved, RVW-961 declined (DEC-016). No task added/removed — no scope drift. SECOND fix cycle this sprint costing a full activity and 0 complexity points, confirming risks[4]: plan.yaml 'consumed' now reads a clean 4/4 for a sprint that ran two fix cycles.", budget_impact: "0 pts (effort understated — see risks[4])"}
-  alerts: ["over-budget: sprint 2 planned at 4 pts against budget_per_sprint 3 (DEC-013, accepted by the user at the /gse:design close)"]
+    - {timestamp: "2026-12-11T08:20:53Z", trigger: advisor-ticket, description: "Advisor ticket #4 accepted into sprint 3 and linked to TASK-008 (github_issue 4); TASK-008 re-scoped to the 3 screens the existing API supports (members, add-expense, balances); the settle-up screen deferred until TASK-006. Sprint scope = TASK-008 only (user choice), narrower than the earlier seeded UI+README.", budget_impact: "0"}
+    - {timestamp: "2026-12-11T08:20:53Z", trigger: sprint-promotion, description: "Reconciliation carried from sprint 2: risks[2] (SUPERSEDED) cleared; risks[5] corrected (the UI's requirement trace is now sprint-3 REQS, not sprint-4); docs/plan.md rewritten to sprint 3 = the first page.", budget_impact: "0"}
+  alerts: []
 
 risks:
-  - "Runway: the backlog grew from the course's declared 9 pts to ~14 pts (3 advisor tickets + 4 pts `could` tech debt), i.e. ~5 sprints at 3 pts/sprint. Decide at sprint-4 planning whether the course allows the extra sprints, or trim/defer TASK-010..012 (4 pts)."
-  - "TASK-006's 1-pt estimate holds only if TASK-013's re-taken decision chooses a bounded settle-up rule (exact up to N non-zero balances, greedy fallback). Unbounded exact would push TASK-006 to 2-3 pts and re-open the sprint-3 budget."
-  - "docs/plan.md labels the Product work (TASK-007 persistence, TASK-008 UI, TASK-009 README) as sprint 3. **SUPERSEDED by the re-sequencing recorded 2026-12-10T15:04:39Z:** sprint 3 is now TASK-008 (UI) + TASK-009 (README/demo); TASK-013 + TASK-006 settle-up are sprint 4; TASK-007 moves to sprint 5 or later. docs/plan.md must be updated at the next plan run."
-  - "Sprint 4 = TASK-013 (2 pts) + TASK-006, i.e. 3 pts — and 4 if TASK-013's re-taken decision chooses an unbounded settle-up rule. Size sprint 4 only AFTER that rule is chosen; otherwise the DEC-013 over-budget trade is repeated rather than absorbed (coach, fix close)."
-  - "Recorded FIX effort: the TASK-004 fix cycle consumed a full activity (4 finding groups, 5 commits, one branch) and 0 complexity points, so plan.yaml's 'consumed' understates this sprint's real cost. Note it in plan-summary at DELIVER so a 37-finding fix cycle is not later read as a clean 3-pt sprint (coach, fix close)."
-  - "TASK-008 (UI) and TASK-009 (README) have no REQ-side reference at all (no REQ traces to them) — the UI's requirement trace must be established at the sprint-4 REQS."
+  - "TASK-008 (UI) is a code task with traces.implements: [] — the Hard guardrail 'No PRODUCE without REQS' blocks it until sprint-3 REQS creates the UI requirement (now the very next activity)."
+  - "The settle-up screen is deferred: TASK-006 (GET /api/settle-up) does not exist yet, so the demo's settle-up step cannot be shown from the UI this sprint. TASK-013 (rule) + TASK-006 (build) + the UI screen are scheduled after sprint 3."
+  - "Estimate risk: TASK-008 is sized 1 pt (the backlog estimate, kept by the user's choice); advisor ticket #4 warned 'four screens in one point is the task most likely to overrun'. The 3-screen cut reduces this, but PRODUCE may reveal more scope."
+  - "docs/plan.md had drifted (sprint 2 shown in progress; sprint 3 = settle-up) — reconciled at this PLAN; the dangling refresh commit 48d323d was superseded by this rewrite."
+  - "TASK-014 / TASK-015 remain `deferred` (their content shipped in v0.2.0 via TASK-004; advisor issues #2/#3 are closed) — left as-is deliberately, not flipped to done."
 
-created: "2026-12-10T13:03:05Z"
-updated: "2026-12-10T19:46:05Z"
+created: "2026-12-11T08:20:53Z"
+updated: "2026-12-11T08:20:53Z"

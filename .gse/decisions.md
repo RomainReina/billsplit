@@ -399,3 +399,24 @@
 - **Status:** accepted
 - **Decided by:** user
 - *(Recorded after the fact: the coach's `process_deviation` observation at the delivery close noted that an `always_gate` choice had been recorded only in prose — in the merge commit message and `activity_history` — and not as a DEC-. This entry closes that gap.)*
+
+### DEC-018 — Sprint 3 scoped to the UI page alone (advisor ticket #4 accepted)
+
+- **Sprint:** 3
+- **Type:** scope
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:plan --strategic (Step 0.4 Advisor Tickets + Step 3 Select Sprint Items)
+- **Branch:** gse/sprint-03/integration
+- **Decision:** advisor ticket #4 ("make sprint 3 the first BillSplit page") was **accepted into sprint 3** and linked to **TASK-008**; sprint 3's scope is **TASK-008 alone** (the UI), **1 pt**. TASK-008 is re-scoped from four screens to the **three the existing API supports** — member list, add-expense form, balances; **the settle-up screen is deferred** until TASK-006 (`GET /api/settle-up`) is built.
+- **Context:** after two sprints of server work the page was still the starter's "Items" screen (issue #4: `/` renders `src/App.tsx:28`), so the product was invisible to the user and to the demo. The user's stated priority ("I want to do the UI now") and the advisor's ticket agreed. TASK-008 (code) carried `traces.implements: []`, so the Hard guardrail "No PRODUCE without REQS" blocks it until sprint-3 REQS creates the UI requirement.
+- **Options considered:** accept #4 and scope to the 3 screens (chosen) · accept but keep all four screens (needs TASK-006 first) · keep #4 in the pool · decline with a reason. Sizing: **1 pt** (chosen) · 2 pts.
+- **Chosen:** accept #4; sprint 3 = TASK-008 (3 screens), sized **1 pt**.
+- **Excluded alternative:** keeping all four screens in one 1-pt task — the advisor's own warning ("four screens in one point is the task most likely to overrun"); excluded because the demo's third third (settle-up) cannot be built without TASK-006, so it would force an unestimated over-run or a blocked sprint.
+- **Rationale:** the user's choice at the two PLAN Gates. Cost: the settle-up screen slips past sprint 3.
+- **Consequence horizon:** **now** — sprint 3 is sized 1 pt (below the 3-pt policy) and the page becomes the deliverable; **3 months** — the demo is complete only once TASK-013/TASK-006 and the settle-up screen land; **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** High — the scope is a plan-time choice; the deferred screen can be scheduled back with a tactical replan.
+- **Review trigger:** if TASK-008 overruns 1 pt at PRODUCE, or if the settle-up screen is still absent at the demo date — revisit the order.
+- **Traces:** derives_from: [advisor ticket #4, INT-001] · impacts: [TASK-008, PLN-003, docs/plan.md]
+- **Status:** accepted
+- **Decided by:** user
