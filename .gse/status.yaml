@@ -2444,6 +2444,89 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T10:40:00Z"
     sprint: 5
     summarized: false
+  # --- /gse:reqs closure (sprint-5 settle-up REQ-003 re-take) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:reqs"
+    decision: disabled
+    observation: "Axis disabled by user choice; no preamble evaluated."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-11T11:00:00Z"
+    closed_at: "2026-12-11T11:00:00Z"
+    sprint: 5
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:reqs"
+    decision: advise
+    observation: "NEW gate-ordering event: REQ-003 was approved at the REQS Gate (DEC-023; status reviewed -> approved) BEFORE the Step-7.5 requirements-analyst pass returned, so it advanced on the agent's own synthesis rather than the independent second reader's findings — the shape of the project's invariant failure class (a guard that cannot fail for its stated reason). The workflow then advanced reqs -> design, so DESIGN consumes a requirement without its independent pass."
+    evidence: "reqs.md REQ-003 status: approved; DEC-023 'approved at the sprint-5 REQS Gate'; plan.yaml workflow.active: design; no sprint-5 requirements-analyst RVW set yet"
+    recommended_action: "When the analyst pass returns, fold its findings in AND re-confirm REQ-003's approval — any finding touching the capability or an AC re-opens the Gate; until then treat the status as pending the reader. [ORCHESTRATOR: the requirements-analyst pass is running; its findings will be folded in on return.]"
+    severity: medium
+    timestamp: "2026-12-11T11:00:00Z"
+    closed_at: "2026-12-11T11:00:00Z"
+    sprint: 5
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:reqs"
+    decision: advise
+    observation: "Instruction HONORED — the sprint-5 promotion quality_trends advise was applied: REQ-003 AC4 is the counterexample [-8,-8,-7,+8,+15] annotated to FAIL under greedy; AC5 validates the solution; AC6 pins the fallback boundary. First time in five sprints a top-severity failure-class counter-measure was written into an artefact at design time instead of repaired after a review."
+    evidence: "REQ-003 AC4 'This criterion FAILS under the greedy rule, which emits 4'; AC5; AC6"
+    recommended_action: "Carry the pattern to TASK-006 at TESTS: bind at least one settle-up TST to AC4's 3-payment outcome (it cannot pass under a greedy implementation) and add the 9-non-zero-balance fallback case for AC6."
+    severity: low
+    timestamp: "2026-12-11T11:00:00Z"
+    closed_at: "2026-12-11T11:00:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:reqs"
+    decision: skip
+    observation: "The conditional-estimate advise is RESOLVED favourably: DEC-023 chose the BOUNDED rule, the branch under which TASK-006 holds at 1 pt, so the 3/3 sprint no longer depends on an open rule choice. The REQS half of TASK-013 (2 pts) landed with no re-size; the DESIGN half (design.md contract + intent.md + superseding TST-007/008) is the outstanding watch."
+    evidence: "plan.yaml budget {total: 3, consumed: 0}; DEC-023 bounded choice; TASK-006 complexity 1 unchanged"
+    severity: low
+    timestamp: "2026-12-11T11:00:00Z"
+    closed_at: "2026-12-11T11:00:00Z"
+    sprint: 5
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:reqs"
+    decision: skip
+    observation: "No NEW DEC-typed deviation. The frozen-artefact trap was honored (alignment wrote the carried sprint-05 reqs.md; TST-007/008 marked superseded-in-place)."
+    evidence: "decisions.md methodology-deviation [DEC-007, DEC-013, DEC-017, DEC-020]; reqs.md traces 'superseded this sprint'"
+    severity: low
+    timestamp: "2026-12-11T11:00:00Z"
+    closed_at: "2026-12-11T11:00:00Z"
+    sprint: 5
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:reqs"
+    decision: skip
+    observation: "Carried HIGH (P16 counter staleness) not re-advised. Independently, this close shows deliberate involvement: the user asked 'why does it take so long?', asked for the rules side by side, was shown the concrete example, then chose the bounded rule at the Gate."
+    evidence: "counters_last_write 2026-12-10T14:15:36Z; DEC-023 Decided by: user"
+    severity: high
+    timestamp: "2026-12-11T11:00:00Z"
+    closed_at: "2026-12-11T11:00:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:reqs"
+    decision: skip
+    observation: "No cadence drift — the sprint-5 opening block ran collect 10:34 -> assess 10:36 -> plan 10:40 -> reqs 11:00; the user's pace question is conversational, not a session-length signal."
+    evidence: "sprint-5 closes 10:34/10:36/10:40/11:00; sessions_without_progress 0"
+    severity: low
+    timestamp: "2026-12-11T11:00:00Z"
+    closed_at: "2026-12-11T11:00:00Z"
+    sprint: 5
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:reqs"
+    decision: skip
+    observation: "Two mild tempo/ceremony signals (the 'why so long?' question; approving the Gate ahead of the independent pass) — below the 3-signal threshold, so no /gse:hug --update. Recorded for the next close."
+    evidence: "profile_drift_signals: {} (empty); preferred_verbosity: normal; decision_involvement: collaborative"
+    severity: low
+    timestamp: "2026-12-11T11:00:00Z"
+    closed_at: "2026-12-11T11:00:00Z"
+    sprint: 5
+    summarized: false
 
 last_activity: "/gse:reqs"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T11:00:00Z"            # ISO 8601 timestamp
