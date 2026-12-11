@@ -410,3 +410,54 @@ items:
   #     last_commit: null
   #     uncommitted_changes: 0
   #   github_issue: null
+
+  - id: TASK-024
+    title: "Show the Settle-up section on the page"
+    description: "The settle-up engine (GET /api/settle-up, TASK-006) exists but there is no UI panel for it. Add a 'Settle-up' section to the page (beside Balances) that lists the transfers from GET /api/settle-up, one line per payment (e.g. Bob -> Alice 20.00). Requested at the sprint-5 close: the demo finale (the visible two-payment settle-up) is not on the page. Fulfils REQ-007's Deferred note, which wired the display to TASK-006's completion."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 1
+    traces:
+      implements: [REQ-003, REQ-007]
+      derives_from: [TASK-006, DES-010, DEC-024]
+    acceptance_criteria: "The page shows a Settle-up section listing the payments from GET /api/settle-up (from -> to with the amount, one line per payment); an explicit empty state when nothing is owed; the section reflects the current balances after an expense is added."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: compound
+    origin_ref: sprint-5 close (demo finale)
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+  - id: TASK-025
+    title: "First deploy — put BillSplit on a public address (advisor #5)"
+    description: "Advisor ticket #5: the project has no public address yet; a first deploy on the course server fits in one task. Deploy the single container (REQ-101) so the app is reachable by URL (the demo's presentation.html currently points at localhost). Uses /gse:deploy (Hetzner/Coolify)."
+    artefact_type: config
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-101]
+      derives_from: [REQ-101]
+    acceptance_criteria: "The app answers HTTP 200 at a public URL; GET /api/settle-up and the page work there; the deploy is recorded (server, app URL) so it can be re-run."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: https://github.com/RomainReina/billsplit/issues/5
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: 5
