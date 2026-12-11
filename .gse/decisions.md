@@ -504,3 +504,24 @@
 - **Traces:** derives_from: [RVW-1510, RVW-1405, RVW-1425] · impacts: [DES-006, DEC-019, REQ-103]
 - **Status:** accepted
 - **Decided by:** agent (recorded at /gse:fix, on the review finding)
+
+### DEC-023 — The settle-up rule is exact up to 8 non-zero balances, greedy beyond — re-takes DEC-006
+
+- **Sprint:** 5
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:reqs (TASK-013)
+- **Branch:** gse/sprint-05/integration
+- **Decision:** Settle-up returns the **exact minimum** number of transfers when at most **8** members have a non-zero balance, and a **bounded greedy fallback** (guaranteed ≤ debtors + creditors − 1 payments) when more do. This re-takes DEC-006, which required the exact minimum *unconditionally* and was itself unchecked against REQ-102.
+- **Context:** advisor ticket #1 — DEC-006's "exact minimum" was carried into the REQ-003 capability but not into the acceptance criteria, the design or the tests, and its cost was never bounded. The exact method is exponential in the number of non-zero balances (2^n): 8 balances = 256 tries (instant), 50 (the member cap) = ~10^15 (infeasible). "Exact always" therefore cannot meet REQ-102's 300 ms p95 on a large flat.
+- **Options considered:** exact up to N non-zero balances + greedy fallback (**chosen**) · exact always + a lower member cap (change REQ-005's 50) · greedy only (re-declare the rule; contradict DEC-006).
+- **Chosen:** exact for ≤ 8 non-zero balances; greedy fallback beyond. N is a *method-switch threshold*, not a member cap — REQ-005's 50-member cap is unchanged.
+- **Excluded alternative:** exact always — credible for the demo, but unbounded cost on a large flat breaks REQ-102 (p95 ≤ 300 ms) and makes TASK-006 exceed its 1 pt; it would also force REQ-005's member cap down.
+- **Rationale:** keeps the honest "fewest payments" promise where it is observable (the demo and every ordinary flat), with a fast, stated, deterministic failsafe beyond; the cost is now bounded and checked.
+- **Consequence horizon:** **now** — REQ-003's capability and criteria agree; TASK-006's scope is bounded (~1 pt); **3 months** — the counterexample test (AC4) guards against a silent regression to greedy; **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Moderate cost — the threshold N is a constant; raising it changes cost, not the contract shape.
+- **Review trigger:** if the flat ever routinely exceeds 8 non-zero balances, or if a lower exact bound is chosen — re-evaluate N.
+- **Traces:** derives_from: [REQ-003, RVW-211, advisor-issue-1] · impacts: [REQ-003, REQ-102, TASK-006, DES-010]
+- **Status:** accepted
+- **Decided by:** user (approved at the sprint-5 REQS Gate; shown the concrete greedy-vs-minimum example first)

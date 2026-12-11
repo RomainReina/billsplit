@@ -29,8 +29,9 @@ workflow:
     - {activity: collect, completed_at: "2026-12-11T10:34:00Z", notes: "sprint-5 opening inventory — 108 files; sprints 3/4/5; 68/68 green; 16 pool tasks; advisor #1 open (this sprint's scope)"}
     - {activity: assess, completed_at: "2026-12-11T10:36:00Z", notes: "gap analysis over 12 goals: 8 covered / 2 partial (persistence, deploy) / 1 at risk (settle-up -> TASK-013+TASK-006) / 1 uncovered (README -> TASK-009); 0 new tasks"}
     - {activity: plan, completed_at: "2026-12-11T10:40:00Z", notes: "PLN-005; sprint 5 = TASK-013 (2 pts, the rule re-take + alignment) + TASK-006 (1 pt, GET /api/settle-up); budget 3/3; adopts the seeded sprint-05 folder; advisor issue #1 answered by TASK-013"}
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - {activity: reqs, completed_at: "2026-12-11T11:00:00Z", notes: "REQ-003 re-taken (DEC-023: exact <=8 non-zero balances, greedy fallback beyond; AC4 = the RVW-211 counterexample that fails under greedy; capability and criteria now agree; approved) + REQ-102 metric widened to include GET /api/settle-up; OQ-008 raised for DESIGN (deterministic tie-break); TASK-013 delivered its REQS half."}
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:

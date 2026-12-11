@@ -3,11 +3,11 @@ gse:
   type: requirement
   sprint: 5
   branch: gse/sprint-05/integration
-  elicitation_summary: "Carried user words (sprint 1): wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo. Agent reformulation (sprint 2, advisor-driven): a flatmate records an expense through the API (including a repayment as an ordinary expense); the store refuses writes past its declared cap of 5,000 expenses; the API answers with the honest status code (known input problem -> 400, oversized body -> 413, unexpected failure -> 500) so a client mistake never looks like a server crash; each member's net balance derives from the ledger and sums to exactly 0. Settle-up (REQ-003) rule is re-taken with TASK-013 in sprint 3. Sprint-3 elicitation (2026-12-11): 'I want to do the UI now' — make the first BillSplit page visible on the existing API: the member list, the add-expense form and the balances. Advisor ticket #4 agrees and scopes it to the three screens the API supports; the settle-up screen is deferred until TASK-006 exists. Quality expectation: the page must show the data the API already returns and surface the API's error messages (REQ-006) instead of failing. Sprint-4 elicitation (2026-12-11): 'can you add the details by lines?' — under each expense, show each participant and their share (the per-participant split). The user's example: 'meal: 50.00 — paid by Romain for Romain, Mom, Dad, and below, Romain 16.66, Mom 16.66, Dad 16.67, the details for each person'; the shares must follow the same exact-cent rule as the balances (corrected to 16.67/16.67/16.66), computed server-side. Quality expectation: the split must never disagree with the balances (one money rule)."
+  elicitation_summary: "Carried user words (sprint 1): wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo. Agent reformulation (sprint 2, advisor-driven): a flatmate records an expense through the API (including a repayment as an ordinary expense); the store refuses writes past its declared cap of 5,000 expenses; the API answers with the honest status code (known input problem -> 400, oversized body -> 413, unexpected failure -> 500) so a client mistake never looks like a server crash; each member's net balance derives from the ledger and sums to exactly 0. Settle-up (REQ-003) rule is re-taken with TASK-013 in sprint 3. Sprint-3 elicitation (2026-12-11): 'I want to do the UI now' — make the first BillSplit page visible on the existing API: the member list, the add-expense form and the balances. Advisor ticket #4 agrees and scopes it to the three screens the API supports; the settle-up screen is deferred until TASK-006 exists. Quality expectation: the page must show the data the API already returns and surface the API's error messages (REQ-006) instead of failing. Sprint-4 elicitation (2026-12-11): 'can you add the details by lines?' — under each expense, show each participant and their share (the per-participant split). The user's example: 'meal: 50.00 — paid by Romain for Romain, Mom, Dad, and below, Romain 16.66, Mom 16.66, Dad 16.67, the details for each person'; the shares must follow the same exact-cent rule as the balances (corrected to 16.67/16.67/16.66), computed server-side. Quality expectation: the split must never disagree with the balances (one money rule). Sprint-5 elicitation (2026-12-11): 'can you do a concrete example?' — before choosing, the user asked to see the rules side by side. Shown: on the demo's 3 members every rule agrees (2 payments); on the counterexample [-8,-8,-7,+8,+15] the minimum is 3 while greedy is 4; and exact-always costs 2^n (8 balances = 256 tries, 50 = ~10^15, which breaks REQ-102). The user then chose 'exact up to 8 non-zero balances, greedy beyond' — a threshold that switches methods, NOT a new member cap (REQ-005's 50-member cap is unchanged). Quality expectation: the exact rule must be proven, not self-certified — the counterexample is recorded as an acceptance criterion that FAILS under greedy and PASSES under the chosen rule."
   traces:
-    derives_from: [PLN-002, PLN-003, PLN-004]
-    decided_by: [DEC-001, DEC-002, DEC-006, DEC-009, DEC-010, DEC-018, DEC-021]
-  status: seeded
+    derives_from: [PLN-002, PLN-003, PLN-004, PLN-005]
+    decided_by: [DEC-001, DEC-002, DEC-006, DEC-009, DEC-010, DEC-018, DEC-021, DEC-023]
+  status: approved
   carried_from: 4
   created: "2026-12-10T20:02:46Z"
   updated: "2026-12-11"
@@ -22,6 +22,7 @@ gse:
 > Sprint-2 changes (carried): **REQ-001 modified** (cap boundary, advisor ticket #2 / DEC-009; **and AC3's attribution corrected** at TASK-005) and **REQ-006 added** (API error contract, advisor ticket #3 / DEC-010); **REQ-003 lowered to `reviewed`** pending the TASK-013 re-take.
 > Sprint-3 changes (carried): **REQ-007 added** (feature `ui` — the first page; advisor ticket #4 / DEC-018) and **REQ-103 added** (page browser compatibility); the settle-up display is deferred to TASK-006.
 > **Sprint-4 changes:** **REQ-008 added** (feature `expense-split` — the per-participant split under each expense; user request / DEC-021); the money rule is shared with the balances (REQ-002 AC3). No REQ retired.
+> **Sprint-5 changes:** **REQ-003 modified** — the settle-up rule re-taken as a Gate (TASK-013, advisor ticket #1 / DEC-023): the exact minimum when ≤ 8 non-zero balances, a bounded greedy fallback beyond; the RVW-211 counterexample is now an acceptance criterion (AC4) and the fallback boundary is AC5. Status restored to `approved` (the capability and its criteria now agree). **REQ-102 modified** — its metric widened to include `GET /api/settle-up`, closing the ticket's "cost not checked" gap. No REQ retired.
 
 ## Functional Requirements
 
@@ -64,19 +65,22 @@ gse:
 ### REQ-003 — Show the fewest settle-up payments
 
 - **Feature:** settle-up
-- **Status:** reviewed
+- **Status:** approved
 - **Since:** sprint 1
-- **Changed:** sprint 2 — rule under re-take: the capability states the *exact* minimum (DEC-006) but the acceptance criteria below are still the *greedy* examples, so they cannot verify the capability. Alignment of REQ-003, design, TST-007/008, TASK-006 and `intent.md` is scheduled as TASK-013 in sprint 3 (DEC-008). Status lowered from `approved` to `reviewed` so the file does not present a contradictory REQ as settled.
+- **Changed:** sprint 5 — rule re-taken (TASK-013; advisor ticket #1 / DEC-023). The rule is now the **exact minimum when at most 8 members have a non-zero balance**, and a **bounded greedy fallback** beyond (guaranteed ≤ debtors + creditors − 1 payments). The RVW-211 counterexample (4 under greedy, 3 minimum) is now AC4 and the fallback boundary is AC5. This supersedes the contradictory sprint-2 state, where the capability said "exact" (DEC-006) while the acceptance criteria were still greedy; status restored from `reviewed` to `approved`.
 - **Type:** functional
 - **Actor:** flatmate
-- **Capability:** see the minimum number of transfers that clears all balances (exact; per DEC-006)
+- **Capability:** see the fewest transfers that clears all balances — the **exact minimum** when at most 8 members have a non-zero balance, otherwise a fast **bounded fallback**
 - **Rationale:** settle up quickly instead of many small payments
 - **Priority:** Must
 - **Acceptance Criteria:**
   1. Given balances +55.00 / -20.00 / -35.00, then the app shows 2 payments: Carol -> Alice 35.00, Bob -> Alice 20.00.
-  2. Given balances +40.00 (Alice), +10.00 (Bob), -30.00 (Carol), -20.00 (Dave), then the app shows 3 payments: Carol -> Alice 30.00, Dave -> Alice 10.00, Dave -> Bob 10.00.
+  2. Given +40.00 (Alice), +10.00 (Bob), -30.00 (Carol), -20.00 (Dave), then the app shows 3 payments: Carol -> Alice 30.00, Dave -> Alice 10.00, Dave -> Bob 10.00.
   3. Given all balances 0.00, then no payment is shown.
-- **Traces:** derives_from (TASK-006) | tested_by (TST-007, TST-008, TST-009) | supersedes (—) | superseded_by (—)
+  4. Given the RVW-211 counterexample, balances -8.00 (Alice), -8.00 (Bob), -7.00 (Carol), +8.00 (Dave), +15.00 (Erin), in member join order, then the app shows exactly **3** payments — the true minimum — e.g. Alice -> Dave 8.00, Bob -> Erin 8.00, Carol -> Erin 7.00. *(This criterion FAILS under the greedy rule, which emits 4 — Carol/Bob/Alice each paying in turn; it is the falsifiability check that the exact branch returns a minimum, not an approximation, per the sprint-4 self-certification lesson.)*
+  5. Given the same counterexample, then after applying the shown payments every balance is 0.00 and every payment is creditor-ward and strictly positive (the solution is validated, not just counted).
+  6. Given **more than 8** members with a non-zero balance, then the app still clears every balance via the fallback: every payment is creditor-ward and strictly positive, and the number of payments is at most (debtors + creditors - 1) — the greedy guarantee. (Failsafe only: the demo and every ordinary flat stay in AC1-AC5's exact branch.)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-007, TST-008 — archived sprint-1 TSTs, **superseded** this sprint; new settle-up TSTs added at TESTS) | supersedes (—) | superseded_by (—)
 
 ### REQ-004 — Data survives a reload and is shared across browsers
 
@@ -190,14 +194,14 @@ gse:
 - **Feature:** balances
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** sprint 4 — Metric widened to include `GET /api/expenses` (carrying the per-expense `shares` of REQ-008); TST-048 added.
+- **Changed:** sprint 5 — Metric widened to include `GET /api/settle-up` (the new endpoint of REQ-003), closing advisor ticket #1's "cost of exact settle-up is not checked" gap; a TST is added at TESTS.
 - **Type:** non-functional
 - **Category:** performance
-- **Metric:** p95 response time of `GET /api/balances` **and `GET /api/expenses` (with the per-expense `shares` field, REQ-008)** (display rounding included)
-- **Target:** <= 300 ms, p95 over 20 warm sequential requests, single client, on a seeded dataset of 1,000 expenses
-- **Measurement:** timing test on the seeded dataset (file-backed SQLite, TST-048)
+- **Metric:** p95 response time of `GET /api/balances`, `GET /api/expenses` (with the per-expense `shares` field, REQ-008) **and `GET /api/settle-up`** (display rounding included)
+- **Target:** <= 300 ms, p95 over 20 warm sequential requests, single client, on a seeded dataset of 1,000 expenses (settle-up measured on the resulting balances)
+- **Measurement:** timing test on the seeded dataset (file-backed SQLite, TST-048 for balances/expenses; a settle-up timing test added at TESTS)
 - **Priority:** Should
-- **Traces:** derives_from (TASK-005, TASK-022) | tested_by (TST-023, TST-048) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-005, TASK-022, TASK-006) | tested_by (TST-023, TST-048, + settle-up timing TST at TESTS) | supersedes (—) | superseded_by (—)
 
 ### REQ-103 — The page works in a current desktop browser
 - **Feature:** ui
@@ -222,14 +226,14 @@ _None yet._
 |---------|-------------|----------|--------|-------|--------|---------------|
 | REQ-001 | add-expense | sprint 1 | DES-003, DES-005 | TST-001, 002, 003, 014, 015, 022, 025, 032 | approved | — |
 | REQ-002 | balances    | sprint 1 | DES-001 | TST-004, 005, 006 | approved | — |
-| REQ-003 | settle-up   | sprint 1 | DES-001 | TST-007, 008, 009 | reviewed | — |
+| REQ-003 | settle-up   | sprint 1 | DES-001, DES-010 | TST-007, 008 (superseded) + new settle-up TSTs (TESTS) | approved | — |
 | REQ-004 | persistence | sprint 1 | DES-002 | TST-016, 017, 024 | approved | — |
 | REQ-005 | members     | sprint 1 | DES-003 | TST-010, 011, 012, 013 | approved | — |
 | REQ-006 | api-errors  | sprint 2 | DES-003, DES-004 | TST-026, 027, 028, 029, 030, 031 | approved | — |
 | REQ-007 | ui          | sprint 3 | DES-006, DES-007, DES-008 | TST-033..038, 041 | approved | — |
 | REQ-008 | expense-split | sprint 4 | DES-009 | TST-042..047, 049 | approved | — |
 | REQ-101 | deployment  | sprint 1 | DES-002 | TST-018 | approved | — |
-| REQ-102 | balances    | sprint 1 | DES-001 | TST-023, 048 | approved | — |
+| REQ-102 | balances    | sprint 1 | DES-001 | TST-023, 048, + settle-up timing TST (TESTS) | approved | — |
 | REQ-103 | ui          | sprint 3 | DES-006 | TST-040 | approved | — |
 
 ## Quality Coverage Matrix
@@ -275,3 +279,15 @@ _Requirements quality pass (Step 7.5, requirements-analyst, sprint 4): RVW-1201.
   - answered_by: user
   - confidence: High
   - traces: [DES-009, DEC-021]
+
+- **OQ-008** — When several *minimum*-transfer solutions exist (the exact branch), how is the one shown chosen, so tests are deterministic?
+  - resolves_in: DESIGN
+  - impact: architectural
+  - status: pending
+  - raised_at: REQ-003 (sprint 5)
+  - answer: —
+  - answered_by: —
+  - confidence: —
+  - traces: []
+
+_Sprint-5 note: the settle-up rule was re-taken at REQS (DEC-023). The remaining technical question — the deterministic selection + tie-break of the minimum solution, and the shape of `GET /api/settle-up` — is raised as OQ-008 for DESIGN._

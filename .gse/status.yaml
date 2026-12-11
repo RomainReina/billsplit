@@ -2445,8 +2445,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 5
     summarized: false
 
-last_activity: "/gse:integrate"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T10:30:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:reqs"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T11:00:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2465,6 +2465,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T10:40:00Z"
     sprint: 5
     notes: "PLN-005 promoted sprint 5 (current_sprint 4 -> 5). Scope = TASK-013 (2 pts, re-take the settle-up rule + align REQ-003/design/TST-007/008/intent) + TASK-006 (1 pt, GET /api/settle-up); budget 3/3. Advisor issue #1 answered by TASK-013. NEXT: /gse:reqs (REQ-003 re-take)."
+  - activity: reqs
+    completed_at: "2026-12-11T11:00:00Z"
+    sprint: 5
+    notes: "REQ-003 re-taken at the REQS Gate (TASK-013): exact minimum when <=8 non-zero balances, bounded greedy fallback beyond (DEC-023, user-approved after the concrete greedy-vs-minimum example). AC4 added = the RVW-211 counterexample (fails under greedy); AC5 validates the solution; AC6 the fallback boundary. Status reviewed -> approved. REQ-102 widened to GET /api/settle-up. OQ-008 raised for DESIGN (deterministic tie-break). NEXT: /gse:design."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 5 promotion, 2026-12-11).
