@@ -425,7 +425,8 @@ items:
     priority: must
     complexity: 1
     traces:
-      implements: []
+      implements:
+      - REQ-008
       derives_from: [TASK-008, REQ-007, DEC-019]
     acceptance_criteria: "Each expense lists its participants with each one's share (largest remainder, ties by join order); the shares sum exactly to the amount; a jsdom test proves it."
     status: planned

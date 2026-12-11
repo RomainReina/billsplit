@@ -25,8 +25,9 @@ workflow:
     - {activity: collect, completed_at: "2026-12-11T09:45:00Z", notes: "sprint-4 opening inventory — 95 files; sprints 1 (archived) / 2 / 3 (delivered v0.3.0) / 4 (seeded); 59/59 green; 2 untracked user files"}
     - {activity: assess, completed_at: "2026-12-11T09:47:00Z", notes: "gap analysis over 11 goals: 6 covered (incl. the page, delivered v0.3.0) / 2 partial (persistence, deploy) / 1 at risk (settle-up -> TASK-013/T6, sprint 5) / 2 uncovered (README -> TASK-009; the per-expense split -> TASK-022); 0 new tasks"}
     - {activity: plan, completed_at: "2026-12-11T09:50:00Z", notes: "PLN-004; sprint 4 = TASK-022 (the per-expense split), 1 pt (user-shaped at the sprint-4 planning discussion); REQ-008 will be written at REQS; the share API is a DESIGN decision; docs/plan.md resequenced (S4=split, S5=settle-up, S6=persistence/README/debt)"}
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - {activity: reqs, completed_at: "2026-12-11T09:55:00Z", notes: "REQ-008 added (feature expense-split, Must, 4 ACs: per-participant shares; shares sum exactly; the balances' largest-remainder rule; computed server-side). requirements-analyst pass run. reqs.md status -> approved."}
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:

@@ -462,3 +462,24 @@
 - **Traces:** derives_from: [RVW-1404] · impacts: [TASK-008, PLN-003]
 - **Status:** accepted
 - **Decided by:** agent (recorded after the fact; not pre-approved)
+
+### DEC-021 — The per-expense shares are exposed by `GET /api/expenses` (a new `shares` field), computed by one helper
+
+- **Sprint:** 4
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-04/integration
+- **Decision:** `GET /api/expenses` gains a `shares: [{ member_id, share_cents }]` field per expense (additive), computed by a `splitExpense(amountCents, participantIds)` helper — the same largest-remainder rule as `computeBalances`.
+- **Context:** REQ-008 (via OQ-007) asked how the per-participant share is exposed. The page must show it, and computing it client-side would create a second definition of the money rule (the sprint-3 "one fact, two sources" lesson).
+- **Options considered:** a `shares` field on the expenses response (**chosen**) · a separate route `GET /api/expenses/:id/split` · client-side computation.
+- **Chosen:** the `shares` field — one request, additive, one source of truth.
+- **Excluded alternative:** a separate per-expense route — credible and more RESTful, but it needs N requests for the list view and adds a route; excluded because the list renders every expense at once.
+- **Rationale:** one source of truth for the money rule; the field is additive so no existing consumer breaks.
+- **Consequence horizon:** **now** — the page renders the shares; **3 months** — the contract carries the split (so a later settle-up screen can reuse it); **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Moderate cost — additive, so removing it later would need a contract change.
+- **Review trigger:** if the expenses response grows heavy, or a second consumer needs the split in a different shape.
+- **Traces:** derives_from: [OQ-007, REQ-008] · impacts: [DES-009, TASK-022]
+- **Status:** accepted
+- **Decided by:** user (approved at the sprint-4 DESIGN Gate)
