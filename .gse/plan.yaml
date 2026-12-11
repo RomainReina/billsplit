@@ -2,55 +2,50 @@
 # Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
 
 version: 1
-id: "PLN-007"
-sprint: 7
+id: "PLN-008"
+sprint: 8
 mode: full
-status: completed
-goal: "Sprint 7 — put the demo online and document it: deploy BillSplit to a public address (advisor #5) and write the README + demo script."
+status: draft
+goal: "Sprint 8 — clear the carried review debt: the sprint-3 MEDIUM set (TASK-021) and the sprint-4/5/7 LOW set + client tests (TASK-023)."
 
 tasks:
-  - id: TASK-025
+  - id: TASK-021
     order: 1
     complexity: 2
-    branch: gse/sprint-07/config/deploy
-  - id: TASK-009
+    branch: gse/sprint-08/fix/review-debt-s3
+  - id: TASK-023
     order: 2
-    complexity: 1
-    branch: gse/sprint-07/docs/readme-demo
+    complexity: 2
+    branch: gse/sprint-08/fix/review-debt-s4
 
 budget:
-  total: 3
-  consumed: 3
-  remaining: 0
+  total: 4
+  consumed: 0
+  remaining: 4
 
 workflow:
-  expected: [collect, assess, plan, reqs, design, tests, produce, review, deliver]
+  expected: [collect, assess, plan, fix, tests, deliver]
   completed:
-    - {activity: collect, completed_at: "2026-12-11T15:00:00Z", notes: "sprint-7 opening inventory — 136 files; sprints 05/06/07(seeded); pool 13 tasks; v0.6.0 on main; 0 pending OQ(resolves_in: PLAN)"}
-    - {activity: assess, completed_at: "2026-12-11T15:02:00Z", notes: "gap analysis: REQ-101 (deploy) + the README/demo script are the two uncovered goals; the debt sets (TASK-021/023) and the stale must+deferred TASK-014/015 remain. Sprint 7 = TASK-025 (2 pts) + TASK-009 (1 pt) = 3/3"}
-    - {activity: plan, completed_at: "2026-12-11T15:05:00Z", notes: "PLN-007; TASK-025 (2 pts, first deploy — advisor #5) + TASK-009 (1 pt, README + demo script); budget 3/3; adopts the seeded sprint-07 folder. The debt/cleanup tasks stay in the pool. preview skipped (no UI task)"}
-    - {activity: reqs, completed_at: "2026-12-11T15:20:00Z", notes: "REQ-009 added (feature docs — the project is documented and demonstrable: README + demo script). REQ-101 unchanged (the deploy delivers it). Approved."}
-    - {activity: design, completed_at: "2026-12-11T15:25:00Z", notes: "DES-012 (the deploy: training mode, the stack Dockerfile unchanged, data under /data, secrets from a git-ignored .env). Approved."}
-    - {activity: tests, completed_at: "2026-12-11T15:30:00Z", notes: "TST-063 (policy — the README carries the required sections). REQ-101 is verified by the deploy itself (build + / health). Approved."}
-    - {activity: produce, completed_at: "2026-12-11T16:05:00Z", notes: "TASK-025 DEPLOYED to https://miniproject-learnerv05.gse.streamtex.org (healthy, 200); TASK-009 the README + demo script (TST-063). Both -> review; 86/86; budget 3/3."}
-    - {activity: review, completed_at: "2026-12-11T16:20:00Z", notes: "4 perspectives (requirements, test-strategist, security, devil's advocate; app-code N/A): 0C/2H/9M/9L. The 2 HIGH are the recurring self-certification class (REQ-004 AC2 unmet on the deployed app; TST-063 self-certifies the live address). TASK-025/009 -> fixing."}
-    - {activity: fix, completed_at: "2026-12-11T16:40:00Z", notes: "Fixed the 2 HIGH + all 9 MEDIUM (RVW-1801..1811): switched to v05 (persistent), tightened TST-063, corrected the README (npm start, DB path, ethics), recorded the token blast radius, DEC-029 (sprint-6 review waived); 87/87; TASK-025/009 -> done."}
-    - {activity: deliver, completed_at: "2026-12-11T16:50:00Z", notes: "Sprint 7 delivered as v0.7.0 (main 4fa21fb); branches cleaned; TASK-025/009 -> delivered."}
-  active: null
-  pending: []
+    - {activity: collect, completed_at: "2026-12-11T17:15:00Z", notes: "sprint-8 opening inventory — 136 files; sprints 06/07/08(seeded); pool 11 tasks; v0.7.0 on main; 0 pending OQ(resolves_in: PLAN)"}
+    - {activity: assess, completed_at: "2026-12-11T17:17:00Z", notes: "the pool is now debt + cleanups: TASK-021 (sprint-3 MEDIUM set, 2 pts) + TASK-023 (sprint-4/5/7 LOWs + client tests, 2 pts) are the substantive items; the rest are `could` cleanups. Sprint 8 = the two debt tasks = 4 pts (over the 3-pt policy, recorded)."}
+    - {activity: plan, completed_at: "2026-12-11T17:20:00Z", notes: "PLN-008; TASK-021 (2 pts) + TASK-023 (2 pts) = 4 pts — accepted over-policy (budget_per_sprint 3), recorded as DEC-030 (precedent: DEC-013, sprint 2). Adopts the seeded sprint-08 folder. preview skipped (no UI task); no new REQS (the tasks fix existing review findings)."}
+  active: fix
+  pending: [tests, deliver]
   skipped:
-    - {activity: preview, reason: "no UI task this sprint (a deploy + documentation); preview will not run."}
+    - {activity: reqs, reason: "no new requirement — the tasks fix existing review findings."}
+    - {activity: design, reason: "no structural decision in the fixes."}
+    - {activity: preview, reason: "no UI task."}
 
 coherence:
-  last_evaluated: "2026-12-11T15:05:00Z"
+  last_evaluated: "2026-12-11T17:20:00Z"
   scope_changes: []
   alerts: []
 
 risks:
-  - "TASK-025 (deploy) is the sprint's real risk: the image build on the course server is UNTESTED (it builds locally), the repo must be PUBLIC, and the deploy needs the course `.env`/key (never committed). The advisor's own advice: time-limit it — if the build fails twice, keep the demo on the laptop. Uses /gse:deploy (Hetzner/Coolify) — Phase Gates, cost confirmation."
-  - "TASK-009's README has a 'live address' line that DEPENDS on TASK-025 succeeding — sequence TASK-025 first, or write the line as pending and fill it after."
-  - "The course deploy needs an `.env` copied from `~/ai4se/calcapp/.env` (training mode) and is ARM64 + 512 MB + one HTTP port; the Dockerfile is the stack's (untouched)."
-  - "TASK-025 is `config`/deploy work, not code: REQS is light (REQ-101 already exists); TESTS mostly apply to the built image, not to a unit."
+  - "Over-policy budget (4 pts vs 3): the two debt sets are each ~2 pts. Accepted explicitly (DEC-030). If it over-runs, partial delivery is the exit (deliver TASK-021, carry TASK-023)."
+  - "TASK-021's findings (RVW-1405..1420) live in the ARCHIVED sprint-3 review (Sprint Freeze: not editable). Fixing them is data/code/tests work; the review.md statuses stay in the archive — the fixes are recorded by commit + the TASK's review_findings_fixed."
+  - "TASK-023 mixes a real deliverable (src/api.ts client tests) with the sprint-4/5/7 LOW sets (doc nits, currency symbol, bounded response amplification). Size the LOW part honestly — it may not be 2 pts of value."
+  - "The recurring self-certification class is 7 sprints old; a debt sprint is the moment to add the TESTS-strategy checklist item proposed in the sprint-7 methodology feedback."
 
-created: "2026-12-11T15:05:00Z"
-updated: "2026-12-11T16:50:00Z"
+created: "2026-12-11T17:20:00Z"
+updated: "2026-12-11T17:20:00Z"

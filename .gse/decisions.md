@@ -650,3 +650,24 @@
 - **Traces:** derives_from: [DEC-027, DEC-028, RVW-1808] · impacts: [TASK-024, TASK-007, TASK-020] · supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-030 — Sprint 8 is accepted over-policy: 4 pts (the carried review debt) against `budget_per_sprint: 3`
+
+- **Sprint:** 8
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:plan (--strategic)
+- **Branch:** gse/sprint-08/integration
+- **Decision:** sprint 8 carries **4 complexity points** — **TASK-021** (2 pts, the sprint-3 review MEDIUM set) + **TASK-023** (2 pts, the sprint-4/5/7 LOW set + `src/api.ts` client tests) — against the configured `budget_per_sprint: 3`.
+- **Context:** the pool is now debt + cleanups. The two tasks are the substantive items (the review debt carried since sprints 3–4); the rest are ≤1-pt `could` cleanups. The user chose to open sprint 8 with the debt and clear it.
+- **Options considered:** **over-policy 4 pts (chosen)** · split the debt across two sprints · decline the debt.
+- **Chosen:** over-policy 4 pts.
+- **Excluded alternative:** splitting — credible, but the debt has slid for four sprints; a dedicated debt sprint closes it.
+- **Rationale:** precedent **DEC-013** (sprint 2 ran 4/3); explicit user choice.
+- **Consequence horizon:** **now** — the debt is addressed rather than sliding again; **3 months** — the `review_findings` health dimension rises as the carried MEDIUMs close; **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Low — partial delivery is the exit (deliver TASK-021, carry TASK-023 to the next sprint).
+- **Review trigger:** if the sprint over-runs its estimate, partial delivery.
+- **Traces:** derives_from: [TASK-021, TASK-023] · impacts: [PLN-008] · supersedes: []
+- **Status:** accepted
+- **Decided by:** user
