@@ -5,7 +5,7 @@ version: 1
 id: "PLN-008"
 sprint: 8
 mode: full
-status: draft
+status: active
 goal: "Sprint 8 — clear the carried review debt: the sprint-3 MEDIUM set (TASK-021) and the sprint-4/5/7 LOW set + client tests (TASK-023)."
 
 tasks:
