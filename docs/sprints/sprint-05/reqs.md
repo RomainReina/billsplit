@@ -73,9 +73,9 @@ gse:
 - **Capability:** see the fewest transfers that clears all balances — the **exact minimum** when at most 8 members have a non-zero balance, otherwise a fast **bounded fallback**
 - **Rationale:** settle up quickly instead of many small payments
 - **Priority:** Must
-- **Acceptance Criteria:**
-  1. Given balances +55.00 / -20.00 / -35.00, then the app shows 2 payments: Carol -> Alice 35.00, Bob -> Alice 20.00.
-  2. Given +40.00 (Alice), +10.00 (Bob), -30.00 (Carol), -20.00 (Dave), then the app shows 3 payments: Carol -> Alice 30.00, Dave -> Alice 10.00, Dave -> Bob 10.00.
+- **Acceptance Criteria:** *(verified at the API level this sprint — `GET /api/settle-up`; the page's Settle-up section is delivered later (REQ-007 `Deferred`), so "shows" means the flat's settle-up answer, not a screen assertion — RVW-1604.)*
+  1. Given balances +55.00 / -20.00 / -35.00, then the settle-up answer is 2 payments, in the DEC-024 order: Bob -> Alice 20.00, Carol -> Alice 35.00.
+  2. Given +40.00 (Alice), +10.00 (Bob), -30.00 (Carol), -20.00 (Dave), then the settle-up answer is 3 payments: Carol -> Alice 30.00, Dave -> Alice 10.00, Dave -> Bob 10.00.
   3. Given all balances 0.00, then no payment is shown.
   4. Given the RVW-211 counterexample, balances -8.00 (Alice), -8.00 (Bob), -7.00 (Carol), +8.00 (Dave), +15.00 (Erin), in member join order, then the app shows exactly **3** payments — the true minimum — e.g. Alice -> Dave 8.00, Bob -> Erin 8.00, Carol -> Erin 7.00. *(This criterion FAILS under the greedy rule, which emits 4 — Carol/Bob/Alice each paying in turn; it is the falsifiability check that the exact branch returns a minimum, not an approximation, per the sprint-4 self-certification lesson.)*
   5. Given the same counterexample, then after applying the shown payments every balance is 0.00 and every payment is creditor-ward and strictly positive (the solution is validated, not just counted).
@@ -199,7 +199,7 @@ gse:
 - **Category:** performance
 - **Metric:** p95 response time of `GET /api/balances`, `GET /api/expenses` (with the per-expense `shares` field, REQ-008) **and `GET /api/settle-up`** (display rounding included)
 - **Target:** <= 300 ms, p95 over 20 warm sequential requests, single client, on a seeded dataset of 1,000 expenses (settle-up measured on the resulting balances)
-- **Measurement:** timing test on the seeded dataset (file-backed SQLite, TST-048 for balances/expenses; a settle-up timing test added at TESTS)
+- **Measurement:** timing test on the seeded dataset (file-backed SQLite, TST-048 for balances/expenses; TST-057 for settle-up — note that settle-up's cost driver is the number of **non-zero balances**, not the expense count, so the perf case runs on a ledger yielding a settled (≤ 8 non-zero) balance set; the fallback branch's own bound is asserted in TST-055 — RVW-1605)
 - **Priority:** Should
 - **Traces:** derives_from (TASK-005, TASK-022, TASK-006) | tested_by (TST-023, TST-048, TST-057) | supersedes (—) | superseded_by (—)
 
@@ -292,4 +292,6 @@ _Requirements quality pass (Step 7.5, requirements-analyst, sprint 4): RVW-1201.
   - confidence: High
   - traces: [DES-010, DEC-024]
 
-_Sprint-5 note: the settle-up rule was re-taken at REQS (DEC-023). The remaining technical question — the deterministic selection + tie-break of the minimum solution, and the shape of `GET /api/settle-up` — is raised as OQ-008 for DESIGN._
+_Sprint-5 requirements quality pass (Step 7.5, requirements-analyst, run **inline** — the spawned sub-agent never returned this session): RVW-1603..1606 — **0 HIGH / 2 MEDIUM / 2 LOW**, all resolved in-activity: **RVW-1603** (AC1's payment order contradicted the DEC-024 tie-break — reordered to Bob→Alice then Carol→Alice), **RVW-1604** (AC1-AC3 said "the app shows" though the page section is deferred per REQ-007 — restated as API-level, verified by `GET /api/settle-up`), **RVW-1605** (REQ-102's settle-up measurement: the cost driver is non-zero balances, not the expense count — noted), **RVW-1606** (test-strategy level note said 8 TSTs while 9 exist — corrected). The affected test was re-checked: TST-050's expected order updated to match DEC-024. No finding touched the capability or an AC's meaning, so **REQ-003's approval is re-confirmed** (this closes the carried workflow_health item: the requirement is no longer solely agent-certified)._
+
+_Sprint-5 note: the settle-up rule was re-taken at REQS (DEC-023); OQ-008 (the deterministic tie-break) was resolved at DESIGN (DEC-024)._

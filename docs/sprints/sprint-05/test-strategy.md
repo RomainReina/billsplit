@@ -28,7 +28,7 @@ gse:
 - **Revisit when:** a security-sensitive module appears (auth/crypto), a new sub-domain is added, a HIGH quality gap is found, or the mode changes.
 - **CI:** all levels run in the Docker build (`TEST_CMD = npm run test:run`) — a failing test stops the deployment; unit + integration + policy run on every push.
 - **Level note (Inform, sprint 3):** this sprint's UI task (TASK-008) brings the first `e2e` weight (TST-040, a manual browser check) and a `policy` test for the API boundary (TST-039). The strategy is otherwise unchanged.
-- **Level note (Inform, sprint 5):** this sprint **changes only two REQs** — REQ-003 (the settle-up rule, DEC-023) and REQ-102 (its metric widened to `GET /api/settle-up`). It derives **8 new TSTs (TST-050..057)**: the REQ-003 acceptance criteria AC1-AC6 plus the DES-010 precondition, and one performance test for REQ-102. The pyramid is unchanged; the new weight is **unit + integration** (the settle-up algorithm, a pure function) + one **performance** test. The archived sprint-1 **TST-007 / TST-008 are superseded by TST-050 / TST-051** — their definitions still describe greedy and cannot be edited (Sprint Freeze); the sprint-5 definitions replace them (REQ-003 `tested_by` updated at PRODUCE).
+- **Level note (Inform, sprint 5):** this sprint **changes only two REQs** — REQ-003 (the settle-up rule, DEC-023) and REQ-102 (its metric widened to `GET /api/settle-up`). It derives **9 new TSTs (TST-050..057, incl. TST-053b)**: the REQ-003 acceptance criteria AC1-AC6 plus the DES-010 precondition, and one performance test for REQ-102. The pyramid is unchanged; the new weight is **unit + integration** (the settle-up algorithm, a pure function) + one **performance** test. The archived sprint-1 **TST-007 / TST-008 are superseded by TST-050 / TST-051** — their definitions still describe greedy and cannot be edited (Sprint Freeze); the sprint-5 definitions replace them (REQ-003 `tested_by` updated at PRODUCE).
 - **Falsifiability note (Inform, sprint 5):** TST-053 is deliberately written to **FAIL under a greedy implementation** (the AC4 counterexample). This is the first time the project's top failure class (a self-certification guard that cannot fail for its stated reason — RVW-801/941/1401/TST-047) is countered *at test-design time* rather than repaired after a review.
 
 ## Test Data
@@ -47,7 +47,7 @@ _Derived from the two REQs changed this sprint. TST-050/TST-051 supersede the ar
 ### TST-050 — Settle-up returns the exact minimum for the demo balances
 - **Level:** integration
 - **Validates:** REQ-003 (AC1)
-- **Given/When/Then:** given balances +55.00 / -20.00 / -35.00 (90.00 by Alice + 15.00 by Bob, REQ-002 AC2), when `GET /api/settle-up` is called, then it returns exactly 2 payments: Carol -> Alice 35.00, Bob -> Alice 20.00.
+- **Given/When/Then:** given balances +55.00 / -20.00 / -35.00 (90.00 by Alice + 15.00 by Bob, REQ-002 AC2), when `GET /api/settle-up` is called, then it returns exactly 2 payments in the DEC-024 order: Bob -> Alice 20.00, Carol -> Alice 35.00.
 - **File:** `tests/settle-up.test.ts`
 - **Supersedes:** TST-007 (archived sprint 1).
 

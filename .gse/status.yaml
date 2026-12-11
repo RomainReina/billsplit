@@ -2609,6 +2609,90 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T11:20:00Z"
     sprint: 5
     summarized: false
+  # --- /gse:tests closure (sprint-5 test strategy) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:tests"
+    decision: disabled
+    observation: "Axis disabled by user choice; no preamble evaluated."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-11T11:35:00Z"
+    closed_at: "2026-12-11T11:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:tests"
+    decision: skip
+    observation: "RESOLVED — the design-close advise was acted on: /gse:hug --update set abstraction_capability concrete-first. No new divergence; profile_drift_signals stays empty."
+    evidence: "profile.yaml abstraction_capability: concrete-first (updated 2026-12-11)"
+    severity: low
+    timestamp: "2026-12-11T11:35:00Z"
+    closed_at: "2026-12-11T11:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:tests"
+    decision: advise
+    observation: "TASK-013's fully-loaded slice held at its 2-pt estimate (REQS + DESIGN + TESTS halves, no re-size). The residual risk moved to TASK-006: its 1 pt now sits under a 9-test surface (TST-050..056 on REQ-003 + TST-057's p95 perf test), heavier than a typical 1-pt pure function, with sprint 5 still 3/3 and 0 consumed."
+    evidence: "plan budget {total 3, consumed 0}; TASK-006 complexity 1; test-strategy TST-050..057; re-size series S2 1->3, S3 1->2, S4 1->2"
+    recommended_action: "At PRODUCE, re-confirm TASK-006's 1 pt once the atdd red->green reveals scope; if it re-sizes, the sprint becomes 4/3 — decide up front. Check TST-057's perf run is not a hidden extra point."
+    severity: low
+    timestamp: "2026-12-11T11:35:00Z"
+    closed_at: "2026-12-11T11:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:tests"
+    decision: advise
+    observation: "The reqs-close gate-ordering item is STILL unresolved and has reached production readiness: REQ-003 was approved (DEC-023) before the Step-7.5 requirements-analyst pass returned; the pass's findings still have not landed (reqs.md carries only the sprint-4 RVW-1201..1210); and TESTS built the sprint's whole TST spine (TST-050..056) on REQ-003's AC1-AC6. So PRODUCE could start with its test obligations derived from a requirement whose independent second reader never ran. [ORCHESTRATOR: analysts pass run INLINE at this close — see the sprint-5 note in reqs.md; findings RVW-1603..1606.]"
+    evidence: "reqs.md 'Requirements quality pass ... sprint 4: RVW-1201..1210'; no sprint-5 analyst RVW set before this close; test-strategy REQ-003 tested_by = TST-050..056; plan active produce"
+    recommended_action: "Run the analyst pass on the sprint-5 REQ-003/REQ-102 text BEFORE /gse:produce on TASK-006; any finding touching the capability or an AC re-opens the REQ-003 Gate and TST-050..056 must be re-checked."
+    severity: medium
+    timestamp: "2026-12-11T11:35:00Z"
+    closed_at: "2026-12-11T11:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:tests"
+    decision: advise
+    observation: "The project's top failure class is countered AT TEST-DESIGN TIME for the first time in five sprints: TST-053 is written to FAIL under a greedy implementation (the AC4 counterexample). Caveat: the sprint-5 TST-spec pass did NOT auto-trigger (web domain, <=15 pts, 9 < 20 TSTs), so TST-053's validity as a falsifiability guard currently rests on the agent's certification — the very class it counters. Minor self-description drift: the level note says '8 new TSTs' while 9 cases are defined (TST-053b)."
+    evidence: "test-strategy TST-053 'FAILS under a greedy implementation'; passes not auto-triggered; series 9.0 -> 17.3 -> 18.5 -> 12.0"
+    recommended_action: "At PRODUCE, evidence TST-053 with a genuine greedy red (not a structural red like a missing export), and consider /gse:tests --review-specs manually since the counter-measure is exactly what a second reader should check."
+    severity: low
+    timestamp: "2026-12-11T11:35:00Z"
+    closed_at: "2026-12-11T11:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:tests"
+    decision: skip
+    observation: "Carried, not re-raised — the P16 counter-integrity staleness (HIGH) remains in the ledger and pending; no new reading. TESTS ran no user Gate."
+    evidence: "counters_last_write 2026-12-10T14:15:36Z; consecutive_acceptances 1 (inferred)"
+    severity: high
+    timestamp: "2026-12-11T11:35:00Z"
+    closed_at: "2026-12-11T11:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:tests"
+    decision: skip
+    observation: "No new DEC-typed deviation. The frozen-artefact trap was honored a third time (superseded TST-007/008 rather than editing the archive)."
+    evidence: "decisions.md methodology-deviation [DEC-007, DEC-013, DEC-017, DEC-020]; reqs.md REQ-003 tested_by supersedes (TST-007/008)"
+    severity: low
+    timestamp: "2026-12-11T11:35:00Z"
+    closed_at: "2026-12-11T11:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:tests"
+    decision: skip
+    observation: "No cadence drift — sprint 5 ran collect 10:34 -> tests 11:35 (~1h) at the full 3-pt policy. sessions_without_progress 2 is a status-move artifact, not a stall (the REQS/DESIGN/TESTS work lives inside TASK-013; no task has entered PRODUCE)."
+    evidence: "sprint-5 closes 10:34..11:35; budget_per_sprint 3; TASK-013/006 status planned, consumed 0"
+    severity: low
+    timestamp: "2026-12-11T11:35:00Z"
+    closed_at: "2026-12-11T11:35:00Z"
+    sprint: 5
+    summarized: false
 
 last_activity: "/gse:tests"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T11:35:00Z"            # ISO 8601 timestamp
