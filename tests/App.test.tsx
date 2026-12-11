@@ -13,6 +13,7 @@ const api = vi.hoisted(() => ({
   fetchExpenses: vi.fn(),
   addExpense: vi.fn(),
   fetchBalances: vi.fn(),
+  settleUp: vi.fn(), // TASK-024 / REQ-007 AC8 (sprint 6)
 }));
 
 vi.mock("../src/api", () => api);
@@ -186,5 +187,43 @@ describe("App", () => {
     const { container } = render(<App />);
     expect(await section("Members").findByText(name)).toBeTruthy();
     expect(container.querySelector("script")).toBeNull();
+  });
+});
+
+// TASK-024 / REQ-007 AC8 (sprint 6) — the Settle-up section: a button that reveals the payments.
+describe("Settle-up section (REQ-007 AC8)", () => {
+  it("TST-058 the button reveals one line per payment, in the endpoint's order", async () => {
+    api.fetchMembers.mockResolvedValue(members("Alice", "Bob", "Carol"));
+    api.settleUp.mockResolvedValue([
+      { from_member_id: 2, to_member_id: 1, amount_cents: 2000 },
+      { from_member_id: 3, to_member_id: 1, amount_cents: 3500 },
+    ]);
+    render(<App />);
+    const settle = section("Settle-up");
+    fireEvent.click(await settle.findByRole("button", { name: /Show settle-up/i }));
+    await waitFor(() => expect(api.settleUp).toHaveBeenCalled());
+    const list = await settle.findByRole("list", { name: /settle-up payments/i });
+    const lines = within(list)
+      .getAllByRole("listitem")
+      .map((li) => li.textContent?.trim() ?? "");
+    expect(lines).toEqual(["Bob → Alice 20.00", "Carol → Alice 35.00"]);
+  });
+
+  it("TST-059 shows an explicit empty state when nothing is owed", async () => {
+    api.settleUp.mockResolvedValue([]);
+    render(<App />);
+    const settle = section("Settle-up");
+    fireEvent.click(await settle.findByRole("button", { name: /Show settle-up/i }));
+    expect(await settle.findByText(/Nothing to settle up\./)).toBeTruthy();
+  });
+
+  it("TST-060 shows a settle-up API error without crashing", async () => {
+    api.settleUp.mockRejectedValue(new Error("internal error"));
+    render(<App />);
+    const settle = section("Settle-up");
+    fireEvent.click(await settle.findByRole("button", { name: /Show settle-up/i }));
+    const alert = await settle.findByRole("alert");
+    expect(alert.textContent).toContain("internal error");
+    expect(screen.getByRole("heading", { name: "Members" })).toBeTruthy();
   });
 });
