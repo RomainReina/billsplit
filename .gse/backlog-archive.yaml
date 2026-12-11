@@ -430,3 +430,68 @@ items:
     code_coverage: 98.0
     summary: "84/84 tests pass; the dev/production CSP split covered by TST-061 (policy)."
   github_issue: null
+
+- id: TASK-025
+  title: "First deploy — put BillSplit on a public address (advisor #5)"
+  description: "Advisor ticket #5: the project has no public address yet; a first deploy on the course server fits in one task. Deploy the single container (REQ-101) so the app is reachable by URL (the demo's presentation.html currently points at localhost). Uses /gse:deploy (Hetzner/Coolify)."
+  artefact_type: config
+  sprint: 7
+  priority: should
+  complexity: 2
+  traces:
+    implements: [REQ-101]
+    derives_from: [REQ-101]
+  acceptance_criteria: "The app answers HTTP 200 at a public URL; GET /api/settle-up and the page work there; the deploy is recorded (server, app URL) so it can be re-run."
+  status: delivered
+  requires_review: false
+  delivered_at: "2026-12-11T16:50:00Z"
+  completed_at: "2026-12-11T16:40:00Z"
+  origin: advisor
+  origin_ref: https://github.com/RomainReina/billsplit/issues/5
+  git:
+    branch: gse/sprint-07/config/deploy
+    branch_status: active
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: 5
+  test_evidence:
+    status: pass
+    timestamp: "2026-12-11T15:55:00Z"
+    pass_rate: 100
+    code_coverage: 0
+    summary: "Deployed to https://miniproject-learnerv05.gse.streamtex.org — Coolify build healthy, / HTTP 200, /api/health ok, /api/settle-up live. REQ-101 verified by the deploy (not a unit). NOTE: tutor data REJECTS learnerv05 (requires vNN) -> /data NOT persisted; the DB resets on redeploy (user accepted)."
+- id: TASK-009
+  title: README and demo script
+  description: Pitch, how to run, live address, known limits; 5-7 min demo script.
+  artefact_type: doc
+  sprint: 7
+  priority: should
+  complexity: 1
+  traces:
+    implements:
+    - REQ-009
+    derives_from:
+    - INT-001
+  acceptance_criteria: The README shows the pitch, how to run the app, the live address and the known limits; a 5-7 min demo script lists the steps to show.
+  status: delivered
+  requires_review: false
+  delivered_at: "2026-12-11T16:50:00Z"
+  completed_at: "2026-12-11T16:40:00Z"
+  origin: plan
+  origin_ref: docs/plan.md#T9
+  git:
+    branch: gse/sprint-07/docs/readme-demo
+    branch_status: active
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    timestamp: "2026-12-11T16:05:00Z"
+    pass_rate: 100
+    code_coverage: 98.0
+    summary: "86/86 tests pass; the README + demo script covered by TST-063 (policy, 2 tests). The live address (REQ-009 AC3) answered 200 at the deploy."
