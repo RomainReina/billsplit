@@ -38,6 +38,7 @@ workflow:
     - {activity: preview, reason: "no UI task."}
     - {activity: tests, reason: "doc-only — no testable behaviour."}
     - {activity: review, reason: "the doc task requires_review: false (complexity 1); no code to review."}
+    - {activity: produce, reason: "the sprint's work was an ad-hoc doc task executed via /gse:task (the ad-hoc path, outside the standard workflow); PRODUCE did not run."}
 
 coherence:
   last_evaluated: "2026-12-11T14:11:00Z"
