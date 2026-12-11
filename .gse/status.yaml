@@ -2324,7 +2324,7 @@ sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 
 task_status_snapshot: {TASK-010: open, TASK-011: open, TASK-012: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-021: planned, TASK-023: planned}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 8).
 
 # Review findings counter (used by hooks)
-review_findings_open: 16               # /gse:review sprint 5: 1 HIGH (RVW-1610) + 5 MEDIUM (RVW-1607/1608/1609/1621/1622) open this sprint, plus 16 carried sprint-3 MEDIUMs (TASK-021). Decremented by /gse:fix. (LOW findings are tracked but not counted.)
+review_findings_open: 3               # sprint-8 debt pass: the 16 carried sprint-3 MEDIUMs are mostly closed (10 fixed now, 3 earlier); 3 residual (RVW-1408/1409/1418/1421-class test+process items).
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

@@ -27,15 +27,25 @@ export function splitEqually(amountCents: number, orderedIds: number[]): Map<num
   return shares;
 }
 
+// Order participant ids by member join order (ascending) then split equally. This is the ONE place
+// the "sort to join order, then largest-remainder" coupling lives (RVW-1519) — both `splitExpense`
+// (per-expense shares) and `computeBalances` (net balances) go through it, so the money rule cannot
+// drift between them (REQ-008's one-money-rule).
+function orderedSplit(amountCents: number, participantIds: number[]): Array<[number, number]> {
+  const orderedIds = [...participantIds].sort((a, b) => a - b);
+  const shares = splitEqually(amountCents, orderedIds);
+  // `orderedIds` is exactly the map's key set, so `get(id)` is never undefined (RVW-1507).
+  return orderedIds.map((id) => [id, shares.get(id) as number]);
+}
+
 // DES-009 / DEC-021 (REQ-008): each participant's share of ONE expense — the SAME rule as the
 // balances use (`splitEqually`), so the split shown per expense can never disagree with the
 // balances. One definition of money. The shares sum to exactly `amountCents`.
 export function splitExpense(amountCents: number, participantIds: number[]): Share[] {
-  const orderedIds = [...participantIds].sort((a, b) => a - b);
-  const shares = splitEqually(amountCents, orderedIds);
-  // `orderedIds` is exactly the map's key set, so `get(id)` is never undefined (RVW-1507): no fallback.
-  // If splitEqually ever returned an incomplete map, this would surface as `undefined`, not a silent 0.
-  return orderedIds.map((id) => ({ member_id: id, share_cents: shares.get(id) as number }));
+  return orderedSplit(amountCents, participantIds).map(([member_id, share_cents]) => ({
+    member_id,
+    share_cents,
+  }));
 }
 
 // Each member's net balance: what they paid minus what they owe on the expenses they share.
@@ -51,13 +61,12 @@ export function computeBalances(members: Member[], expenses: Expense[]): Balance
     const payer = byId.get(expense.payer_id);
     if (payer) payer.balance_cents += expense.amount_cents;
 
-    // Participant order does not affect the split (design §Inform-tier): compute on the set,
-    // ordered by member join order (ascending id) so the largest-remainder cent is deterministic.
-    const orderedIds = [...expense.participant_ids].sort((a, b) => a - b);
-    const shares = splitEqually(expense.amount_cents, orderedIds);
-    for (const id of orderedIds) {
+    // Participant order does not affect the split (design §Inform-tier): the shared helper
+    // (RVW-1519) orders by member join order (ascending id) and splits with largest remainder, so
+    // the cent is deterministic — and the balance and per-expense rules cannot drift.
+    for (const [id, share] of orderedSplit(expense.amount_cents, expense.participant_ids)) {
       const participant = byId.get(id);
-      if (participant) participant.balance_cents -= shares.get(id) ?? 0;
+      if (participant) participant.balance_cents -= share;
     }
   }
 
