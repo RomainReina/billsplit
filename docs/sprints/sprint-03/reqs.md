@@ -234,7 +234,11 @@ _Requirements quality pass (Step 7.5, requirements-analyst, 2026-12-11): RVW-110
 - **OQ-006** — What look and feel should the first page have, and how should the three sections be laid out?
   - resolves_in: DESIGN
   - impact: cosmetic
-  - status: pending
+  - status: resolved
   - raised_at: REQ-007
-  - question: "Plain/minimal styling, or a reference to match? One page with three sections, or separate views (members / add expense / balances)?"
-  - note: "_No style guide exists; `src/style.css` is currently the starter's._"
+  - resolved_at: "2026-12-11"
+  - resolved_in: DESIGN
+  - answer: "One scrollable page with three stacked sections — Members (list + add-member form), Add expense (form), Balances (list) — styled with minimal plain CSS in src/style.css; no router, no visual framework."
+  - answered_by: user
+  - confidence: High
+  - traces: [DES-006, DEC-019]

@@ -420,3 +420,24 @@
 - **Traces:** derives_from: [advisor ticket #4, INT-001] · impacts: [TASK-008, PLN-003, docs/plan.md]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-019 — The first page is one scrollable page with three stacked sections
+
+- **Sprint:** 3
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design (Step 0 Open Questions Gate + Step 4)
+- **Branch:** gse/sprint-03/integration
+- **Decision:** the first BillSplit page is a **single route** with **three stacked sections** — Members (list + add-member form), Add expense (form), Balances (list) — styled with **minimal plain CSS**, no router and no visual framework.
+- **Context:** sprint 3's front end is unbuilt (the page is the starter "Items" screen). OQ-006 (raised at REQS from REQ-007) asked for the look/layout; advisor ticket #4 scoped the three screens.
+- **Options considered:** one page, three stacked sections (chosen) · one page with three tabs · separate routes (/members, /expenses, /balances) · a user-described style.
+- **Chosen:** one page, three stacked sections, minimal plain CSS.
+- **Excluded alternative:** separate routes with a router — credible and more "app-like", but it adds a routing dependency and per-page navigation the demo does not need; excluded because the three screens fit one scroll and the UI task is 1 pt.
+- **Rationale:** the user's choice at the DESIGN Gate (the OQ-006 resolution). Cost: the page is a single view, not a multi-page app.
+- **Consequence horizon:** **now** — one small component tree; the balances update in place for the demo; **3 months** — a router/framework is easy to add if more screens appear; **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Low cost — layout is cheap to change.
+- **Review trigger:** if the page needs more than three sections, or a second route becomes necessary.
+- **Traces:** derives_from: [OQ-006, REQ-007, advisor ticket #4] · impacts: [DES-006, TASK-008]
+- **Status:** accepted
+- **Decided by:** user

@@ -11,13 +11,13 @@ goal: "Sprint 3 — the first BillSplit page: members, add-expense and balances 
 tasks:
   - id: TASK-008
     order: 1
-    complexity: 1
+    complexity: 2
     branch: gse/sprint-03/feat/ui
 
 budget:
-  total: 1
+  total: 2
   consumed: 0
-  remaining: 1
+  remaining: 2
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -26,8 +26,9 @@ workflow:
     - {activity: assess, completed_at: "2026-12-11T08:13:03Z", notes: "gap analysis over 10 goals: 5 covered / 2 partial / 1 at risk / 2 uncovered (UI + README); 0 new tasks"}
     - {activity: plan, completed_at: "2026-12-11T08:20:53Z", notes: "PLN-003; sprint 3 = TASK-008 (UI) only, 1 pt (user choice); advisor ticket #4 accepted and scopes TASK-008 to members + add-expense + balances; docs/plan.md reconciled; risks[2] cleared and risks[5] corrected"}
     - {activity: reqs, completed_at: "2026-12-11T08:26:46Z", notes: "REQ-007 added (feature ui, Must, 6 ACs incl. add-member + output-encoding + empty states) and REQ-103 added (browser compatibility); requirements-analyst pass RVW-1101..1107 (0 HIGH / 3 MEDIUM / 4 LOW) resolved in-activity; TASK-008.traces.implements -> [REQ-007]"}
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+    - {activity: design, completed_at: "2026-12-11T08:28:04Z", notes: "OQ-006 resolved (DES-006/DEC-019: one page, three stacked sections, minimal plain CSS); DES-007 (page calls the server only via src/api.ts) + DES-008 (re-read after mutation); security pass RVW-1201..1203 (0 HIGH / 1 MEDIUM / 2 LOW) resolved in-activity (output-encoding control amended into DES-006, CSP constraint, demo-data note); TASK-008 re-sized 1 -> 2 pts (tactical replan); design approved"}
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:
@@ -35,6 +36,7 @@ coherence:
   scope_changes:
     - {timestamp: "2026-12-11T08:20:53Z", trigger: advisor-ticket, description: "Advisor ticket #4 accepted into sprint 3 and linked to TASK-008 (github_issue 4); TASK-008 re-scoped to the 3 screens the existing API supports (members, add-expense, balances); the settle-up screen deferred until TASK-006. Sprint scope = TASK-008 only (user choice), narrower than the earlier seeded UI+README.", budget_impact: "0"}
     - {timestamp: "2026-12-11T08:20:53Z", trigger: sprint-promotion, description: "Reconciliation carried from sprint 2: risks[2] (SUPERSEDED) cleared; risks[5] corrected (the UI's requirement trace is now sprint-3 REQS, not sprint-4); docs/plan.md rewritten to sprint 3 = the first page.", budget_impact: "0"}
+    - {timestamp: "2026-12-11T08:28:04Z", trigger: tactical-replan, description: "TASK-008 re-sized 1 -> 2 pts at DESIGN on the REQS-closure coach advise: REQ-007 now carries 6 acceptance criteria (incl. the add-member form and output-encoding) plus REQ-103. Sprint 3 budget 2/3.", budget_impact: "+1"}
   alerts: []
 
 risks:
