@@ -395,5 +395,5 @@ items:
       timestamp: "2026-12-11T15:55:00Z"
       pass_rate: 100
       code_coverage: 0
-      summary: "Deployed to https://miniproject-v05.gse.streamtex.org — Coolify build healthy, / HTTP 200, /api/health ok, /api/settle-up live. REQ-101 verified by the deploy (not a unit). /data persisted via tutor data."
+      summary: "Deployed to https://miniproject-learnerv05.gse.streamtex.org — Coolify build healthy, / HTTP 200, /api/health ok, /api/settle-up live. REQ-101 verified by the deploy (not a unit). NOTE: tutor data REJECTS learnerv05 (requires vNN) -> /data NOT persisted; the DB resets on redeploy (user accepted)."
 

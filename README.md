@@ -19,9 +19,11 @@ npm start             # serves the built app on :3000 (data in ./data/app.db)
 
 ## Live
 
-**https://miniproject-v05.gse.streamtex.org**
+**https://miniproject-learnerv05.gse.streamtex.org**
 
-Deployed as one container (linux/arm64) on the course server; the SQLite database lives under **`/data`**, so it survives redeploys.
+Deployed as one container (linux/arm64) on the course server.
+
+> **Note on data:** the course helper `tutor data` (which mounts a persistent `/data` so the SQLite DB survives redeploys) **rejects the identifier `learnerv05`** — it requires the `v` + two-digit form (`v05`). With `learnerv05`, the database **resets on each redeploy**. To make it persist, set `DEPLOY_USER=v05` and re-run the deploy + `tutor data`.
 
 ## Known limits
 
