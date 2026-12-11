@@ -546,3 +546,24 @@
 - **Traces:** derives_from: [OQ-008, REQ-003] · impacts: [DES-010, TASK-006]
 - **Status:** accepted
 - **Decided by:** user (approved at the sprint-5 DESIGN Gate; shown the two-solution worked example first)
+
+### DEC-025 — Sprint work has been committed directly on `main` (`protect_main` not enforced); PRODUCE runs branch-only
+
+- **Sprint:** 5
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:produce (discovered at TASK-006 Step 2 — Git Setup)
+- **Branch:** gse/sprint-05/feat/settle-up
+- **Decision:** Accept and record two deviations, then continue correctly: (a) the sprint-5 **planning artefacts** (plan/reqs/design/tests, and the coach/health bookkeeping) were committed **directly on `main`** rather than on `gse/sprint-05/integration`; (b) PRODUCE for TASK-006 runs **branch-only in the main checkout** rather than in a dedicated worktree, as sprint 3 did (DEC-020).
+- **Context:** `config.yaml → git.strategy: worktree` and `protect_main: true`, but there are **no active git hooks**, so nothing enforced the guardrail — commits to `main` succeeded silently. By the time TASK-006 began, `gse/sprint-05/integration` was **11 commits behind `main`**; branching TASK-006 from the integration branch as prescribed would have produced a feature branch with **none of the sprint-5 documents**.
+- **Options considered:** continue on `main` (the status quo) · rewrite `main` to move the artefacts onto the integration branch (rejected — a history rewrite / force-push is Emergency tier, refused) · **fast-forward the integration branch to `main`, record the deviation, and run TASK-006 branch-only from a consistent integration branch** (chosen).
+- **Chosen:** fast-forward `gse/sprint-05/integration` to `main` (clean ancestor) and produce TASK-006 branch-only from it.
+- **Excluded alternative:** rewriting history to relocate the commits — destructive to shared history (Emergency tier, no override; the user would have to do it outside the agent).
+- **Rationale:** the artefacts are already on `main` and `main` is the release line; a fast-forward makes the integration branch consistent again and keeps the **production** work on a feature branch, so no new sprint work lands on `main`. The root cause — `protect_main` with no hook — is flagged for `/gse:audit`.
+- **Consequence horizon:** **now** — the integration branch is consistent; TASK-006's commits are on a feature branch; the drift is on the record; **3 months** — the drift will recur at every activity until a hook (or `/gse:pause`-style discipline) enforces `protect_main`; **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Low cost for this sprint; the underlying guardrail gap needs a real fix (hook or config), not a per-activity note.
+- **Review trigger:** if any future activity commits documentation work on `main`, or if a `protect_main` hook is added — re-run `/gse:audit` and close this out.
+- **Traces:** derives_from: [TASK-006] · impacts: [PLN-005, TASK-006] · supersedes: []
+- **Status:** accepted
+- **Decided by:** agent (recorded at PRODUCE; a guardrail gap, not a user choice)

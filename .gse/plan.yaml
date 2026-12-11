@@ -20,8 +20,8 @@ tasks:
 
 budget:
   total: 3
-  consumed: 0
-  remaining: 3
+  consumed: 1
+  remaining: 2
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -32,8 +32,9 @@ workflow:
     - {activity: reqs, completed_at: "2026-12-11T11:00:00Z", notes: "REQ-003 re-taken (DEC-023: exact <=8 non-zero balances, greedy fallback beyond; AC4 = the RVW-211 counterexample that fails under greedy; capability and criteria now agree; approved) + REQ-102 metric widened to include GET /api/settle-up; OQ-008 raised for DESIGN (deterministic tie-break); TASK-013 delivered its REQS half."}
     - {activity: design, completed_at: "2026-12-11T11:20:00Z", notes: "DES-010: the settle-up algorithm in a pure server/settle-up.ts (exact <=8 via countNonZero guard, deterministic tie-break, bounded greedy fallback with a stated sum==0 precondition + bounded termination); DEC-024 (lexicographically smallest minimum); OQ-008 resolved; intent.md aligned (no longer 'greedy'); TASK-006 redefined + held at 1 pt; security pass 0 HIGH/1 MEDIUM/1 LOW, both folded in. TASK-013's DESIGN half delivered."}
     - {activity: tests, completed_at: "2026-12-11T11:35:00Z", notes: "Strategy: 9 new TSTs (TST-050..057) for the two changed REQs — AC1-AC6 + the DES-010 precondition + a REQ-102 perf test; TST-053 is the AC4 counterexample (fails under greedy); TST-050/051 supersede the archived TST-007/008. Strategy + TST-spec review passes not auto-triggered (web domain, budget<=15, <20 TSTs)."}
-  active: produce
-  pending: [review, deliver]
+    - {activity: produce, completed_at: "2026-12-11T12:10:00Z", notes: "TASK-006 delivered (atdd): 20ce43a the failing acceptance tests (TST-050..057), 645ca77 server/settle-up.ts + GET /api/settle-up; 77/77 tests pass (was 68). Scope Reconciliation aligned (4 files, all traced to REQ-003/REQ-102/DES-010). TASK-006 -> review; TASK-013 -> review (artefact-only production across REQS/DESIGN/TESTS, disposition revisited at REVIEW per the user's choice). Branch-only in the main checkout (DEC-020 practice); integration branch fast-forwarded to main first (the sprint-5 docs had been committed on main — recorded as DEC-025)."}
+  active: review
+  pending: [deliver]
   skipped:
     - {activity: preview, reason: "API-only sprint (GET /api/settle-up); no UI element in scope — the settle-up display stays deferred until after TASK-006. Preview will not run."}
 

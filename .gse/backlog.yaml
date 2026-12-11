@@ -27,7 +27,7 @@ items:
       - DEC-024
       - RVW-211
     acceptance_criteria: 'GET /api/settle-up returns the exact minimum: balances +55.00/-20.00/-35.00 -> 2 payments (Carol->Alice 35.00, Bob->Alice 20.00); the AC4 counterexample -8/-8/-7/+8/+15 -> exactly 3 payments (greedy would emit 4); >8 non-zero balances -> the bounded fallback (every balance cleared, at most debtors+creditors-1 payments); all-zero -> []; the shown minimum is deterministic (lexicographically smallest by (from_member_id, to_member_id)).'
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -35,10 +35,10 @@ items:
     origin_ref: docs/plan.md#T6
     git:
       branch: gse/sprint-05/feat/settle-up
-      branch_status: planned
+      branch_status: active
       worktree: null
-      worktree_status: null
-      last_commit: null
+      worktree_status: null   # branch-only (main checkout); no worktree per the project practice (DEC-020)
+      last_commit: 645ca77
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-007
@@ -190,7 +190,7 @@ items:
       - DEC-006
       - RVW-211
     acceptance_criteria: REQ-003, the sprint-2 design, TST-007/008, TASK-006 and intent.md all state the same settle-up rule; the counterexample [-8,-8,-7,+8,+15] yields 3 payments in an acceptance example; the chosen rule's cost is bounded and checked against REQ-102.
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -198,7 +198,7 @@ items:
     origin_ref: https://github.com/RomainReina/billsplit/issues/1
     git:
       branch: gse/sprint-05/docs/settle-up-rule
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
       last_commit: null
