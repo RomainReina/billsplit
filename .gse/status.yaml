@@ -7,8 +7,8 @@ current_sprint: 3                      # PLAN promoted sprint 3 at 2026-12-11T08
 current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — sprint 3 delivered (plan.yaml completed); LC02 -> LC03 at /gse:deliver
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-11-0932.yaml"   # filename of the active checkpoint
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                    # filename of the active checkpoint (cleared by /gse:resume 2026-12-11)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -2012,8 +2012,8 @@ activity_history:                      # list of { activity, completed_at, sprin
     notes: "Sprint 3 integration. Axe 1: TASK-020 (fix the dev-server CSP, RVW-1419, 1 pt, config) + TASK-021 (the sprint-3 MEDIUM set, 2 pts, code) added to the pool. Axe 2: no-op BY DESIGN — the compound route was local export only, so no draft file exists and nothing was submitted upstream. Axe 3: nothing persisted (the LEARN proposal is unanswered; no user-led evidence)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 3 promotion, 2026-12-11) per the rule; the MOOT sprint-2 value (3) is superseded.
-task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: delivered, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open}   # Refreshed at /gse:pause (record repair): TASK-008 -> delivered; TASK-020/021 added at /gse:integrate. TASK-001..005, TASK-008 archived in backlog-archive.yaml.
+sessions_without_progress: 1           # /gse:resume 2026-12-11: no tracked TASK progressed since the snapshot (TASK-008 was archived at delivery, not progressed) -> incremented per the mechanical rule. MOOT: sprint 3 is delivered and plan.yaml.status is completed; /gse:plan --strategic resets it at the next promotion.
+task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: delivered, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open}   # Refreshed at /gse:resume 2026-12-11. TASK-001..005 + TASK-008 archived in backlog-archive.yaml; TASK-020/021 added at /gse:integrate.
 
 # Review findings counter (used by hooks)
 review_findings_open: 16               # sprint-3 TASK-008: CRITICAL (RVW-1401) + 3 HIGH (RVW-1402..1404) fixed at /gse:fix; RVW-1406 (traceability) fixed when wiring DELIVER; 16 MEDIUM (RVW-1405, 1407..1421) remain open (carried). LOW (RVW-1422..1437) tracked but not counted.
