@@ -2317,6 +2317,133 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T10:36:00Z"
     sprint: 5
     summarized: false
+  # --- /gse:collect closure (sprint-5 opening) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:collect"
+    decision: disabled
+    observation: "Axis disabled by user choice; no preamble evaluated."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-11T10:35:00Z"
+    closed_at: "2026-12-11T10:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No divergence — collect produced no user Gate; the sprint-4 dispositions matched the declared profile."
+    evidence: "profile_drift_signals: {} (empty)"
+    severity: low
+    timestamp: "2026-12-11T10:35:00Z"
+    closed_at: "2026-12-11T10:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:collect"
+    decision: advise
+    observation: "Sprint 5 returns to the full 3-pt policy (the first since sprint 1), but its budget is partly decision-pending: TASK-006's 1 pt is CONDITIONAL on TASK-013's Gate, and TASK-013 is an unprecedented task type (a requirement-reconciliation across five artefacts)."
+    evidence: "docs/plan.md S5 'T6 — 1 pt holds only if TASK-013 chooses a bounded rule'; TASK-013 {requirement, 2 pts}; budget_per_sprint 3"
+    recommended_action: "Record TASK-006's conditional in PLN-005 risks[] (done) and re-size it at the sprint-5 DESIGN close once the rule is fixed."
+    severity: medium
+    timestamp: "2026-12-11T10:35:00Z"
+    closed_at: "2026-12-11T10:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:collect"
+    decision: advise
+    observation: "NEW forward risk for the very next activities: TASK-013's acceptance criterion, read literally, targets artefacts inside FROZEN sprints — TST-007/008 live only in docs/archive/sprint-01/test-strategy.md, and the settle-up interface contract in the archived sprint-2 design (both immutable). The alignment must write the CARRIED sprint-5 artefacts (reqs.md REQ-003, design.md) + docs/intent.md, and SUPERSEDE TST-007/008 with a new sprint-5 TST id rather than editing the archive (P6: ids never reused, sprint artefacts immutable once delivered)."
+    evidence: "TASK-013.acceptance 'REQ-003, the sprint-2 design, TST-007/008, TASK-006 and intent.md all state the same settle-up rule'; TST-007/008 only in docs/archive/sprint-01/test-strategy.md"
+    recommended_action: "At REQS/DESIGN: edit only the carried sprint-5 artefacts + intent.md; supersede TST-007/008; lift REQ-003 reviewed -> approved."
+    severity: medium
+    timestamp: "2026-12-11T10:35:00Z"
+    closed_at: "2026-12-11T10:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No new measurement at this opening; the sprint-4 reading (improving) is already recorded."
+    evidence: "review archives: sprint-01..04; test_pass_rate 10 (68/68)"
+    severity: low
+    timestamp: "2026-12-11T10:35:00Z"
+    closed_at: "2026-12-11T10:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "Carried, not re-advised — the counter-integrity failure is already HIGH and pending."
+    evidence: "counters_last_write 2026-12-10T14:15:36.336045Z"
+    severity: high
+    timestamp: "2026-12-11T10:35:00Z"
+    closed_at: "2026-12-11T10:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:collect"
+    decision: advise
+    observation: "NEW record-integrity defect in the seeded opening artefacts: their provenance line was carried verbatim from the source instead of rewritten — all three claimed 'Sprint Consolidation from docs/sprints/sprint-03/…' and 'carried from sprint 3' while their frontmatter correctly reads carried_from: 4 and they do contain sprint-4's REQ-008. [ORCHESTRATOR FIX at /gse:plan --strategic: the three sprint-05 header notes corrected to sprint-04.]"
+    evidence: "sprint-05/{reqs,design,test-strategy} L18/19/18 before the fix; not recorded in sprint-04/compound.md"
+    recommended_action: "Raise the Sprint Consolidation template defect (the 'seeded from <source>' line is inherited, not rewritten) as a COMPOUND Axe 2 methodology-feedback item."
+    severity: low
+    timestamp: "2026-12-11T10:35:00Z"
+    closed_at: "2026-12-11T10:35:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No cadence signal yet — a fresh session's first close."
+    evidence: "first sprint-5 close; sessions_without_progress 0"
+    severity: low
+    timestamp: "2026-12-11T10:35:00Z"
+    closed_at: "2026-12-11T10:35:00Z"
+    sprint: 5
+    summarized: false
+  # --- sprint promotion (/gse:plan --strategic, sprint 5) — coach invocation ---
+  - axis: sprint_velocity
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: advise
+    observation: "Cross-sprint velocity reads clean by construction, not by performance: every close shows ~100% of its accepted budget, but the accepted budget was re-baselined mid-sprint each time and the review/fix work booked 0 points — so the trend measures scope-keeping, not throughput. The metric-design note that should have fixed this was deferred to COMPOUND Axe 2 at the sprint-4 promotion and dropped."
+    evidence: "delivered vs policy: S1 3/3, S2 4/3, S3 2/3, S4 2/2 (67% of policy); re-baseline each sprint; the sprint-4 compound's four Axe-2 themes omit the note"
+    recommended_action: "Read the trend against the fixed 3-pt policy (or record review/fix effort as points); pick the metric-design note up explicitly at the sprint-5 COMPOUND Axe 2."
+    severity: medium
+    timestamp: "2026-12-11T10:40:00Z"
+    closed_at: "2026-12-11T10:40:00Z"
+    sprint: 5
+    summarized: false
+  - axis: quality_trends
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: advise
+    observation: "The 4-archive reading points two ways: density reversed for the first time (18.5 -> 12.0) and the top-severity tail shrank (S3's 1 CRITICAL + 3 HIGH -> S4's 1 HIGH), but the failure CLASS is invariant — every sprint's highest finding is a self-certification defect about the agent's own evidence, never a coding defect."
+    evidence: "density 9.0 -> 17.3 -> 18.5 -> 12.0; top-severity 3H -> 1H -> 1C+3H -> 1H; ai_integrity 9.0 -> 8.5 -> 6.5 -> 8.5"
+    recommended_action: "Carry the class, not the count: TASK-013 is the first falsifiability-critical moment — record the counterexample [-8,-8,-7,+8,+15] as an acceptance example that FAILS under greedy and PASSES under the chosen rule."
+    severity: medium
+    timestamp: "2026-12-11T10:40:00Z"
+    closed_at: "2026-12-11T10:40:00Z"
+    sprint: 5
+    summarized: false
+  - axis: workflow_health
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: skip
+    observation: "No new cross-sprint flow signal; sprint 4 ran a canonical flow and PLN-005's promotion ran collect -> assess -> plan adopting the seeded folder. Skips are recorded + sanctioned; the record-completion class was advised at the go close."
+    evidence: "PLN-004 completed ends at deliver, active null; PLN-005 workflow [collect, assess, plan], skipped []"
+    severity: low
+    timestamp: "2026-12-11T10:40:00Z"
+    closed_at: "2026-12-11T10:40:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sustainability
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: skip
+    observation: "No cadence/absence drift; the sprint-2 outlier remains resolved. Sprints 3/4/5 run back-to-back inside one ~2.5h block but each is 2-3 pts and the block total stays within the anchor."
+    evidence: "health-history 4 entries (3/4/2/2); S3 08:11->09:35, S4 09:45->10:25, S5 opening 10:34->10:40; budget_per_sprint 3"
+    severity: low
+    timestamp: "2026-12-11T10:40:00Z"
+    closed_at: "2026-12-11T10:40:00Z"
+    sprint: 5
+    summarized: false
 
 last_activity: "/gse:integrate"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T10:30:00Z"            # ISO 8601 timestamp

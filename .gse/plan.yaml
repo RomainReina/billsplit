@@ -5,7 +5,7 @@ version: 1
 id: "PLN-005"
 sprint: 5
 mode: full
-status: draft
+status: active
 goal: "Sprint 5 — settle-up: re-take the rule, then build GET /api/settle-up (the demo's last step)."
 
 tasks:

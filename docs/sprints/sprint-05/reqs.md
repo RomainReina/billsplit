@@ -15,7 +15,7 @@ gse:
 
 # Requirements — Sprint 5
 
-> This file was **seeded** by `/gse:compound` Step 4.5 — Sprint Consolidation from `docs/sprints/sprint-03/reqs.md`. It holds the complete current state of the project's requirements carried from sprint 3; no requirement was added, changed or retired by the seeding itself.
+> This file was **seeded** by `/gse:compound` Step 4.5 — Sprint Consolidation from `docs/sprints/sprint-04/reqs.md`. It holds the complete current state of the project's requirements carried from sprint 4; no requirement was added, changed or retired by the seeding itself.
 >
 > REQ-001..099 functional · REQ-101..199 non-functional. IDs project-unique, never reused.
 > Carry-over: this file holds the complete current state of the project's requirements (every REQ, active and retired). `Since` = the sprint that created a REQ (never changes); `Changed` = the last sprint that modified it.
