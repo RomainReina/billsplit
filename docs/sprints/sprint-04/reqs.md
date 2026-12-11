@@ -167,7 +167,7 @@ gse:
   3. Given an uneven split (10.00 among Alice/Bob/Carol, member join order), then the shares are Alice 3.34, Bob 3.33, Carol 3.33 (largest remainder, ties by member join order) — the **same rule** as the balances (REQ-002 AC3).
   4. Given a single-participant repayment (Bob pays Alice 20.00, payer Bob, sole participant Alice), then Alice's share is 20.00; given a payer who is not a participant (Alice pays 30.00 shared only by Bob/Carol), then the shares are Bob 15.00 and Carol 15.00 (AC2's sum invariant holds in both).
   5. Given the expenses listing, when its response is read, then each expense carries each participant's share **from the server** (an API-level test asserts the shares and that they sum exactly) — the page renders what the server returns.
-- **Traces:** derives_from (TASK-022) | related_to (REQ-002, REQ-007) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-022) | related_to (REQ-002, REQ-007) | tested_by (TST-042, TST-043, TST-044, TST-045, TST-046, TST-047, TST-049) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -190,14 +190,14 @@ gse:
 - **Feature:** balances
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 4 — Metric widened to include `GET /api/expenses` (carrying the per-expense `shares` of REQ-008); TST-048 added.
 - **Type:** non-functional
 - **Category:** performance
 - **Metric:** p95 response time of `GET /api/balances` **and `GET /api/expenses` (with the per-expense `shares` field, REQ-008)** (display rounding included)
 - **Target:** <= 300 ms, p95 over 20 warm sequential requests, single client, on a seeded dataset of 1,000 expenses
-- **Measurement:** timing test on the seeded dataset
+- **Measurement:** timing test on the seeded dataset (file-backed SQLite, TST-048)
 - **Priority:** Should
-- **Traces:** derives_from (TASK-005) | tested_by (TST-023) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-005, TASK-022) | tested_by (TST-023, TST-048) | supersedes (—) | superseded_by (—)
 
 ### REQ-103 — The page works in a current desktop browser
 - **Feature:** ui
@@ -206,7 +206,7 @@ gse:
 - **Changed:** —
 - **Type:** non-functional
 - **Category:** compatibility
-- **Metric:** the page renders and its three sections work in a current desktop browser
+- **Metric:** the page renders and its **four** sections work in a current desktop browser
 - **Target:** current stable Chromium and Firefox (the browsers used in the demo); no legacy-browser support
 - **Measurement:** the jsdom render test for the three sections plus one manual check in a browser at PREVIEW
 - **Priority:** Should
@@ -227,9 +227,9 @@ _None yet._
 | REQ-005 | members     | sprint 1 | DES-003 | TST-010, 011, 012, 013 | approved | — |
 | REQ-006 | api-errors  | sprint 2 | DES-003, DES-004 | TST-026, 027, 028, 029, 030, 031 | approved | — |
 | REQ-007 | ui          | sprint 3 | DES-006, DES-007, DES-008 | TST-033..038, 041 | approved | — |
-| REQ-008 | expense-split | sprint 4 | DES-009 | pending (TESTS) | approved | — |
+| REQ-008 | expense-split | sprint 4 | DES-009 | TST-042..047, 049 | approved | — |
 | REQ-101 | deployment  | sprint 1 | DES-002 | TST-018 | approved | — |
-| REQ-102 | balances    | sprint 1 | DES-001 | TST-023 | approved | — |
+| REQ-102 | balances    | sprint 1 | DES-001 | TST-023, 048 | approved | — |
 | REQ-103 | ui          | sprint 3 | DES-006 | TST-040 | approved | — |
 
 ## Quality Coverage Matrix
@@ -267,6 +267,11 @@ _Requirements quality pass (Step 7.5, requirements-analyst, sprint 4): RVW-1201.
 - **OQ-007** — How are the per-expense shares exposed by the server?
   - resolves_in: DESIGN
   - impact: architectural
-  - status: pending
+  - status: resolved
   - raised_at: REQ-008
-  - question: "A new `shares: [{ member_id, share_cents }]` field on `GET /api/expenses`, a new route (`GET /api/expenses/:id/split`), or a `splitExpense()` exported from `balances.ts`?"
+  - resolved_at: "2026-12-11"
+  - resolved_in: DESIGN
+  - answer: "An additive `shares: [{ member_id, share_cents }]` field on `GET /api/expenses`, computed by `splitExpense()` (server-side, beside balances.ts). The POST response does not carry shares."
+  - answered_by: user
+  - confidence: High
+  - traces: [DES-009, DEC-021]

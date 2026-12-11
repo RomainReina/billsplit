@@ -11,13 +11,13 @@ goal: "Sprint 4 — show each expense's participants and their shares on the pag
 tasks:
   - id: TASK-022
     order: 1
-    complexity: 1
+    complexity: 2
     branch: gse/sprint-04/feat/expense-split
 
 budget:
   total: 2
-  consumed: 0
-  remaining: 2
+  consumed: 2
+  remaining: 0
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -28,12 +28,15 @@ workflow:
     - {activity: reqs, completed_at: "2026-12-11T09:55:00Z", notes: "REQ-008 added (feature expense-split, Must, 5 ACs); requirements-analyst RVW-1201..1210 (0 HIGH / 5 MEDIUM / 5 LOW) all resolved in-activity; OQ-007 raised -> DESIGN; reqs.md -> approved."}
     - {activity: design, completed_at: "2026-12-11T10:00:00Z", notes: "OQ-007 resolved; DES-009 + DEC-021 — GET /api/expenses gains an additive shares[] field via a splitExpense() helper (the same largest-remainder rule as computeBalances, one source of truth). TASK-022 re-sized 1 -> 2 pts (the coach's estimate-class caveat confirmed at DESIGN: server helper + contract + API tests + page + jsdom tests). design approved."}
     - {activity: tests, completed_at: "2026-12-11T10:05:00Z", notes: "strategy carried; TST-042..TST-048 added (7) for REQ-008: splitExpense unit tests (even sum, largest remainder, single-participant/payer-not-participant), a GET /api/expenses shares integration test, the page's per-participant-line jsdom test, a one-source-of-truth policy test, and a REQ-102 expenses-listing performance test. No STRATEGY/TST-SPEC review trigger fired. test-strategy approved."}
-  active: produce
-  pending: [review, deliver]
+    - {activity: produce, completed_at: "2026-12-11T10:10:00Z", notes: "TASK-022 produced on gse/sprint-04/feat/expense-split: splitExpense() in balances.ts (reuses splitEqually — one money rule); GET /api/expenses gains shares[] (DES-009); the page lists each participant with their share. 67/67 tests (14 files), typecheck 0, coverage 63.2%. Budget 2/2. TASK-022 -> review."}
+    - {activity: review, completed_at: "2026-12-11T10:15:00Z", notes: "7 perspectives + devil's advocate (isolated): 24 findings (0 CRITICAL + 1 HIGH + 11 MEDIUM + 12 LOW); TASK-022 -> fixing."}
+    - {activity: fix, completed_at: "2026-12-11T10:20:00Z", notes: "HIGH + all 11 MEDIUM fixed (RVW-1501..1512); 68/68 tests; TASK-022 -> done."}
+  active: deliver
+  pending: []
   skipped: [{activity: preview, reason: "user choice — a small change to an already-previewed page (sprint 3's PREVIEW covered it); PRODUCE will show the result on http://localhost:3000"}]
 
 coherence:
-  last_evaluated: "2026-12-11T09:50:00Z"
+  last_evaluated: "2026-12-11T10:15:00Z"
   scope_changes:
     - {timestamp: "2026-12-11T10:00:00Z", trigger: tactical-replan, description: "TASK-022 re-sized 1 -> 2 pts at DESIGN on the coach's estimate-class caveat (confirmed: a new server helper splitExpense() + the /api/expenses contract change + API-level tests + the page's per-participant lines + jsdom tests). Sprint 4 budget 2/3.", budget_impact: "+1"}
   alerts: []
@@ -44,4 +47,4 @@ risks:
   - "The per-expense split shares the money rule with balances.ts (largest remainder, ties by member join order) — the DESIGN must keep ONE source of truth, or the page and the server can drift (a sprint-3 lesson)."
 
 created: "2026-12-11T09:50:00Z"
-updated: "2026-12-11T09:50:00Z"
+updated: "2026-12-11T10:15:00Z"

@@ -1,7 +1,11 @@
 // The page talks to the server only through these functions (DES-007).
 export type Item = { id: number; title: string; created_at: string };
 export type Member = { id: number; name: string };
-export type Expense = {
+export type Share = { member_id: number; share_cents: number };
+
+// What POST /api/expenses returns — the row it stored, with NO shares (DES-009 exposes the split on
+// the GET listing only). Kept distinct from `Expense` so addExpense()'s type does not promise shares.
+export type CreatedExpense = {
   id: number;
   description: string;
   amount_cents: number;
@@ -9,6 +13,9 @@ export type Expense = {
   participant_ids: number[];
   created_at: string;
 };
+
+// What GET /api/expenses returns: each expense plus its per-participant shares (REQ-008 / DES-009).
+export type Expense = CreatedExpense & { shares: Share[] };
 export type Balance = { member_id: number; name: string; balance_cents: number };
 
 // Surface the API's `{error}` message when it has one (REQ-006 / REQ-007 AC5).
@@ -67,7 +74,7 @@ export type NewExpense = {
   participant_ids: number[];
 };
 
-export async function addExpense(expense: NewExpense): Promise<Expense> {
+export async function addExpense(expense: NewExpense): Promise<CreatedExpense> {
   const res = await fetch("/api/expenses", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
