@@ -27,8 +27,10 @@ workflow:
     - {activity: plan, completed_at: "2026-12-11T08:20:53Z", notes: "PLN-003; sprint 3 = TASK-008 (UI) only, 1 pt (user choice); advisor ticket #4 accepted and scopes TASK-008 to members + add-expense + balances; docs/plan.md reconciled; risks[2] cleared and risks[5] corrected"}
     - {activity: reqs, completed_at: "2026-12-11T08:26:46Z", notes: "REQ-007 added (feature ui, Must, 6 ACs incl. add-member + output-encoding + empty states) and REQ-103 added (browser compatibility); requirements-analyst pass RVW-1101..1107 (0 HIGH / 3 MEDIUM / 4 LOW) resolved in-activity; TASK-008.traces.implements -> [REQ-007]"}
     - {activity: design, completed_at: "2026-12-11T08:28:04Z", notes: "OQ-006 resolved (DES-006/DEC-019: one page, three stacked sections, minimal plain CSS); DES-007 (page calls the server only via src/api.ts) + DES-008 (re-read after mutation); security pass RVW-1201..1203 (0 HIGH / 1 MEDIUM / 2 LOW) resolved in-activity (output-encoding control amended into DES-006, CSP constraint, demo-data note); TASK-008 re-sized 1 -> 2 pts (tactical replan); design approved"}
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - {activity: preview, completed_at: "2026-12-11T08:40:33Z", notes: "scaffold-as-preview: a runnable one-page shell in src/App.tsx (three sections, placeholder data, stubs marked PREVIEW:). UX pass RVW-1301..1307 (0 HIGH / 3 MEDIUM / 4 LOW) resolved in the shell (status/error surface, empty states, amount affordance, balance-sign legend, aria-describedby). typecheck 0; 51/51 tests. DEV-FLOW DEFECT found: the server CSP (default-src 'self') blocks Vite's inline dev preamble -> npm run dev blanks; the production build renders fine. preview approved."}
+    - {activity: tests, completed_at: "2026-12-11T08:40:33Z", notes: "strategy carried; TST-033..TST-040 added (8) for REQ-007 (6 ACs, jsdom unit tests) + REQ-103 (e2e manual) + the DES-007 policy test. No STRATEGY/TST-SPEC review trigger fired (domain web, budget 2, 8 TSTs, no quality_gap). Strategy approved."}
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:

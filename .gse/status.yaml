@@ -1884,8 +1884,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 3
     summarized: false
 
-last_activity: "/gse:design"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T08:28:04Z"            # ISO 8601 timestamp
+last_activity: "/gse:tests"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:40:33Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1911,7 +1911,15 @@ activity_history:                      # list of { activity, completed_at, sprin
   - activity: design
     completed_at: "2026-12-11T08:28:04Z"
     sprint: 3
-    notes: "OQ-006 resolved by the user (DES-006/DEC-019: one scrollable page, three stacked sections, minimal plain CSS, no router/framework); DES-007 (page reaches the server only via src/api.ts) and DES-008 (re-read from the server after a mutation, no local ledger); security pass RVW-1201..1203 (0 HIGH / 1 MEDIUM / 2 LOW) resolved in-activity — output-encoding control (React text nodes, no dangerouslySetInnerHTML) amended into DES-006 + a regression TST at TESTS, plus a server-CSP constraint and a demo-data note; TASK-008 re-sized 1 -> 2 pts (tactical replan). design approved."
+    notes: "OQ-006 resolved by the user (DES-006/DEC-019: one scrollable page, three stacked sections, minimal plain CSS, no router/framework); DES-007 (page reaches the server only via src/api.ts) and DES-008 (re-read from the server after a mutation, no local ledger); security pass RVW-1201..1203 (0 HIGH / 1 MEDIUM / 2 LOW) resolved in-activity — output-encoding control (React text nodes, no raw-HTML injection props) amended into DES-006 + a regression TST at TESTS, plus a server-CSP constraint and a demo-data note; TASK-008 re-sized 1 -> 2 pts (tactical replan). design approved."
+  - activity: preview
+    completed_at: "2026-12-11T08:40:33Z"
+    sprint: 3
+    notes: "scaffold-as-preview: a runnable one-page shell in src/App.tsx (three sections: Members + add-member form, Add expense, Balances; placeholder data and stub handlers marked PREVIEW:). UX heuristic pass RVW-1301..1307 (0 HIGH / 3 MEDIUM / 4 LOW) resolved in the shell (status/error surface, empty states, amount affordance, balance-sign legend, aria-describedby). Evidence: typecheck 0, 51/51 tests. DEV-FLOW DEFECT found and recorded (not TASK-008): the server CSP (default-src 'self') blocks Vite's inline dev preamble, so npm run dev renders blank; the production build is CSP-safe. preview approved."
+  - activity: tests
+    completed_at: "2026-12-11T08:40:33Z"
+    sprint: 3
+    notes: "strategy carried (web: 50/30/15/5, coverage 60%, Vitest); TST-033..TST-040 added (8): TST-033..038 jsdom unit tests for REQ-007's 6 ACs, TST-039 a policy test for the DES-007 api.ts boundary, TST-040 the REQ-103 manual e2e browser check. No STRATEGY/TST-SPEC review trigger fired. test-strategy approved."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 3 promotion, 2026-12-11) per the rule; the MOOT sprint-2 value (3) is superseded.
