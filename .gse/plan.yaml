@@ -37,7 +37,7 @@ workflow:
     - {activity: preview, reason: "API-only sprint (GET /api/settle-up); no UI element in scope — the settle-up display stays deferred until after TASK-006. Preview will not run."}
 
 coherence:
-  last_evaluated: "2026-12-11T10:40:00Z"
+  last_evaluated: "2026-12-11T11:20:00Z"
   scope_changes: []
   alerts: []
 

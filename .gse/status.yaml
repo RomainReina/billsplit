@@ -2527,6 +2527,88 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T11:00:00Z"
     sprint: 5
     summarized: false
+  # --- /gse:design closure (sprint-5 DES-010) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:design"
+    decision: disabled
+    observation: "Axis disabled by user choice; no preamble evaluated."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-11T11:20:00Z"
+    closed_at: "2026-12-11T11:20:00Z"
+    sprint: 5
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:design"
+    decision: advise
+    observation: "Threshold reached on abstraction_capability, direction consistent across two sprints: the declared value is abstract-first, but the user repeatedly works FROM the concrete artefact and asks for it before deciding — a concrete example at the REQS Gate (DEC-023 approved only after greedy vs minimum were shown), then at this DESIGN Gate 'what does lexicographically mean here?', a request to see the diff before approving, and the two-solution worked example that resolved OQ-008 (DEC-024)."
+    evidence: "profile.yaml abstraction_capability: abstract-first; DEC-023 'shown the concrete greedy-vs-minimum example first'; DEC-024 'shown the two-solution worked example first'; reqs.md OQ-008 answer carries the worked example; user 'what does lexicographically mean here?' + diff request"
+    recommended_action: "Consider /gse:hug --update to set abstraction_capability: concrete-first (or a standing preference for a worked example before any Gate); independently, lead PRODUCE/TESTS explanations with a worked example rather than a principle."
+    severity: low
+    timestamp: "2026-12-11T11:20:00Z"
+    closed_at: "2026-12-11T11:20:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "RESOLVED, not escalated: the conditional-estimate risk has dissolved — TASK-013 chose the BOUNDED rule, TASK-006 sits in the branch where its 1 pt is valid and was re-estimated at DESIGN and held. Sprint 5 stays exactly 3/3 with no mid-sprint re-size."
+    evidence: "plan.yaml budget {total 3, consumed 0}; TASK-006 complexity 1 redefined at DESIGN; DEC-023 bounded choice"
+    severity: low
+    timestamp: "2026-12-11T11:20:00Z"
+    closed_at: "2026-12-11T11:20:00Z"
+    sprint: 5
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "Flow is canonical (collect -> assess -> plan -> reqs -> design; PREVIEW content-forced skip). CARRIED, not re-raised: the reqs-close item (REQ-003 approved ahead of the independent requirements-analyst pass) is UNCHANGED — the pass's findings still have not landed, so REQ-003 moved through DESIGN into TESTS approved on the agent's own synthesis. Minor: coherence.last_evaluated has not advanced past PLAN time across two closes. [ORCHESTRATOR: the analyst pass is still in flight; coherence.last_evaluated updated at this close.]"
+    evidence: "plan.yaml workflow.completed [collect..design], skipped [preview], active tests; reqs.md carries only the sprint-4 analyst note; design.md Security Notes = RVW-1601/1602 (security, not analyst)"
+    severity: low
+    timestamp: "2026-12-11T11:20:00Z"
+    closed_at: "2026-12-11T11:20:00Z"
+    sprint: 5
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "No new archive — the DESIGN-layer security pass is not a review archive; n=4 series unchanged. The sprint-5 failure-class counter-measure is mid-flight: REQ-003 AC4 + DES-010's determinism/bounded-termination clauses are written but not yet tested."
+    evidence: "review archives sprint-01..04; design.md ## Security Notes 0 HIGH/1 MED/1 LOW"
+    severity: low
+    timestamp: "2026-12-11T11:20:00Z"
+    closed_at: "2026-12-11T11:20:00Z"
+    sprint: 5
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "No new acceptance-streak reading; the carried HIGH's factual basis CHANGED — the deterministic backstop no longer flagged staleness at this close (4 transitions, below 5). Carried as an update. The close shows deliberate disposition (worked example requested, diff shown, security MEDIUM triaged into DES-010)."
+    evidence: "counters health transitions_since_last_write 4 (< 5) -> not stale; DEC-024 Decided by: user; RVW-1601 folded in"
+    severity: low
+    timestamp: "2026-12-11T11:20:00Z"
+    closed_at: "2026-12-11T11:20:00Z"
+    sprint: 5
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "No new DEC-typed deviation — DESIGN ran its canonical steps (Open Questions Gate, Step 5.5 security pass, Inform-Tier Summary of 6 accepted decisions); no methodology-deviation DEC in sprint 5 yet."
+    evidence: "decisions.md methodology-deviation [DEC-007, DEC-013, DEC-017, DEC-020]; DEC-023/024 architectural"
+    severity: low
+    timestamp: "2026-12-11T11:20:00Z"
+    closed_at: "2026-12-11T11:20:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:design"
+    decision: skip
+    observation: "No cadence drift — sprint 5 ran collect 10:34 -> design 11:20 (~46 min), no pause, 3 pts at policy. The three back-to-back sprints continue in one unbroken block begun 08:11, consistent with the ~1 pt ~= 1h anchor."
+    evidence: "sprint-5 closes 10:34..11:20; sessions_without_progress 2; budget_per_sprint 3"
+    severity: low
+    timestamp: "2026-12-11T11:20:00Z"
+    closed_at: "2026-12-11T11:20:00Z"
+    sprint: 5
+    summarized: false
 
 last_activity: "/gse:design"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T11:20:00Z"            # ISO 8601 timestamp
