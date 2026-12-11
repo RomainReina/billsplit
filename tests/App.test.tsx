@@ -1,26 +1,25 @@
 // @vitest-environment jsdom
-// Page test: the server calls are replaced by fakes (vi.mock), so the test runs without a server.
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+// Page test for the sprint-3 PREVIEW shell (TASK-008).
+// The shell renders placeholder data and does not call src/api.ts yet, so no
+// mock is needed. PRODUCE rewires the page to src/api.ts and this test grows
+// the real add-member / add-expense assertions (TESTS wires the TST ids).
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import App from "../src/App";
-
-vi.mock("../src/api", () => ({
-  fetchItems: vi.fn(async () => [{ id: 1, title: "Existing item", created_at: "" }]),
-  createItem: vi.fn(async (title: string) => ({ id: 2, title, created_at: "" })),
-}));
 
 afterEach(cleanup);
 
-describe("App", () => {
-  it("shows the items from the server", async () => {
+describe("App (preview shell)", () => {
+  it("renders the three sections of the page", () => {
     render(<App />);
-    expect(await screen.findByText("Existing item")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Members" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Add expense" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Balances" })).toBeTruthy();
   });
 
-  it("adds an item from the form", async () => {
+  it("shows placeholder members and balances", () => {
     render(<App />);
-    fireEvent.change(screen.getByLabelText("New item"), { target: { value: "New one" } });
-    fireEvent.click(screen.getByRole("button", { name: "Add" }));
-    expect(await screen.findByText("New one")).toBeTruthy();
+    expect(screen.getByText("Alice")).toBeTruthy();
+    expect(screen.getByText(/Carol: -35\.00/)).toBeTruthy();
   });
 });

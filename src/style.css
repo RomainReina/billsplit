@@ -1,4 +1,10 @@
 body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-form { display: flex; gap: 0.5rem; align-items: center; }
+form { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
 input { flex: 1; padding: 0.4rem; }
 [role="alert"] { color: #b00020; }
+section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #ddd; }
+h2 { margin-bottom: 0.25rem; }
+.hint { color: #666; font-size: 0.85rem; margin: 0 0 0.5rem; }
+.empty { color: #666; font-style: italic; margin: 0 0 0.5rem; }
+ul { padding-left: 1.1rem; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
