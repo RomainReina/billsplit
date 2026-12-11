@@ -83,6 +83,20 @@ describe("settle-up (REQ-003 / DES-010)", () => {
     ]);
   });
 
+  // TST-053c — RVW-1610: DEC-024 is scoped to the partitions the solver ENUMERATES (zero-sum groups,
+  // settled greedily), not to "all minimum solutions". Balances -600/-400/+500/+500 admit a single
+  // minimum partition but multiple within-group splits; the shipped solver returns the lex-smallest
+  // among the enumerated partitions, which is NOT the true global lex-min (1->3,100),(1->4,500),(2->3,400).
+  // This test pins the narrowed contract so the wording and the behaviour cannot drift apart again.
+  it("TST-053c pins the enumerated-partition tie-break (DEC-024 as narrowed by RVW-1610)", () => {
+    const result = settleUp(balances([[1, -600], [2, -400], [3, 500], [4, 500]]));
+    expect(result).toEqual([
+      { from_member_id: 1, to_member_id: 3, amount_cents: 500 },
+      { from_member_id: 1, to_member_id: 4, amount_cents: 100 },
+      { from_member_id: 2, to_member_id: 4, amount_cents: 400 },
+    ]);
+  });
+
   // TST-054 — REQ-003 AC5: the shown solution is valid (clears all, creditor-ward, positive).
   it("TST-054 applies the shown payments to clear every balance", () => {
     const input = balances([[1, -800], [2, -800], [3, -700], [4, 800], [5, 1500]]);
@@ -106,6 +120,14 @@ describe("settle-up (REQ-003 / DES-010)", () => {
     ]);
     expect(countNonZero(input)).toBe(9); // the branch guard selects the fallback
     const result = settleUp(input);
+    // RVW-1609: AC6 requires every FALLBACK payment be creditor-ward and strictly positive — assert
+    // the per-payment property here (it was only checked on the exact-branch counterexample before).
+    const before = new Map(input.map((b) => [b.member_id, b.balance_cents]));
+    for (const p of result) {
+      expect(p.amount_cents).toBeGreaterThan(0); // strictly positive
+      expect(before.get(p.from_member_id)).toBeLessThan(0); // pays from a debtor
+      expect(before.get(p.to_member_id)).toBeGreaterThan(0); // creditor-ward
+    }
     const net = applyPayments(input, result);
     for (const b of input) expect(net.get(b.member_id)).toBe(0); // every balance cleared
     expect(result.length).toBeLessThanOrEqual(4 + 5 - 1); // <= debtors + creditors - 1

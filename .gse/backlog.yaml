@@ -195,7 +195,7 @@ items:
       derives_from:
       - DEC-006
       - RVW-211
-    acceptance_criteria: REQ-003, the sprint-2 design, TST-007/008, TASK-006 and intent.md all state the same settle-up rule; the counterexample [-8,-8,-7,+8,+15] yields 3 payments in an acceptance example; the chosen rule's cost is bounded and checked against REQ-102.
+    acceptance_criteria: REQ-003, DES-010, TST-050/TST-051 (which supersede the archived TST-007/008 — those are frozen and cannot be edited, Sprint Freeze), TASK-006 and intent.md all state the same settle-up rule; the counterexample [-8,-8,-7,+8,+15] yields 3 payments in an acceptance example (TST-053); the chosen rule's cost is bounded and checked against REQ-102. (RVW-1607: the original wording named the frozen TST-007/008 as artefacts to align — restated to name the superseding TST-050/051.)
     status: fixing
     requires_review: true
     delivered_at: null

@@ -52,9 +52,9 @@ _Derived from the two REQs changed this sprint. TST-050/TST-051 supersede the ar
 - **Supersedes:** TST-007 (archived sprint 1).
 
 ### TST-051 — Settle-up returns 3 payments for the 4-member example
-- **Level:** integration
+- **Level:** unit
 - **Validates:** REQ-003 (AC2)
-- **Given/When/Then:** given +40.00 (Alice), +10.00 (Bob), -30.00 (Carol), -20.00 (Dave), when `GET /api/settle-up` is called, then it returns 3 payments: Carol -> Alice 30.00, Dave -> Alice 10.00, Dave -> Bob 10.00.
+- **Given/When/Then:** given +40.00 (Alice), +10.00 (Bob), -30.00 (Carol), -20.00 (Dave), when `settleUp` runs, then it returns 3 payments: Carol -> Alice 30.00, Dave -> Alice 10.00, Dave -> Bob 10.00. *(Level corrected `integration` -> `unit` at FIX — RVW-1608: the test calls the module directly, not the HTTP route; TST-050 covers the route.)*
 - **File:** `tests/settle-up.test.ts`
 - **Supersedes:** TST-008 (archived sprint 1).
 
@@ -75,6 +75,18 @@ _Derived from the two REQs changed this sprint. TST-050/TST-051 supersede the ar
 - **Validates:** REQ-003 (AC4) + the DEC-024 tie-break (OQ-008)
 - **Given/When/Then:** given balances -10.00 / -10.00 / +10.00 / +10.00 (two equally-minimal 2-payment solutions), when `settleUp` runs, then it returns Alice -> Carol 10.00 then Bob -> Dave 10.00 — the lexicographically smallest by `(from_member_id, to_member_id)`.
 - **File:** `tests/settle-up.test.ts`
+
+### TST-053c — The tie-break is scoped to the enumerated partitions (DEC-024 as narrowed)
+- **Level:** unit
+- **Validates:** REQ-003 (AC4) + DEC-024 as narrowed by RVW-1610
+- **Given/When/Then:** given balances -6.00 (Alice/1), -4.00 (Bob/2), +5.00 (Carol/3), +5.00 (Dave/4), when `settleUp` runs, then it returns `(1→3, 500),(1→4, 100),(2→4, 400)` — the lex-smallest among the partitions the solver **enumerates**, which is NOT the true global lex-min `(1→3,100),(1→4,500),(2→3,400)`. Pins the narrowed contract so wording and behaviour cannot drift apart again.
+- **File:** `tests/settle-up.test.ts`
+
+### TST-053 canary — Greedy emits 4, the exact branch emits 3 (RVW-1621)
+- **Level:** unit (falsifiability canary; not a REQ-validating test)
+- **Validates:** the TST-053 falsifiability (evidence artefact)
+- **Given/When/Then:** given the AC4 counterexample, a verbatim greedy settle-up emits **4** payments while `settleUp` emits **3** — making the discrimination reproducible in the repository rather than in review prose. (The TASK-006 ATDD red was structural — "Cannot find module" — so it proved ordering, not falsifiability.)
+- **File:** `tests/settle-up-falsifiability.test.ts`
 
 ### TST-054 — The shown solution clears every balance
 - **Level:** unit

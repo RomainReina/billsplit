@@ -287,10 +287,10 @@ _Requirements quality pass (Step 7.5, requirements-analyst, sprint 4): RVW-1201.
   - raised_at: REQ-003 (sprint 5)
   - resolved_at: "2026-12-11"
   - resolved_in: DESIGN
-  - answer: "Among all minimum-transfer solutions, show the one whose payment list, sorted by (from_member_id, to_member_id), is lexicographically smallest, and emit the list in that order. Worked example: balances −10/−10/+10/+10 has two 2-payment solutions — Alice→Carol + Bob→Dave, and Alice→Dave + Bob→Carol — and the rule picks the first (Alice→Carol). This makes the output independent of the solver's enumeration, so tests can pin it exactly."
+  - answer: "Among the minimum-transfer **partitions the solver enumerates** (zero-sum groups of non-zero balances, settled greedily within each), show the one whose payment list, sorted by (from_member_id, to_member_id), is lexicographically smallest, and emit the list in that order. Worked example: balances −10/−10/+10/+10 has two 2-payment solutions — Alice→Carol + Bob→Dave, and Alice→Dave + Bob→Carol — and the rule picks the first (Alice→Carol: sorted list (1,3) < (1,4)). This makes the output independent of the solver's enumeration **order**. *(Narrowed at sprint-5 FIX — RVW-1610: the original answer said "among all minimum solutions"; the shipped `exactSettle` enumerates partitions and does not generate every within-group split, so the contract is scoped to the enumerated partitions — see DEC-024's amendment and TST-053c.)*"
   - answered_by: user
   - confidence: High
-  - traces: [DES-010, DEC-024]
+  - traces: [DES-010, DEC-024, TST-053c]
 
 _Sprint-5 requirements quality pass (Step 7.5, requirements-analyst, run **inline** — the spawned sub-agent never returned this session): RVW-1603..1606 — **0 HIGH / 2 MEDIUM / 2 LOW**, all resolved in-activity: **RVW-1603** (AC1's payment order contradicted the DEC-024 tie-break — reordered to Bob→Alice then Carol→Alice), **RVW-1604** (AC1-AC3 said "the app shows" though the page section is deferred per REQ-007 — restated as API-level, verified by `GET /api/settle-up`), **RVW-1605** (REQ-102's settle-up measurement: the cost driver is non-zero balances, not the expense count — noted), **RVW-1606** (test-strategy level note said 8 TSTs while 9 exist — corrected). The affected test was re-checked: TST-050's expected order updated to match DEC-024. No finding touched the capability or an AC's meaning, so **REQ-003's approval is re-confirmed** (this closes the carried workflow_health item: the requirement is no longer solely agent-certified)._
 
