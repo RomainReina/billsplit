@@ -2,7 +2,7 @@ body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; 
 h1 { margin-bottom: 0.25rem; }
 form { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
 form p { margin: 0; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-input, select { padding: 0.4rem; border: 1px solid #bbb; border-radius: 4px; font: inherit; }
+input, select { padding: 0.4rem; border: 1px solid #767676; border-radius: 4px; font: inherit; }
 input { min-width: 12rem; }
 button { padding: 0.45rem 0.9rem; border: 1px solid #1a5fb4; background: #1a5fb4; color: #fff; border-radius: 4px; cursor: pointer; font: inherit; }
 button:hover:not(:disabled) { background: #14508f; }
@@ -24,6 +24,11 @@ ul { padding-left: 1.1rem; }
 .shares { list-style: none; padding-left: 0; margin: 0.15rem 0 0 0.9rem; color: #444; }
 .shares > li { font-size: 0.9rem; }
 .shares-amount { font-variant-numeric: tabular-nums; }
+/* RVW-1522: the share amount forms a right-aligned column so a long name does not wrap it. */
+.shares > li { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
 /* TASK-024 / REQ-007 AC8 (sprint 6): the settle-up payment list. */
 .settle-up { list-style: none; padding-left: 0; margin: 0.5rem 0 0; }
 .settle-up > li { font-variant-numeric: tabular-nums; margin-bottom: 0.2rem; }
+/* sprint-8 debt pass (RVW-1411/1413): the friendly error + the success notice. */
+.error { color: #b00020; }
+.notice { color: #1b5e20; }

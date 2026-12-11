@@ -263,7 +263,7 @@ _None yet._
 |-------------------|----------|--------------|-----------------|
 | Performance       | Partial  | REQ-102      | load/stress conditions limited to single client (MVP) |
 | Security          | Partial  | —            | no accounts by design (public shared list); description rendered as text (output-encoded) so no stored XSS; accepted for MVP (DEC-004) |
-| Reliability       | Yes      | REQ-001, REQ-004, REQ-006, REQ-101 | balances sum to 0 exactly (REQ-002 AC); concurrent writes are safe appends (REQ-004 AC3); the API reports honest status codes (REQ-006); **the 5,000-expense cap is enforced atomically** (REQ-001 AC5, DES-005) — the load-bearing mitigation DEC-005 depends on |
+| Reliability       | Yes      | REQ-001, REQ-004, REQ-006, REQ-008, REQ-101 | balances sum to 0 exactly (REQ-002 AC); **the per-expense shares sum exactly and share the balances' rule** (REQ-008 AC2/AC3 — one money rule); concurrent writes are safe appends (REQ-004 AC3); the API reports honest status codes (REQ-006); **the 5,000-expense cap is enforced atomically** (REQ-001 AC5, DES-005) — the load-bearing mitigation DEC-005 depends on |
 | Usability         | Yes      | REQ-001, REQ-006, REQ-007 | the error-message wording gap is **closed** — DES-004 fixed every client-visible literal (400 / 413 / 415 / capacity / 500), each asserted by a test; REQ-007 surfaces those messages on the page |
 | Maintainability   | Partial  | REQ-102      | coverage target set by the TESTS strategy |
 | Accessibility     | No       | —            | deferred (MVP, single-user demo); tracked as TASK-012 (sprint 6) |
