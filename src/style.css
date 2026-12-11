@@ -18,3 +18,9 @@ h2 { margin-bottom: 0.25rem; }
 .empty { color: #666; font-style: italic; margin: 0 0 0.5rem; }
 ul { padding-left: 1.1rem; }
 .amount { font-variant-numeric: tabular-nums; font-weight: 600; }
+.expenses { list-style: none; padding-left: 0; }
+.expenses > li { margin-bottom: 0.6rem; }
+.expense-line { margin: 0; }
+.shares { list-style: none; padding-left: 0; margin: 0.15rem 0 0 0.9rem; color: #444; }
+.shares > li { font-size: 0.9rem; }
+.shares-amount { font-variant-numeric: tabular-nums; }

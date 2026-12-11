@@ -10,6 +10,7 @@
 import type { Expense, Member } from "./db.js";
 
 export type Balance = { member_id: number; name: string; balance_cents: number };
+export type Share = { member_id: number; share_cents: number };
 
 // Split `amountCents` equally among `orderedIds` (already in member join order — ascending id).
 // Every participant gets floor(amount / n); the first `amount % n` participants (by join order)
@@ -24,6 +25,15 @@ export function splitEqually(amountCents: number, orderedIds: number[]): Map<num
     shares.set(id, base + (index < remainder ? 1 : 0));
   });
   return shares;
+}
+
+// DES-009 / DEC-021 (REQ-008): each participant's share of ONE expense — the SAME rule as the
+// balances use (`splitEqually`), so the split shown per expense can never disagree with the
+// balances. One definition of money. The shares sum to exactly `amountCents`.
+export function splitExpense(amountCents: number, participantIds: number[]): Share[] {
+  const orderedIds = [...participantIds].sort((a, b) => a - b);
+  const shares = splitEqually(amountCents, orderedIds);
+  return orderedIds.map((id) => ({ member_id: id, share_cents: shares.get(id) ?? 0 }));
 }
 
 // Each member's net balance: what they paid minus what they owe on the expenses they share.

@@ -2,7 +2,7 @@
 import express from "express";
 import type { NextFunction, Request, Response } from "express";
 import type { DatabaseSync } from "node:sqlite";
-import { computeBalances } from "./balances.js";
+import { computeBalances, splitExpense } from "./balances.js";
 import {
   addExpense,
   addItem,
@@ -162,7 +162,8 @@ export function createApp(db: DatabaseSync) {
   });
 
   app.get("/api/expenses", (_req, res) => {
-    res.json(listExpenses(db));
+    // DES-009 / DEC-021 (REQ-008): each expense carries its per-participant shares.
+    res.json(listExpenses(db).map((expense) => ({ ...expense, shares: splitExpense(expense.amount_cents, expense.participant_ids) })));
   });
 
   // Balances API (design §Interface Contracts): derived on read from the ledger; the balances sum

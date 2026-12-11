@@ -8,6 +8,7 @@ export type Expense = {
   payer_id: number;
   participant_ids: number[];
   created_at: string;
+  shares: { member_id: number; share_cents: number }[];
 };
 export type Balance = { member_id: number; name: string; balance_cents: number };
 

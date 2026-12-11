@@ -38,6 +38,14 @@ describe("policy", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("TST-047 — the per-expense split is computed server-side only (no client-side money arithmetic, REQ-008)", () => {
+    const offenders = walk("src").filter((f) => {
+      const text = readFileSync(f, "utf8");
+      return /splitExpense|splitEqually|largest[-\s]?remainder|remainder\s*%/.test(text);
+    });
+    expect(offenders).toEqual([]);
+  });
+
   it("TST-020b — server/balances.ts is a pure domain module: no runtime import at all", () => {
     // RVW-962 / RVW-902: the module header claims balances.ts is "a pure domain module — no
     // Express and no SQL", but nothing enforced it. TST-020 above only greps for a runtime

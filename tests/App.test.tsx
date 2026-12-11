@@ -29,7 +29,18 @@ beforeEach(() => {
   vi.clearAllMocks();
   api.fetchMembers.mockResolvedValue(members("Alice", "Bob"));
   api.fetchExpenses.mockResolvedValue([
-    { id: 1, description: "Dinner", amount_cents: 9000, payer_id: 1, participant_ids: [1, 2], created_at: "" },
+    {
+      id: 1,
+      description: "Dinner",
+      amount_cents: 9000,
+      payer_id: 1,
+      participant_ids: [1, 2],
+      created_at: "",
+      shares: [
+        { member_id: 1, share_cents: 4500 },
+        { member_id: 2, share_cents: 4500 },
+      ],
+    },
   ]);
   api.fetchBalances.mockResolvedValue([
     { member_id: 1, name: "Alice", balance_cents: 5500 },
@@ -125,6 +136,38 @@ describe("App", () => {
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toContain("name is required");
     expect(screen.getByRole("heading", { name: "Members" })).toBeTruthy();
+  });
+
+  it("TST-046 renders one line per participant with their share", async () => {
+    api.fetchMembers.mockResolvedValue([
+      { id: 1, name: "Alice" },
+      { id: 2, name: "Bob" },
+      { id: 3, name: "Carol" },
+    ]);
+    api.fetchExpenses.mockResolvedValue([
+      {
+        id: 1,
+        description: "meal",
+        amount_cents: 5000,
+        payer_id: 1,
+        participant_ids: [1, 2, 3],
+        created_at: "",
+        shares: [
+          { member_id: 1, share_cents: 1667 },
+          { member_id: 2, share_cents: 1667 },
+          { member_id: 3, share_cents: 1666 },
+        ],
+      },
+    ]);
+    render(<App />);
+    const expenses = section("Expenses");
+    await expenses.findByText(/meal/);
+    const lines = expenses
+      .getAllByRole("listitem")
+      .map((li) => li.textContent?.trim() ?? "");
+    expect(lines).toContain("Alice 16.67");
+    expect(lines).toContain("Bob 16.67");
+    expect(lines).toContain("Carol 16.66");
   });
 
   it("TST-041 lists the expenses with payer and participants", async () => {

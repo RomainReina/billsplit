@@ -213,11 +213,22 @@ export default function App() {
       <section aria-labelledby="expenses-heading">
         <h2 id="expenses-heading">Expenses</h2>
         {expenses.length > 0 ? (
-          <ul>
+          <ul className="expenses">
             {expenses.map((expense) => (
               <li key={expense.id}>
-                {expense.description}: <span className="amount">{formatCents(expense.amount_cents)}</span>{" "}
-                — paid by {nameOfMember(expense.payer_id)} for {participantNames(expense.participant_ids)}
+                <p className="expense-line">
+                  {expense.description}:{" "}
+                  <span className="amount">{formatCents(expense.amount_cents)}</span> — paid by{" "}
+                  {nameOfMember(expense.payer_id)} for {participantNames(expense.participant_ids)}
+                </p>
+                <ul className="shares">
+                  {expense.shares.map((share) => (
+                    <li key={share.member_id}>
+                      {nameOfMember(share.member_id)}{" "}
+                      <span className="shares-amount">{formatCents(share.share_cents)}</span>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
