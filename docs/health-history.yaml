@@ -1,0 +1,25 @@
+# GSE-One Health History — one entry per sprint close.
+# Read by `/gse/health --trend`. Overall = mean of the enabled dimensions (Full mode = 8).
+# Dimension values before sprint 4 are approximate where only the overall was recorded.
+
+entries:
+  - sprint: 1
+    overall: 8.5
+    dimensions: {requirements_coverage: 8.0, test_pass_rate: 9.0, design_debt: 8.0, review_findings: 6.0, complexity_budget: 10.0, traceability: 8.0, git_hygiene: 9.0, ai_integrity: 9.0}
+    recorded: "2026-12-10"
+    note: "foundation sprint; the mid-sprint readings were 6.3 -> 7.9 -> 8.5 (close)"
+  - sprint: 2
+    overall: 7.1
+    dimensions: {requirements_coverage: 6.3, test_pass_rate: 10.0, design_debt: 7.5, review_findings: 6.1, complexity_budget: 0.0, traceability: 8.0, git_hygiene: 10.0, ai_integrity: 8.5}
+    recorded: "2026-12-10"
+    note: "v0.2.0; 27-finding review; over-policy 4/3 budget (DEC-013); two 0-point fix cycles"
+  - sprint: 3
+    overall: 5.5
+    dimensions: {requirements_coverage: 6.3, test_pass_rate: 10.0, design_debt: 7.5, review_findings: 0.0, complexity_budget: 0.0, traceability: 6.0, git_hygiene: 8.0, ai_integrity: 6.5}
+    recorded: "2026-12-10"
+    note: "v0.3.0 (the page); the low point — 1 CRITICAL + 3 HIGH, all self-certification defects"
+  - sprint: 4
+    overall: 6.5
+    dimensions: {requirements_coverage: 7.3, test_pass_rate: 10.0, design_debt: 8.0, review_findings: 0.0, complexity_budget: 0.0, traceability: 8.0, git_hygiene: 10.0, ai_integrity: 8.5}
+    recorded: "2026-12-11"
+    note: "v0.4.0 (the per-expense split); UP — the HIGH fixed, the design drift resolved. review_findings is 0 because the 16 carried sprint-3 MEDIUMs (TASK-021) + 12 sprint-4 LOWs count as open; complexity_budget is 0 by construction."
