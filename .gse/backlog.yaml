@@ -80,7 +80,7 @@ items:
       derives_from:
       - INT-001
     acceptance_criteria: 'The page lists and adds members, adds an expense through the form, and shows the balances list; a jsdom test proves it. (The settle-up display is deferred to when TASK-006 exists — advisor ticket #4.)'
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
     completed_at: null

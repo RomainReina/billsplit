@@ -94,11 +94,26 @@ describe("App", () => {
     await waitFor(() => expect(api.fetchBalances).toHaveBeenCalledTimes(2));
   });
 
-  it("TST-036 shows each member's net balance and their sum", async () => {
+  it("TST-036 shows each member's net balance and their sum (sums to 0.00)", async () => {
+    api.fetchBalances.mockResolvedValue([
+      { member_id: 1, name: "Alice", balance_cents: 6000 },
+      { member_id: 2, name: "Bob", balance_cents: -3000 },
+      { member_id: 3, name: "Carol", balance_cents: -3000 },
+    ]);
     render(<App />);
-    expect(await section("Balances").findByText("55.00")).toBeTruthy();
-    expect(section("Balances").getByText("-20.00")).toBeTruthy();
-    expect(section("Balances").getByText(/Sum: 35\.00/)).toBeTruthy();
+    expect(await section("Balances").findByText("60.00")).toBeTruthy();
+    expect(section("Balances").getAllByText("-30.00")).toHaveLength(2);
+    expect(section("Balances").getByText(/Sum: 0\.00/)).toBeTruthy();
+  });
+
+  it("TST-036 shows 0.00 per member when there are no expenses", async () => {
+    api.fetchBalances.mockResolvedValue([
+      { member_id: 1, name: "Alice", balance_cents: 0 },
+      { member_id: 2, name: "Bob", balance_cents: 0 },
+    ]);
+    render(<App />);
+    expect(await section("Balances").findAllByText("0.00")).toHaveLength(2);
+    expect(section("Balances").getByText(/Sum: 0\.00/)).toBeTruthy();
   });
 
   it("TST-037 shows the API's message on a refused submission and does not crash", async () => {

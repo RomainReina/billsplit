@@ -1923,14 +1923,14 @@ activity_history:                      # list of { activity, completed_at, sprin
   - activity: produce
     completed_at: "2026-12-11T08:44:00Z"
     sprint: 3
-    notes: "TASK-008 produced (branch-only on gse/sprint-03/feat/ui — deviation from git.strategy: worktree, noted for REVIEW). src/api.ts gained members/expenses/balances functions + error surfacing (DES-007); src/App.tsx is the real page (fetch + re-read after a mutation DES-008; add member; add expense with payer + participants; live balances; output-encoded). atdd: TST-033..TST-038 (jsdom) + TST-039 (policy) green. 57/57 tests, typecheck 0, coverage 97.94%. Sprint budget 2/2. TASK-008 -> review. Scope Reconciliation skipped (no activity_start_sha recorded)."
+    notes: "TASK-008 produced (branch-only on gse/sprint-03/feat/ui — deviation from git.strategy: worktree, recorded as DEC-020). src/api.ts gained members/expenses/balances functions + error surfacing (DES-007); src/App.tsx is the real page (fetch + re-read after a mutation DES-008; add member; add expense with payer + participants; live balances; output-encoded). TEST-AFTER, not atdd (RVW-1402): the acceptance test and the code were committed together, with no red-first run. Evidence on the frozen review SHA: 59/59 tests (11 files); src coverage 62.85% stmts (App.tsx 92.95%, api.ts 0% — mocked, RVW-1407). Sprint budget 2/2. TASK-008: review -> fixing -> done. Scope Reconciliation run at /gse:fix (baseline 0e2ee15; no out-of-plan code deltas; AC7 amended into REQ-007)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 3 promotion, 2026-12-11) per the rule; the MOOT sprint-2 value (3) is superseded.
 task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: planned, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 3): TASK-008 -> planned. TASK-001..005 archived in .gse/backlog-archive.yaml, kept here as delivered for continuity.
 
 # Review findings counter (used by hooks)
-review_findings_open: 21               # sprint-3 TASK-008 review: 1 CRITICAL + 3 HIGH + 17 MEDIUM unresolved (RVW-1401..1421). LOW findings (RVW-1422..1437) are tracked but not counted. Decremented by /gse:fix.
+review_findings_open: 17               # sprint-3 TASK-008: the CRITICAL (RVW-1401) + 3 HIGH (RVW-1402..1404) were fixed at /gse:fix; 17 MEDIUM (RVW-1405..1421) remain open (carried). LOW (RVW-1422..1437) tracked but not counted. Decremented by /gse:fix.
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

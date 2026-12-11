@@ -320,6 +320,17 @@ RVW-1421 [MEDIUM] — The sprint's in-activity "0 HIGH" self-reviews are self-ce
 
 ---
 
+## Fix Pass (/gse:fix, 2026-12-11)
+
+| ID | severity | resolution |
+|---|---|---|
+| **RVW-1401** | CRITICAL | **FIXED** — `TST-036` re-fixtured to a zero-sum ledger (Alice +6000 / Bob −3000 / Carol −3000) asserting `Sum: 0.00`; a second case asserts 0.00 per member with no expenses. REQ-007 AC4 is now verified at the UI. |
+| **RVW-1402** | HIGH | **RESOLVED BY RECORDING** — the produce note corrected: the acceptance test and the code were committed together; recorded as **test-after**, not atdd. |
+| **RVW-1403** | HIGH | **FIXED** — one authoritative figure recorded on the review SHA: **59/59 tests (11 files)**; `src/**` coverage **62.85%** stmts (App.tsx 92.95%, api.ts 0% — mocked). |
+| **RVW-1404** | HIGH | **FIXED** — Scope Reconciliation run (baseline `0e2ee15`); the branch-only deviation recorded as **DEC-020**. |
+
+**Remaining open:** RVW-1405..1421 (17 MEDIUM) and RVW-1422..1437 (16 LOW) — carried, not fixed in this pass (the user scoped the fix to CRITICAL + HIGH). The MEDIUM set is the strongest candidate for a follow-up task (traceability wiring, `src/api.ts` tests, AC5 expense-path tests, the in-scope UX items).
+
 ## AI Integrity Findings (P16)
 
 Findings tagged `[AI-INTEGRITY]`: RVW-1401, RVW-1402, RVW-1403, RVW-1404, RVW-1405, RVW-1406, RVW-1408, RVW-1410, RVW-1411, RVW-1414, RVW-1417, RVW-1418, RVW-1419, RVW-1420, RVW-1421, RVW-1430, RVW-1431 (17).
