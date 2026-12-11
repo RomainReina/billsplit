@@ -422,7 +422,7 @@ items:
       implements: [REQ-003, REQ-007]
       derives_from: [TASK-006, DES-010, DEC-024]
     acceptance_criteria: "The page shows a Settle-up section listing the payments from GET /api/settle-up (from -> to with the amount, one line per payment); an explicit empty state when nothing is owed; the section reflects the current balances after an expense is added."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -430,10 +430,10 @@ items:
     origin_ref: sprint-5 close (demo finale)
     git:
       branch: gse/sprint-06/feat/settle-up-screen
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
-      last_commit: null
+      last_commit: 41a1e7e
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-025
