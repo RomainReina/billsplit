@@ -2169,8 +2169,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 4
     summarized: false
 
-last_activity: "/gse:tests"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T10:05:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:produce"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T10:10:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2201,6 +2201,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T10:05:00Z"
     sprint: 4
     notes: "strategy carried; TST-042..TST-048 added (7) for REQ-008 (splitExpense unit; the /api/expenses shares integration; the page lines jsdom; the one-source-of-truth policy; REQ-102 expenses-listing perf). No STRATEGY/TST-SPEC trigger. test-strategy approved."
+  - activity: produce
+    completed_at: "2026-12-11T10:10:00Z"
+    sprint: 4
+    notes: "TASK-022 produced on gse/sprint-04/feat/expense-split: splitExpense() in server/balances.ts (reuses splitEqually — one money rule); GET /api/expenses gains shares[] (DES-009/DEC-021); src/App.tsx lists each participant with their share. 67/67 tests (14 files), typecheck 0, coverage 63.2%. Budget 2/2. TASK-022 -> review. Scope Reconciliation skipped (no activity_start_sha — the branch-only deviation, DEC-020)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 4 promotion, 2026-12-11) per the rule.
