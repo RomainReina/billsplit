@@ -9,45 +9,6 @@
 
 
 items:
-  - id: TASK-006
-    title: "Build GET /api/settle-up (exact ≤ 8 non-zero balances, deterministic minimum; greedy fallback beyond)"
-    description: 'Build server/settle-up.ts (a pure module beside balances.ts) and the GET /api/settle-up route returning [{from_member_id, to_member_id, amount_cents}]. Rule (DEC-023): exact minimum when ≤ 8 members have a non-zero balance; bounded greedy fallback beyond (≤ debtors + creditors − 1 payments). Determinism (DEC-024): among minimal solutions, show the lexicographically smallest payment list sorted by (from_member_id, to_member_id). Balances come from balances.ts (one money rule). Aligned by TASK-013 at sprint 5 (was: "largest debtor pays largest creditor", DEC-006).'
-    artefact_type: code
-    sprint: 5
-    priority: must
-    complexity: 1
-    traces:
-      implements:
-      - REQ-003
-      - REQ-102
-      derives_from:
-      - INT-001
-      - DEC-006
-      - DEC-023
-      - DEC-024
-      - RVW-211
-    acceptance_criteria: 'GET /api/settle-up returns the exact minimum: balances +55.00/-20.00/-35.00 -> 2 payments (Carol->Alice 35.00, Bob->Alice 20.00); the AC4 counterexample -8/-8/-7/+8/+15 -> exactly 3 payments (greedy would emit 4); >8 non-zero balances -> the bounded fallback (every balance cleared, at most debtors+creditors-1 payments); all-zero -> []; the shown minimum is deterministic (lexicographically smallest by (from_member_id, to_member_id)).'
-    status: delivered
-    requires_review: true
-    delivered_at: "2026-12-11T12:55:00Z"
-    completed_at: "2026-12-11T12:45:00Z"
-    review_findings_fixed: 4
-    origin: plan
-    origin_ref: docs/plan.md#T6
-    git:
-      branch: gse/sprint-05/feat/settle-up
-      branch_status: deleted
-      worktree: null
-      worktree_status: null   # branch-only (main checkout); no worktree per the project practice (DEC-020)
-      last_commit: 645ca77
-      uncommitted_changes: 0
-    test_evidence:
-      status: pass
-      timestamp: "2026-12-11T12:00:00Z"
-      pass_rate: 100
-      code_coverage: 98.0
-      summary: "77/77 tests pass (16 files); coverage 98.0% stmts / 98.7% lines; settle-up.ts 98.6% lines (line 60 = the unreachable greedy-bound guard). TST-050..TST-057."
-    github_issue: null
   - id: TASK-007
     title: Persistence across reload and browsers
     description: SQLite under DATA_DIR; data survives a restart and is shared across browsers.
@@ -182,42 +143,6 @@ items:
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
-  - id: TASK-013
-    title: Re-take the settle-up decision and align REQ-003, design, tests and intent
-    description: 'Advisor ticket #1. DEC-006 requires the exact minimum number of transfers, but the sprint-2 design, TST-007/008, TASK-006 and intent.md still describe greedy, and the cost of exact settle-up (~2^n over non-zero balances) is not checked against REQ-102. Re-take the decision as a Gate (e.g. exact up to N non-zero balances with a stated fallback, or a lower member cap), add the RVW-211 counterexample ([-8,-8,-7,+8,+15] -> 3 payments) as an acceptance example, then align REQ-003, design.md, TST-007/008, TASK-006 and intent.md.'
-    artefact_type: requirement
-    sprint: 5
-    priority: must
-    complexity: 2
-    traces:
-      implements:
-      - REQ-003
-      - REQ-102
-      derives_from:
-      - DEC-006
-      - RVW-211
-    acceptance_criteria: REQ-003, DES-010, TST-050/TST-051 (which supersede the archived TST-007/008 — those are frozen and cannot be edited, Sprint Freeze), TASK-006 and intent.md all state the same settle-up rule; the counterexample [-8,-8,-7,+8,+15] yields 3 payments in an acceptance example (TST-053); the chosen rule's cost is bounded and checked against REQ-102. (RVW-1607 — the original wording named the frozen TST-007/008 as artefacts to align — restated to name the superseding TST-050/051.)
-    status: delivered
-    requires_review: true
-    delivered_at: "2026-12-11T12:55:00Z"
-    completed_at: "2026-12-11T12:45:00Z"
-    review_findings_fixed: 2
-    origin: advisor
-    origin_ref: https://github.com/RomainReina/billsplit/issues/1
-    git:
-      branch: gse/sprint-05/docs/settle-up-rule
-      branch_status: deleted
-      worktree: null
-      worktree_status: null
-      last_commit: null
-      uncommitted_changes: 0
-    test_evidence:
-      status: pass
-      timestamp: "2026-12-11T12:45:00Z"
-      pass_rate: 100
-      code_coverage: 98.0
-      summary: "Artefact-only task (no code); the sprint suite covers its output — 79/79 pass (campaign TCP-008). TST-050..057 + TST-053c."
-    github_issue: 1
   - id: TASK-014
     title: Enforce the 5,000-expense cap on the write path
     description: 'Advisor ticket #2. server/db.ts declares MAX_EXPENSES = 5_000 but nothing uses it; addExpense stored 5,001. Enforce the cap where expenses are written, with a boundary test, and set RVW-210 / DEC-005 to ''partially fixed'' until the test proves it. ABSORBED into TASK-004 (sprint 2) — same write path, one branch. OUTCOME: the work SHIPPED in v0.2.0 (TASK-004 delivered) and advisor issue #2 is CLOSED. This task keeps status `deferred` because it was never worked as its own task; its content is delivered.'
