@@ -14,7 +14,7 @@ gse:
   updated: "2026-12-11"
 ---
 
-# Design — Sprint 3
+# Design — Sprint 4
 
 > This file was **seeded** by `/gse:compound` Step 4.5 — Sprint Consolidation from `docs/sprints/sprint-03/design.md`. It carries **only the system-overview sections** (Architecture Overview, Component Diagram, Interface Contracts, Data Model, Shared State, Technology Choices), updated in place because they describe the whole current system.
 >
@@ -68,8 +68,8 @@ _Carried over from sprint 2._
 
 - **Provider:** Express API · **Consumer:** React SPA
 - **Contract:**
-  - `GET /api/expenses` → `200` `[{ id, description, amount_cents, payer_id, participant_ids[], created_at }]`
-  - `POST /api/expenses` body `{ description, amount_cents, payer_id, participant_ids[] }` → `201` `{ id, … }`
+  - `GET /api/expenses` → `200` `[{ id, description, amount_cents, payer_id, participant_ids[], created_at, shares: [{ member_id, share_cents }] }]` — the `shares` field is **DES-009 / DEC-021 (REQ-008)**, computed by `splitExpense()`. The **POST** response does NOT carry `shares`.
+  - `POST /api/expenses` body `{ description, amount_cents, payer_id, participant_ids[] }` → `201` `{ id, … }` (no `shares`)
   - **Errors:** `400 {error}` for any typed-validation failure **and for a capacity refusal** (the 5,001st expense); `413 {error}` for a body larger than the 102 400-byte configured limit; `415 {error}` for an unsupported request charset; any other 4xx → that status with `{"error":"request failed"}`; `500 {"error":"internal error"}` for an unexpected failure.
   - **Invariants:** `amount_cents` is a finite integer; every participant is a member; a repayment is payer = debtor, sole participant = creditor; the expense count never exceeds `MAX_EXPENSES` (5,000) — checked and inserted in one transaction.
 

@@ -1,8 +1,9 @@
-// The first BillSplit page (TASK-008). One scrollable page, three stacked
-// sections — Members, Add expense, Balances (DES-006 / DEC-019). The page reaches
-// the server only through src/api.ts (DES-007) and re-reads after each mutation
-// (DES-008). Every displayed value is a React text node; raw-HTML injection props
-// are forbidden (DES-006 / REQ-007 AC6; enforced by tests/policy.test.ts TST-021).
+// The BillSplit page (TASK-008; extended by TASK-022). One scrollable page with FOUR
+// stacked sections — Members, Add expense, Expenses, Balances (DES-006 / DEC-019;
+// RVW-1510 reconciled to four). The page reaches the server only through src/api.ts
+// (DES-007) and re-reads after each mutation (DES-008). Every displayed value is a
+// React text node; raw-HTML injection props are forbidden (DES-006 / REQ-007 AC6;
+// enforced by tests/policy.test.ts TST-021).
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   addExpense,
@@ -213,11 +214,27 @@ export default function App() {
       <section aria-labelledby="expenses-heading">
         <h2 id="expenses-heading">Expenses</h2>
         {expenses.length > 0 ? (
-          <ul>
+          <ul className="expenses" role="list">
             {expenses.map((expense) => (
               <li key={expense.id}>
-                {expense.description}: <span className="amount">{formatCents(expense.amount_cents)}</span>{" "}
-                — paid by {nameOfMember(expense.payer_id)} for {participantNames(expense.participant_ids)}
+                <p className="expense-line">
+                  {expense.description}:{" "}
+                  <span className="amount">{formatCents(expense.amount_cents)}</span> — paid by{" "}
+                  {nameOfMember(expense.payer_id)} for {participantNames(expense.participant_ids)}
+                </p>
+                <ul
+                  className="shares"
+                  role="list"
+                  aria-label={`Shares of ${expense.description}`}
+                >
+                  {/* RVW-1503: tolerate a response without shares (older/other caller) rather than crash. */}
+                  {(expense.shares ?? []).map((share) => (
+                    <li key={share.member_id}>
+                      {nameOfMember(share.member_id)}{" "}
+                      <span className="shares-amount">{formatCents(share.share_cents)}</span>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
