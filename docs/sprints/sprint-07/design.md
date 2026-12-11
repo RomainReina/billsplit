@@ -2,13 +2,13 @@
 gse:
   type: design
   sprint: 7
-  branch: gse/sprint-06/integration
+  branch: gse/sprint-07/integration
   traces:
-    derives_from: [PLN-005, PLN-006]
-    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-101, REQ-102, REQ-103]
+    derives_from: [PLN-005, PLN-006, PLN-007]
+    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-101, REQ-102, REQ-103]
     tested_by: [TST-053, TST-053b, TST-054, TST-055, TST-056]
-    decided_by: []
-  status: seeded
+    decided_by: [DES-012]
+  status: approved
   carried_from: 6
   created: "2026-12-10T20:02:46Z"
   updated: "2026-12-11"
@@ -121,6 +121,22 @@ _Carried over from sprint 2._
 | Persistence | `node:sqlite` (built into Node) | no native module; ARM64-safe; satisfies REQ-004/REQ-101 | Postgres (needs a second service), `localStorage` (fails REQ-004) |
 | Money | integer cents (DEC-001) | exact sums, balances sum to 0 | floats |
 | Tests | Vitest (API with supertest, pages with jsdom) | course stack; runs in the Docker build | Jest, pytest |
+
+## Design Decisions
+
+_This sprint's DES- decisions._
+
+### DES-012 — Deployment: the course training server, the stack Dockerfile unchanged, data under `/data`
+
+- **Sprint:** 7
+- **Traces:** derives_from: [REQ-101, REQ-009] · implements: [REQ-101, REQ-009] · decided_by: []
+- **Context:** TASK-025 (the first deploy, advisor #5) and TASK-009 (the README's live address, REQ-009 AC3).
+- **Decision:** deploy via **`/gse:deploy` in training mode** (the course server). The **stack's `Dockerfile` is used as-is** — one **ARM64** container, one HTTP port (**3000**), `/` answers 200 within 2 minutes (REQ-101). The SQLite DB lives under **`/data`** (mounted by the course `tutor data` helper), so it **survives redeploys**; everything else in the container resets each deploy.
+- **Secrets:** the course `.env` (server address, key, `DEPLOY_USER`) sits at the project root, **git-ignored**; the deploy reads it **from disk** — it is never committed and never printed.
+- **Constraints that shape the delivery:** the repo must be **public** (the server pulls from GitHub); the server **cannot pass environment variables** to the app (fine — BillSplit needs no secrets); **512 MB / half a CPU** per app.
+- **Reversibility:** Low cost — a redeploy or rollback is a command; nothing in the code changes.
+- **Review trigger:** if the server build fails twice, keep the demo on the laptop (the advisor's time-box).
+- **Status:** accepted
 
 ## Open Questions
 

@@ -2,12 +2,12 @@
 gse:
   type: requirement
   sprint: 7
-  branch: gse/sprint-05/integration
-  elicitation_summary: "Carried user words (sprint 1): wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo. Agent reformulation (sprint 2, advisor-driven): a flatmate records an expense through the API (including a repayment as an ordinary expense); the store refuses writes past its declared cap of 5,000 expenses; the API answers with the honest status code (known input problem -> 400, oversized body -> 413, unexpected failure -> 500) so a client mistake never looks like a server crash; each member's net balance derives from the ledger and sums to exactly 0. Settle-up (REQ-003) rule is re-taken with TASK-013 in sprint 3. Sprint-3 elicitation (2026-12-11): 'I want to do the UI now' — make the first BillSplit page visible on the existing API: the member list, the add-expense form and the balances. Advisor ticket #4 agrees and scopes it to the three screens the API supports; the settle-up screen is deferred until TASK-006 exists. Quality expectation: the page must show the data the API already returns and surface the API's error messages (REQ-006) instead of failing. Sprint-4 elicitation (2026-12-11): 'can you add the details by lines?' — under each expense, show each participant and their share (the per-participant split). The user's example: 'meal: 50.00 — paid by Romain for Romain, Mom, Dad, and below, Romain 16.66, Mom 16.66, Dad 16.67, the details for each person'; the shares must follow the same exact-cent rule as the balances (corrected to 16.67/16.67/16.66), computed server-side. Quality expectation: the split must never disagree with the balances (one money rule). Sprint-5 elicitation (2026-12-11): 'can you do a concrete example?' — before choosing, the user asked to see the rules side by side. Shown: on the demo's 3 members every rule agrees (2 payments); on the counterexample [-8,-8,-7,+8,+15] the minimum is 3 while greedy is 4; and exact-always costs 2^n (8 balances = 256 tries, 50 = ~10^15, which breaks REQ-102). The user then chose 'exact up to 8 non-zero balances, greedy beyond' — a threshold that switches methods, NOT a new member cap (REQ-005's 50-member cap is unchanged). Quality expectation: the exact rule must be proven, not self-certified — the counterexample is recorded as an acceptance criterion that FAILS under greedy and PASSES under the chosen rule. Sprint-6 elicitation (2026-12-11): 'can we create a button on the page to access to it?' — add a Settle-up section with a button that reveals the payments (from GET /api/settle-up); the user chose the button-that-reveals style over an always-visible section. Also: 'I have a key' for the deploy (advisor #5) — deferred to sprint 7."
+  branch: gse/sprint-07/integration
+  elicitation_summary: "Carried user words (sprint 1): wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo. Agent reformulation (sprint 2, advisor-driven): a flatmate records an expense through the API (including a repayment as an ordinary expense); the store refuses writes past its declared cap of 5,000 expenses; the API answers with the honest status code (known input problem -> 400, oversized body -> 413, unexpected failure -> 500) so a client mistake never looks like a server crash; each member's net balance derives from the ledger and sums to exactly 0. Settle-up (REQ-003) rule is re-taken with TASK-013 in sprint 3. Sprint-3 elicitation (2026-12-11): 'I want to do the UI now' — make the first BillSplit page visible on the existing API: the member list, the add-expense form and the balances. Advisor ticket #4 agrees and scopes it to the three screens the API supports; the settle-up screen is deferred until TASK-006 exists. Quality expectation: the page must show the data the API already returns and surface the API's error messages (REQ-006) instead of failing. Sprint-4 elicitation (2026-12-11): 'can you add the details by lines?' — under each expense, show each participant and their share (the per-participant split). The user's example: 'meal: 50.00 — paid by Romain for Romain, Mom, Dad, and below, Romain 16.66, Mom 16.66, Dad 16.67, the details for each person'; the shares must follow the same exact-cent rule as the balances (corrected to 16.67/16.67/16.66), computed server-side. Quality expectation: the split must never disagree with the balances (one money rule). Sprint-5 elicitation (2026-12-11): 'can you do a concrete example?' — before choosing, the user asked to see the rules side by side. Shown: on the demo's 3 members every rule agrees (2 payments); on the counterexample [-8,-8,-7,+8,+15] the minimum is 3 while greedy is 4; and exact-always costs 2^n (8 balances = 256 tries, 50 = ~10^15, which breaks REQ-102). The user then chose 'exact up to 8 non-zero balances, greedy beyond' — a threshold that switches methods, NOT a new member cap (REQ-005's 50-member cap is unchanged). Quality expectation: the exact rule must be proven, not self-certified — the counterexample is recorded as an acceptance criterion that FAILS under greedy and PASSES under the chosen rule. Sprint-6 elicitation (2026-12-11): 'can we create a button on the page to access to it?' — add a Settle-up section with a button that reveals the payments (from GET /api/settle-up); the user chose the button-that-reveals style over an always-visible section. Also: 'I have a key' for the deploy (advisor #5) — deferred to sprint 7. Sprint-7 elicitation (2026-12-11): 'go sprint7', 'i have the correct env, i will copy past it when you tell me' — deploy BillSplit to a public address (advisor #5, training mode: the course .env holds the server address, a key, and DEPLOY_USER) and write the README + demo script. The user placed .env at the project root (git-ignored; its contents were never read into the session)."
   traces:
-    derives_from: [PLN-002, PLN-003, PLN-004, PLN-005, PLN-006]
+    derives_from: [PLN-002, PLN-003, PLN-004, PLN-005, PLN-006, PLN-007]
     decided_by: [DEC-001, DEC-002, DEC-006, DEC-009, DEC-010, DEC-018, DEC-021, DEC-023]
-  status: seeded
+  status: approved
   carried_from: 6
   created: "2026-12-10T20:02:46Z"
   updated: "2026-12-11"
@@ -24,6 +24,7 @@ gse:
 > **Sprint-4 changes:** **REQ-008 added** (feature `expense-split` — the per-participant split under each expense; user request / DEC-021); the money rule is shared with the balances (REQ-002 AC3). No REQ retired.
 > **Sprint-5 changes:** **REQ-003 modified** — the settle-up rule re-taken as a Gate (TASK-013, advisor ticket #1 / DEC-023): the exact minimum when ≤ 8 non-zero balances, a bounded greedy fallback beyond; the RVW-211 counterexample is now an acceptance criterion (AC4) and the fallback boundary is AC5. Status restored to `approved` (the capability and its criteria now agree). **REQ-102 modified** — its metric widened to include `GET /api/settle-up`, closing the ticket's "cost not checked" gap. No REQ retired.
 > **Sprint-6 changes:** **REQ-007 modified** — AC8 added (the **Settle-up section**: a button that reveals one line per payment from `GET /api/settle-up`), lifting the deferral now that TASK-006 shipped. **REQ-103 modified** — its Metric updated `four` → **`five`** sections (DEC-026 / DES-011). **REQ-004 unchanged** — no new criterion; TASK-007 *verifies* its reload/restart/concurrency criteria (the code has persisted since sprint 1). TASK-020 (the dev-CSP fix, RVW-1419) touches no REQ. No REQ retired.
+> **Sprint-7 changes:** **REQ-009 added** (feature `docs` — the project is documented and demonstrable: README pitch/how-to-run/live-address/limits + a 5-7 min demo script; TASK-009). **REQ-101 unchanged** — the deploy (TASK-025) delivers its existing criteria (one ARM64 container, `/` answers 200 within 2 min); the live address becomes REQ-009 AC3. No REQ retired.
 
 ## Functional Requirements
 
@@ -175,6 +176,23 @@ gse:
   5. Given the expenses listing, when its response is read, then each expense carries each participant's share **from the server** (an API-level test asserts the shares and that they sum exactly) — the page renders what the server returns.
 - **Traces:** derives_from (TASK-022) | related_to (REQ-002, REQ-007) | tested_by (TST-042, TST-043, TST-044, TST-045, TST-046, TST-047, TST-049) | supersedes (—) | superseded_by (—)
 
+### REQ-009 — The project is documented and demonstrable
+
+- **Feature:** docs
+- **Status:** draft
+- **Since:** sprint 7
+- **Changed:** —
+- **Type:** functional
+- **Actor:** flatmate (the presenter)
+- **Capability:** understand what the app is and how to run it, from a README, and demonstrate it from a short ordered script
+- **Rationale:** the project ships as a course deliverable — a reader (or the demo audience) needs the pitch, how to run it, where it lives, and what its limits are, without reading the code
+- **Priority:** Should
+- **Acceptance Criteria:**
+  1. Given the repository root, then the **README** states the **pitch**, how to **run** the app (dev and production), the **live address** (once deployed), and the **known limits**.
+  2. Given the README, then a **5-7 minute demo script** lists the ordered steps to show — members → add expense → expenses (with per-person shares) → balances → settle-up.
+  3. Given the app is deployed, then the README's **live address** answers HTTP 200 and shows the page (REQ-101).
+- **Traces:** derives_from (TASK-009) | tested_by (—) | supersedes (—) | superseded_by (—)
+
 ## Non-Functional Requirements
 
 ### REQ-101 — Runs as one container
@@ -234,6 +252,7 @@ _None yet._
 | REQ-006 | api-errors  | sprint 2 | DES-003, DES-004 | TST-026, 027, 028, 029, 030, 031 | approved | — |
 | REQ-007 | ui          | sprint 3 | DES-006, DES-007, DES-008 | TST-033..038, 041 | approved | — |
 | REQ-008 | expense-split | sprint 4 | DES-009 | TST-042..047, 049 | approved | — |
+| REQ-009 | docs        | sprint 7 | —      | TST-063.. (TESTS) | draft | — |
 | REQ-101 | deployment  | sprint 1 | DES-002 | TST-018 | approved | — |
 | REQ-102 | balances    | sprint 1 | DES-001 | TST-023, 048, 057 | approved | — |
 | REQ-103 | ui          | sprint 3 | DES-006 | TST-040 | approved | — |

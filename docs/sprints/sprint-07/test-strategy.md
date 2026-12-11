@@ -2,12 +2,12 @@
 gse:
   type: test
   sprint: 7
-  branch: gse/sprint-06/integration
+  branch: gse/sprint-07/integration
   traces:
-    derives_from: [PLN-003, PLN-004, PLN-005, PLN-006]
-    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-101, REQ-102, REQ-103]
-    decided_by: []
-  status: seeded
+    derives_from: [PLN-003, PLN-004, PLN-005, PLN-006, PLN-007]
+    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-101, REQ-102, REQ-103]
+    decided_by: [DES-012]
+  status: approved
   carried_from: 6
   created: "2026-12-10T20:02:46Z"
   updated: "2026-12-11"
@@ -31,6 +31,7 @@ gse:
 - **Level note (Inform, sprint 5):** this sprint **changes only two REQs** — REQ-003 (the settle-up rule, DEC-023) and REQ-102 (its metric widened to `GET /api/settle-up`). It derives **9 new TSTs (TST-050..057, incl. TST-053b)**: the REQ-003 acceptance criteria AC1-AC6 plus the DES-010 precondition, and one performance test for REQ-102. The pyramid is unchanged; the new weight is **unit + integration** (the settle-up algorithm, a pure function) + one **performance** test. The archived sprint-1 **TST-007 / TST-008 are superseded by TST-050 / TST-051** — their definitions still describe greedy and cannot be edited (Sprint Freeze); the sprint-5 definitions replace them (REQ-003 `tested_by` updated at PRODUCE).
 - **Falsifiability note (Inform, sprint 5):** TST-053 is deliberately written to **FAIL under a greedy implementation** (the AC4 counterexample). This is the first time the project's top failure class (a self-certification guard that cannot fail for its stated reason — RVW-801/941/1401/TST-047) is countered *at test-design time* rather than repaired after a review.
 - **Level note (Inform, sprint 6):** this sprint changes two REQs — **REQ-007** (AC8, the Settle-up section) and **REQ-103** (four → five sections) — and verifies two more. It derives **new TSTs (TST-058..062)**: three jsdom tests for AC8 (the list, the empty state, the error), one `policy` test for the dev-CSP fix (TASK-020), and one persistence test for TASK-007. The pyramid is unchanged; the weight is **unit (jsdom) + policy + integration**. TASK-007 also **re-uses** the existing persistence TSTs (TST-016/017/024).
+- **Level note (Inform, sprint 7):** a **deploy + documentation** sprint. **REQ-009 added** (docs) and **REQ-101 delivered** (the deploy). It derives **one new TST (TST-063, `policy`)** — a static check that the README carries the required sections (REQ-009); the demo script is verified by reading. **REQ-101 is verified by the deploy itself**, not a unit: the server build + a `/` HTTP-200 check (the deploy's own health gate). The pyramid is otherwise unchanged; the new weight is **policy (docs)** only.
 
 ## Test Data
 
@@ -42,4 +43,16 @@ gse:
 | Two-solution ledger (balances −10/−10/+10/+10) | the DEC-024 tie-break (lexicographically smallest) | seeded in TST-053b below |
 | Three-member flat (Alice/Bob/Carol, 90.00 + 15.00) | the AC8 settle-up list (2 payments) | seeded in TST-058 below |
 | A file-backed DB under a temp DATA_DIR | TASK-007's restart persistence | created in TST-062 |
+
+## Test Cases — Sprint 7
+
+_Derived from the one changed REQ (REQ-009) and the deploy (REQ-101)._
+
+### TST-063 — The README states the pitch, how to run, the live address and the limits; a demo script exists
+- **Level:** policy (static content check)
+- **Validates:** REQ-009 (AC1, AC2)
+- **Given/When/Then:** given `README.md` at the repository root, then it contains a **pitch**, a **how-to-run** (dev + production), a **live address** (a URL, or an explicit "pending deploy" marker), and a **known-limits** section; and a **demo script** (in the README or `docs/`) lists the 5 ordered demo steps. The check reads the files; it does not call the network.
+- **File:** `tests/readme.test.ts`
+- **Note:** REQ-009 AC3 (the live address answers 200) is **verified at the deploy** (REQ-101's health gate), not by this static test.
+
 

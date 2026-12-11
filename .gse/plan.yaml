@@ -5,7 +5,7 @@ version: 1
 id: "PLN-007"
 sprint: 7
 mode: full
-status: draft
+status: active
 goal: "Sprint 7 — put the demo online and document it: deploy BillSplit to a public address (advisor #5) and write the README + demo script."
 
 tasks:
@@ -29,8 +29,11 @@ workflow:
     - {activity: collect, completed_at: "2026-12-11T15:00:00Z", notes: "sprint-7 opening inventory — 136 files; sprints 05/06/07(seeded); pool 13 tasks; v0.6.0 on main; 0 pending OQ(resolves_in: PLAN)"}
     - {activity: assess, completed_at: "2026-12-11T15:02:00Z", notes: "gap analysis: REQ-101 (deploy) + the README/demo script are the two uncovered goals; the debt sets (TASK-021/023) and the stale must+deferred TASK-014/015 remain. Sprint 7 = TASK-025 (2 pts) + TASK-009 (1 pt) = 3/3"}
     - {activity: plan, completed_at: "2026-12-11T15:05:00Z", notes: "PLN-007; TASK-025 (2 pts, first deploy — advisor #5) + TASK-009 (1 pt, README + demo script); budget 3/3; adopts the seeded sprint-07 folder. The debt/cleanup tasks stay in the pool. preview skipped (no UI task)"}
-  active: reqs
-  pending: [design, tests, produce, review, deliver]
+    - {activity: reqs, completed_at: "2026-12-11T15:20:00Z", notes: "REQ-009 added (feature docs — the project is documented and demonstrable: README + demo script). REQ-101 unchanged (the deploy delivers it). Approved."}
+    - {activity: design, completed_at: "2026-12-11T15:25:00Z", notes: "DES-012 (the deploy: training mode, the stack Dockerfile unchanged, data under /data, secrets from a git-ignored .env). Approved."}
+    - {activity: tests, completed_at: "2026-12-11T15:30:00Z", notes: "TST-063 (policy — the README carries the required sections). REQ-101 is verified by the deploy itself (build + / health). Approved."}
+  active: produce
+  pending: [review, deliver]
   skipped:
     - {activity: preview, reason: "no UI task this sprint (a deploy + documentation); preview will not run."}
 
