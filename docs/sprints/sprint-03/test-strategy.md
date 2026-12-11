@@ -81,6 +81,12 @@ _Derived from REQ-007 (6 acceptance criteria) and REQ-103. Next id block: TST-03
 - **Given/When/Then:** the built page (`npm run build`, served with `NODE_ENV=production`) opens in a current Chromium/Firefox and the three sections render with data.
 - **Evidence:** screenshot captured manually at REVIEW.
 
+### TST-041 — The page lists the expenses with payer and participants
+- **Level:** unit
+- **Validates:** REQ-007 (AC7)
+- **Given/When/Then:** given stored expenses, when the page loads, then it lists each expense with its description, amount, payer and participants.
+- **File:** `tests/App.test.tsx`
+
 ## Test Data
 
 | Dataset | Purpose | Location |

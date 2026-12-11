@@ -40,6 +40,7 @@ coherence:
     - {timestamp: "2026-12-11T08:20:53Z", trigger: advisor-ticket, description: "Advisor ticket #4 accepted into sprint 3 and linked to TASK-008 (github_issue 4); TASK-008 re-scoped to the 3 screens the existing API supports (members, add-expense, balances); the settle-up screen deferred until TASK-006. Sprint scope = TASK-008 only (user choice), narrower than the earlier seeded UI+README.", budget_impact: "0"}
     - {timestamp: "2026-12-11T08:20:53Z", trigger: sprint-promotion, description: "Reconciliation carried from sprint 2: risks[2] (SUPERSEDED) cleared; risks[5] corrected (the UI's requirement trace is now sprint-3 REQS, not sprint-4); docs/plan.md rewritten to sprint 3 = the first page.", budget_impact: "0"}
     - {timestamp: "2026-12-11T08:28:04Z", trigger: tactical-replan, description: "TASK-008 re-sized 1 -> 2 pts at DESIGN on the REQS-closure coach advise: REQ-007 now carries 6 acceptance criteria (incl. the add-member form and output-encoding) plus REQ-103. Sprint 3 budget 2/3.", budget_impact: "+1"}
+    - {timestamp: "2026-12-11T08:44:00Z", trigger: operator-choice, description: "At PRODUCE the user asked for an expenses list for the demo. Emergent scope beyond REQ-007's 6 criteria: an Expenses section (description, amount, payer, participants) was added, REQ-007 AC7 appended, TST-041 written. No budget change (within the 2-pt estimate).", budget_impact: "0"}
   alerts: []
 
 risks:

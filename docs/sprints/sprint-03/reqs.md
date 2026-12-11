@@ -133,7 +133,7 @@ gse:
 - **Feature:** ui
 - **Status:** approved
 - **Since:** sprint 3
-- **Changed:** —
+- **Changed:** sprint 3 — AC7 (the expenses list) added at PRODUCE
 - **Type:** functional
 - **Actor:** flatmate
 - **Capability:** see the flat's data, add a member and add an expense from a web page, not through the API only
@@ -146,6 +146,7 @@ gse:
   4. Given expenses stored, when the balances are shown, then each member's net balance is displayed and their sum is 0.00 (REQ-002); with no expenses every balance is 0.00.
   5. Given the API refuses a form submission with a client-visible error (invalid amount, empty or over-200-character description, unknown payer, zero participants), when it is submitted, then the page shows the message the API returned (REQ-006) and does not crash. *(Transport-level failures — malformed or oversized bodies — are REQ-006's concern and are not reachable from the form.)*
   6. Given any user-supplied value (member name, expense description) or any API error message, when it is displayed, then it is rendered as text, never as HTML.
+  7. Given expenses stored, when the page loads, then it lists the expenses (description, amount, payer and participants). *(AC7 added at PRODUCE 2026-12-11 — the user asked for an expenses list for the demo.)*
 - **Deferred:** the settle-up display is out of scope until TASK-006 (`GET /api/settle-up`) exists (advisor ticket #4).
 - **Traces:** derives_from (TASK-008) | tested_by (—) | supersedes (—) | superseded_by (—)
 

@@ -28,6 +28,9 @@ function section(name: string) {
 beforeEach(() => {
   vi.clearAllMocks();
   api.fetchMembers.mockResolvedValue(members("Alice", "Bob"));
+  api.fetchExpenses.mockResolvedValue([
+    { id: 1, description: "Dinner", amount_cents: 9000, payer_id: 1, participant_ids: [1, 2], created_at: "" },
+  ]);
   api.fetchBalances.mockResolvedValue([
     { member_id: 1, name: "Alice", balance_cents: 5500 },
     { member_id: 2, name: "Bob", balance_cents: -2000 },
@@ -107,6 +110,14 @@ describe("App", () => {
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toContain("name is required");
     expect(screen.getByRole("heading", { name: "Members" })).toBeTruthy();
+  });
+
+  it("TST-041 lists the expenses with payer and participants", async () => {
+    render(<App />);
+    const list = await section("Expenses").findByText(/Dinner/);
+    expect(list.textContent).toContain("90.00");
+    expect(list.textContent).toContain("paid by Alice");
+    expect(list.textContent).toContain("Alice, Bob");
   });
 
   it("TST-038 renders a script-bearing name as text, not HTML", async () => {

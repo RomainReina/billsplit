@@ -8,8 +8,10 @@ import {
   addExpense,
   addMember,
   fetchBalances,
+  fetchExpenses,
   fetchMembers,
   type Balance,
+  type Expense,
   type Member,
 } from "./api";
 
@@ -25,6 +27,7 @@ function parseEurosToCents(value: string): number {
 
 export default function App() {
   const [members, setMembers] = useState<Member[]>([]);
+  const [expenses, setExpenses] = useState<Expense[]>([]);
   const [balances, setBalances] = useState<Balance[]>([]);
   const [loadError, setLoadError] = useState("");
 
@@ -42,8 +45,13 @@ export default function App() {
   // DES-008: re-read the authoritative server state after every mutation.
   const reload = useCallback(async () => {
     try {
-      const [nextMembers, nextBalances] = await Promise.all([fetchMembers(), fetchBalances()]);
+      const [nextMembers, nextExpenses, nextBalances] = await Promise.all([
+        fetchMembers(),
+        fetchExpenses(),
+        fetchBalances(),
+      ]);
       setMembers(nextMembers);
+      setExpenses(nextExpenses);
       setBalances(nextBalances);
       setLoadError("");
     } catch (error) {
@@ -61,6 +69,14 @@ export default function App() {
 
   const hasMembers = members.length > 0;
   const balanceTotal = balances.reduce((sum, balance) => sum + balance.balance_cents, 0);
+
+  function nameOfMember(id: number): string {
+    return members.find((member) => member.id === id)?.name ?? `#${id}`;
+  }
+
+  function participantNames(ids: number[]): string {
+    return ids.map(nameOfMember).join(", ");
+  }
 
   async function onAddMember(event: FormEvent) {
     event.preventDefault();
@@ -192,6 +208,22 @@ export default function App() {
           </button>
         </form>
         {expenseError && <p role="alert">{expenseError}</p>}
+      </section>
+
+      <section aria-labelledby="expenses-heading">
+        <h2 id="expenses-heading">Expenses</h2>
+        {expenses.length > 0 ? (
+          <ul>
+            {expenses.map((expense) => (
+              <li key={expense.id}>
+                {expense.description}: <span className="amount">{formatCents(expense.amount_cents)}</span>{" "}
+                — paid by {nameOfMember(expense.payer_id)} for {participantNames(expense.participant_ids)}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="empty">No expenses yet.</p>
+        )}
       </section>
 
       <section aria-labelledby="balances-heading">
