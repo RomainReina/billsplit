@@ -266,17 +266,17 @@ items:
       implements: [REQ-009]
       derives_from: []
     acceptance_criteria: "docs/demo/slides.md is a Markdown deck, one slide per part separated by a `---` line, covering the four parts + the Appendix; every figure is counted (git ls-files + wc -l) or produced by the coverage tool — none invented; the Strengths/Weaknesses lists are left empty."
-    status: done
+    status: delivered
     requires_review: false
-    delivered_at: null
+    delivered_at: "2026-12-11T14:40:00Z"
     completed_at: "2026-12-11T14:16:00Z"
     origin: ad-hoc
     origin_ref: null
     git:
       branch: gse/sprint-09/task/demo-slides
-      branch_status: active
+      branch_status: deleted
       worktree: .worktrees/sprint-09-task-demo-slides
-      worktree_status: active
-      last_commit: null
+      worktree_status: removed
+      last_commit: 3542664
       uncommitted_changes: 0
     github_issue: null
