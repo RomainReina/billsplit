@@ -76,10 +76,11 @@ items:
     traces:
       implements:
       - REQ-007
+      - REQ-103
       derives_from:
       - INT-001
     acceptance_criteria: 'The page lists and adds members, adds an expense through the form, and shows the balances list; a jsdom test proves it. (The settle-up display is deferred to when TASK-006 exists — advisor ticket #4.)'
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -93,6 +94,12 @@ items:
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      timestamp: "2026-12-11T08:45:00Z"
+      pass_rate: 100
+      code_coverage: 97.94
+      summary: "58/58 tests pass (11 files); typecheck clean; coverage 97.94% (min 60%)"
     github_issue: 4
   - id: TASK-009
     title: README and demo script
