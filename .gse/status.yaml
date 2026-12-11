@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                  # stamped by /gse:hug from VERSION registry at project init
-current_sprint: 8                      # PLAN promoted sprint 8 at 2026-12-11T17:20:00Z (PLN-008)
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — promotion resets to LC01 (sprint 8: the debt sprint; fix next)
+current_sprint: 9                      # PLAN promoted sprint 9 at 2026-12-11T14:11:00Z (PLN-009)
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — promotion resets to LC01 (sprint 9: the final demo deliverable)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                 # true between /gse:pause and /gse:resume
@@ -50,7 +50,7 @@ counters_last_write: "2026-12-10T14:15:36.336045Z"                # ISO 8601 —
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: ""
+activity_start_sha: "1b3eb950133a529b305446d6380171228305119b"
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.
@@ -2307,24 +2307,103 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     count_raw_entries: 10
     key_observations: [activity_history; budget_per_sprint 3]
     summary_text: "No cadence drift — sprint 5 ran collect 10:34 -> deliver 12:55 (~2h21) at ~47 min/pt, within the ~1 pt ~= 1h anchor, 3-pt policy. Sprints 3/4/5 ran back-to-back (08:11 -> 12:55, ~4h45) with NO /gse:pause at any boundary; per-sprint totals (3,4,2,2,3) below the spec §8 feature guidance (12) — noted, not escalated."
-last_activity: "/gse:integrate"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T18:30:00Z"            # ISO 8601 timestamp
+  # --- Sprint 9 promotion (PLN-009) — coach invocation (sprint_promotion, Step 0.6) ---
+  - axis: workflow_health
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: advise
+    observation: "At the promotion boundary the record-completion class is unmitigated: the coach Step-5 obligation produced NO observation at any sprint-6/7/8 close (both compound files state the fidelity gap in their own words), and workflow_observations[] holds nothing after the sprint-5 summaries — three delivered sprints with zero coach record. The remedy proposed at the S4 promotion (a finalize invariant + a Step-5 paired-observation check at the next /gse:audit (T30) or COMPOUND Axe 2) is now six sprints unscheduled. Recommended: run /gse:audit --auto (T30) before or alongside PLN-009, or carry both invariants into the sprint-9 plan explicitly."
+    evidence: "workflow_observations[] last entries are the sprint-5 per-axis summaries (2026-12-11T12:55:00Z); no entries with sprint 6/7/8; docs/sprints/sprint-08/compound.md 'no raw sprint-8 coach observations (coach not invoked at the closes — the fidelity gap persists)'; audit_history: 1 entry only (sprint 2)"
+    severity: medium
+    timestamp: "2026-12-11T14:11:00Z"
+    closed_at: "2026-12-11T14:11:00Z"
+    sprint: 9
+    summarized: false
+  - axis: quality_trends
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: advise
+    observation: "Eight sprints of archives exist and the density series recovered from its S3 peak (9.0 -> 17.3 -> 18.5 -> 12.0 -> 5.3 findings/pt), but the last three measurable points are incomplete (S6 unreviewed per DEC-028 'not measured'; S8 a fix sprint 'n/a'), so the trend rests on 3 of the last 5 points. The invariant across all 8 sprints is the failure CLASS: every top-severity finding (RVW-801, RVW-941, RVW-1401, TST-047, RVW-1801/1802, TST-063) is a self-certification defect about the agent's own evidence, never a coding defect. The countermeasure (promote the review's falsification rule into the TESTS-strategy checklist) remains unscheduled; sprint 9 is doc-only so it cannot host it."
+    evidence: "docs/health-history.yaml S1-S8 (8.5/7.1/5.5/6.5/6.4/6.6/6.9/7.3); sprint-06/plan-summary 'not measured — no review ran (DEC-028)'; sprint-08/plan-summary 'n/a — a fix sprint'; 'P16 pushback thresholds (3/5/8): never fired (8 sprints)'"
+    severity: medium
+    timestamp: "2026-12-11T14:11:00Z"
+    closed_at: "2026-12-11T14:11:00Z"
+    sprint: 9
+    summarized: false
+  - axis: sprint_velocity
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: advise
+    observation: "Throughput is stable and policy-bound: 8 sprints delivered 3,4,2,2,3,3,3,4 = 24 pts, an average of exactly the 3-pt policy, the two over-policy sprints (S2, S8) both being debt sprints. The new fact at this promotion is that the committed backlog is EMPTY — all 7 open pool tasks are `could` (8 pts) and the two `must` items (TASK-014/015) are `deferred` with their content shipped in v0.2.0 — so the sizing choice is genuinely open. S8's 4/4 absorbed a 3-wave fix pass booking 0 complexity points (the usual understatement). Recommended: choose the sprint-9 goal explicitly and record it in PLN-009 risks[]."
+    evidence: "backlog.yaml open = TASK-010/011/012/016/017/018/019 (7 items, 8 pts, all `could`); TASK-014/015 `deferred` ('content is delivered'); series 3,4,2,2,3,3,3,4 = 24 pts / 8 = 3.0 vs budget_per_sprint 3; DEC-030"
+    severity: low
+    timestamp: "2026-12-11T14:11:00Z"
+    closed_at: "2026-12-11T14:11:00Z"
+    sprint: 9
+    summarized: false
+  - axis: sustainability
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: skip
+    observation: "No cadence drift at this boundary: sprint 8 ran ~1h05 for 4 pts (~16 min/pt), and the S2 ~9h50 outlier stayed resolved. Per-sprint totals (2-4 pts) sit far below spec §8 guidance (12) only because the project deliberately follows the course's 3-pt/sprint policy — a config mismatch carried as noted-not-escalated since S5, not a drift. No absence, stall or session-boundary signal."
+    evidence: "sprint 8 span ~17:15Z -> 18:20Z; config complexity.budget_per_sprint 3; sessions_without_progress 0"
+    severity: low
+    timestamp: "2026-12-11T14:11:00Z"
+    closed_at: "2026-12-11T14:11:00Z"
+    sprint: 9
+    summarized: false
+  - axis: pedagogy
+    moment: "sprint_promotion:/gse:plan --strategic"
+    decision: disabled
+    observation: "Axis disabled by user choice — no preamble evaluated and no inferred-gap scan run at this promotion. /gse:learn remains available on explicit request."
+    evidence: "config.yaml coach.axes.pedagogy: false (disabled 2026-12-10); learning_preambles: 2 entries; detected_gaps: []"
+    severity: low
+    timestamp: "2026-12-11T14:11:00Z"
+    closed_at: "2026-12-11T14:11:00Z"
+    sprint: 9
+    summarized: false
+  # --- Sprint-9 opening sequence closes — coach invocation (workflow axes) ---
+  - axis: workflow_health
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "Flow canonical at the opening — collect is the first step of the sanctioned collect -> assess -> plan sequence, nothing skipped; read-only inventory, no Gate. The sprint-9 scope exists only as the incoming ad-hoc doc task (goal fixed at PLAN)."
+    evidence: "activity_history last entry /gse:plan (sprint 8); plan.yaml absent at collect time; sprint-09 seeded folder (3 files)"
+    severity: low
+    timestamp: "2026-12-11T14:08:00Z"
+    closed_at: "2026-12-11T14:08:00Z"
+    sprint: 9
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "Flow canonical — assess ran the inline scan and produced GAP-01 (no presentation deck); Step 5 gap-task creation deferred to the pending /gse:task to avoid double-handling (Inform emitted). No Gate."
+    evidence: "assess output GAP-01; sprint-09 reqs.md 12 active REQs, 0 pending OQ(resolves_in: ASSESS)"
+    severity: low
+    timestamp: "2026-12-11T14:09:30Z"
+    closed_at: "2026-12-11T14:09:30Z"
+    sprint: 9
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No new measurement — no review pass, test campaign or audit ran; archive count stays n=8 with the recent-point gaps already recorded at the promotion."
+    evidence: "review archives S1-S8; no new campaign; health.score 7.3 unchanged since the S8 close"
+    severity: low
+    timestamp: "2026-12-11T14:09:30Z"
+    closed_at: "2026-12-11T14:09:30Z"
+    sprint: 9
+    summarized: false
+last_activity: "/gse:plan"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T14:11:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
 activity_history:                      # reset at sprint promotion
-  # --- Sprint 8 (promoted 2026-12-11 by /gse:plan --strategic, PLN-008) ---
-  - {activity: collect, completed_at: "2026-12-11T17:15:00Z", sprint: 8, notes: "sprint-8 opening inventory: 136 files; pool 11 tasks; v0.7.0 on main"}
-  - {activity: assess, completed_at: "2026-12-11T17:17:00Z", sprint: 8, notes: "the pool is debt + cleanups; TASK-021 + TASK-023 are the substantive items"}
-  - {activity: plan, completed_at: "2026-12-11T17:20:00Z", sprint: 8, notes: "PLN-008 promoted sprint 8 (current_sprint 7 -> 8). Scope = TASK-021 (2 pts) + TASK-023 (2 pts) = 4 pts (over-policy, DEC-030)."}
-  - {activity: fix, completed_at: "2026-12-11T18:00:00Z", sprint: 8, notes: "the debt cleared in 3 waves: the src/api.ts client tests (TST-064), the page UX/a11y set (RVW-1410..1417, 1420, 1433), the ordered-split helper + the share column + the matrix (RVW-1517/1519/1520/1522). TASK-021 (10 fixed) + TASK-023 (5 fixed) -> done; 97/97."}
-  - {activity: tests, completed_at: "2026-12-11T18:10:00Z", sprint: 8, notes: "TCP-009: 97/97 (21 files)."}
-  - {activity: deliver, completed_at: "2026-12-11T18:20:00Z", sprint: 8, notes: "Sprint 8 delivered as v0.8.0 (main 5170504); TASK-021/023 -> delivered; branch(es) cleaned; health 6.9 -> 7.3."}
+  # --- Sprint 9 (promoted 2026-12-11 by /gse:plan --strategic, PLN-009) ---
+  - {activity: collect, completed_at: "2026-12-11T14:08:00Z", sprint: 9, notes: "sprint-9 opening inventory: 145 project files (31 source); pool 9 tasks; v0.8.0 on main; no advisor tickets open"}
+  - {activity: assess, completed_at: "2026-12-11T14:09:30Z", sprint: 9, notes: "12/12 active REQs delivered; GAP-01 = no final presentation deck (extends REQ-009)"}
+  - {activity: plan, completed_at: "2026-12-11T14:11:00Z", sprint: 9, notes: "PLN-009 promoted sprint 9 (current_sprint 8 -> 9). Goal = the demo deck; reqs/design/preview/tests skipped (doc-only); the ad-hoc doc task is added by /gse:task."}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 8 promotion).
-task_status_snapshot: {TASK-010: open, TASK-011: open, TASK-012: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-021: planned, TASK-023: planned}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 8).
+sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 9 promotion).
+task_status_snapshot: {TASK-010: open, TASK-011: open, TASK-012: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 9).
 
 # Review findings counter (used by hooks)
 review_findings_open: 3               # sprint-8 debt pass: the 16 carried sprint-3 MEDIUMs are mostly closed (10 fixed now, 3 earlier); 3 residual (RVW-1408/1409/1418/1421-class test+process items).
