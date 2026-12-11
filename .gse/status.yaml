@@ -7,8 +7,8 @@ current_sprint: 7                      # PLAN promoted sprint 7 at 2026-12-11T15
 current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — promotion resets to LC01 (sprint 7: collect/assess/plan done; reqs next)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: false                  # true between /gse:pause and /gse:resume
-pause_checkpoint: ""                    # filename of the active checkpoint (cleared by /gse:resume 2026-12-11)
+session_paused: false                 # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                    # cleared by /gse:resume 2026-12-11
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -2320,8 +2320,8 @@ activity_history:                      # reset at sprint promotion; sprints 1-6 
   - {activity: plan, completed_at: "2026-12-11T15:05:00Z", sprint: 7, notes: "PLN-007 promoted sprint 7 (current_sprint 6 -> 7). Scope = TASK-025 (2 pts, first deploy) + TASK-009 (1 pt, README + demo script); budget 3/3. preview skipped (no UI). NEXT: /gse:reqs."}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 7 promotion, 2026-12-11).
-task_status_snapshot: {TASK-009: planned, TASK-010: open, TASK-011: open, TASK-012: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-021: open, TASK-023: open, TASK-025: planned}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 7).
+sessions_without_progress: 1           # /gse:resume 2026-12-11: no TASK status change since the sprint-7 promotion snapshot (TASK-009/025 still planned).
+task_status_snapshot: {TASK-009: planned, TASK-010: open, TASK-011: open, TASK-012: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-021: open, TASK-023: open, TASK-025: planned}   # Refreshed at /gse:resume 2026-12-11.
 
 # Review findings counter (used by hooks)
 review_findings_open: 16               # /gse:review sprint 5: 1 HIGH (RVW-1610) + 5 MEDIUM (RVW-1607/1608/1609/1621/1622) open this sprint, plus 16 carried sprint-3 MEDIUMs (TASK-021). Decremented by /gse:fix. (LOW findings are tracked but not counted.)
