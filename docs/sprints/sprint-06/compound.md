@@ -76,6 +76,12 @@ gse:
 
 _Run at `/gse:integrate` (sprint-6 close)._
 
-- **Axe 1:** patterns recorded as conventions (no inert config key); no new project debt; the state-drift debt is a **methodology** item (Axe 2).
-- **Axe 2:** see the Gate decision below.
-- **Axe 3:** no learning notes (pedagogy off); competency map unchanged.
+### Axe 1 — Project solutions routed
+- **Patterns** (increment preview; the behaviour-already-exists ATDD branch): recorded here as conventions. **No config key added** (no enforcement surface; an inert key would violate the lightness rule).
+- **Technical debt:** no new **project** debt. The state-on-`main` drift is a **methodology** item (Axe 2) — see `methodology-feedback.md`.
+
+### Axe 2 — Methodology solutions routed
+- **No GitHub ticket proposals to process — Axe 2 handoff file absent** (`export-only` chosen at COMPOUND). The two themes (state-on-main drift; review-gate bypass) are preserved in `docs/sprints/sprint-06/methodology-feedback.md` for manual submission.
+
+### Axe 3 — Competency solutions routed
+- **No learning notes** (`pedagogy` axis disabled); **competency map** unchanged (no `/gse:learn` session); **no accepted LEARN proposals** to persist.
