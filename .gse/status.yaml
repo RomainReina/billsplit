@@ -1884,8 +1884,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 3
     summarized: false
 
-last_activity: "/gse:tests"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T08:40:33Z"            # ISO 8601 timestamp
+last_activity: "/gse:produce"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:44:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1920,6 +1920,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T08:40:33Z"
     sprint: 3
     notes: "strategy carried (web: 50/30/15/5, coverage 60%, Vitest); TST-033..TST-040 added (8): TST-033..038 jsdom unit tests for REQ-007's 6 ACs, TST-039 a policy test for the DES-007 api.ts boundary, TST-040 the REQ-103 manual e2e browser check. No STRATEGY/TST-SPEC review trigger fired. test-strategy approved."
+  - activity: produce
+    completed_at: "2026-12-11T08:44:00Z"
+    sprint: 3
+    notes: "TASK-008 produced (branch-only on gse/sprint-03/feat/ui — deviation from git.strategy: worktree, noted for REVIEW). src/api.ts gained members/expenses/balances functions + error surfacing (DES-007); src/App.tsx is the real page (fetch + re-read after a mutation DES-008; add member; add expense with payer + participants; live balances; output-encoded). atdd: TST-033..TST-038 (jsdom) + TST-039 (policy) green. 57/57 tests, typecheck 0, coverage 97.94%. Sprint budget 2/2. TASK-008 -> review. Scope Reconciliation skipped (no activity_start_sha recorded)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 3 promotion, 2026-12-11) per the rule; the MOOT sprint-2 value (3) is superseded.
