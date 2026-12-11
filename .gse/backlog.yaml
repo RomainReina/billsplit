@@ -40,6 +40,12 @@ items:
       worktree_status: null   # branch-only (main checkout); no worktree per the project practice (DEC-020)
       last_commit: 645ca77
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      timestamp: "2026-12-11T12:00:00Z"
+      pass_rate: 100
+      code_coverage: 98.0
+      summary: "77/77 tests pass (16 files); coverage 98.0% stmts / 98.7% lines; settle-up.ts 98.6% lines (line 60 = the unreachable greedy-bound guard). TST-050..TST-057."
     github_issue: null
   - id: TASK-007
     title: Persistence across reload and browsers
