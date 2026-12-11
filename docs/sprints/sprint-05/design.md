@@ -4,11 +4,11 @@ gse:
   sprint: 5
   branch: gse/sprint-05/integration
   traces:
-    derives_from: [PLN-004]
+    derives_from: [PLN-005]
     implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-101, REQ-102, REQ-103]
     tested_by: []
-    decided_by: []
-  status: seeded
+    decided_by: [DEC-023, DEC-024]
+  status: approved
   carried_from: 4
   created: "2026-12-10T20:02:46Z"
   updated: "2026-12-11"
@@ -46,7 +46,7 @@ _Carried over from sprint 2._
 [React SPA (src/)] --HTTP/JSON--> [Express API (server/app.ts)]
                                         |
                                         +--> [Validation: typed + bounded]      (DES-003)
-                                        +--> [Balances / Settle-up services]    (DES-001)
+                                        +--> [Balances (balances.ts) / Settle-up (settle-up.ts)]    (DES-001, DES-010)
                                         v
                                   [Persistence (server/db.ts)] --> [SQLite file: DATA_DIR/billsplit.db]
                                   [Config/entry (server/index.ts)]: PORT, DATA_DIR, DB_FILE
@@ -86,8 +86,9 @@ _Carried over from sprint 2._
 - **Provider:** Express API · **Consumer:** React SPA
 - **Contract:**
   - `GET /api/settle-up` → `200` `[{ from_member_id, to_member_id, amount_cents }]`
-  - **Invariants:** greedy — repeatedly the largest debtor pays the largest creditor (per REQ-003; balances from DES-001); all-zero balances → `[]`. **NOTE:** REQ-003's capability states the *exact* minimum (DEC-006); this contract text and REQ-003's acceptance criteria are still the greedy form and are realigned together by TASK-013.
-  - **Errors:** none expected for a valid store.
+  - **Invariants:** the **exact minimum** number of transfers when **≤ 8 members have a non-zero balance** (the exact branch, DEC-023), and a **bounded greedy fallback** beyond (largest debtor pays largest creditor; `≤ debtors + creditors − 1` payments). Balances come from DES-001. The output is **deterministic**: among all minimum solutions, the one whose payment list sorted by `(from_member_id, to_member_id)` is lexicographically smallest is shown, and the list is emitted in that order (DES-010, DEC-024). All-zero balances → `[]`.
+  - **Errors:** none expected for a valid store; an unexpected internal failure (e.g. a `settleUp` precondition violation, RVW-1601) reaches the shared handler → `500 {"error":"internal error"}` (REQ-006 AC3).
+  - **Superseded text:** the pre-sprint-5 contract said "greedy … (per REQ-003)" and carried a NOTE that REQ-003's capability contradicted it (DEC-006). That contradiction is resolved by DEC-023; the greedy rule now survives only as the `> 8` fallback.
 
 ## Data Model
 
@@ -121,8 +122,47 @@ _Carried over from sprint 2._
 | Money | integer cents (DEC-001) | exact sums, balances sum to 0 | floats |
 | Tests | Vitest (API with supertest, pages with jsdom) | course stack; runs in the Docker build | Jest, pytest |
 
+## Design Decisions
+
+_This sprint's DES- decisions. Earlier sprints' DES- stay in their own sprint folders (DES-001..003 in sprint 1, DES-004..005 in sprint 2, DES-006..008 in sprint 3, DES-009 in sprint 4)._
+
+### DES-010 — Settle-up: an exact minimum (≤ 8 non-zero balances), a deterministic tie-break, a bounded fallback beyond
+
+- **Sprint:** 5
+- **Traces:** derives_from: [REQ-003, DEC-023, OQ-008] · implements: [REQ-003, REQ-102] · decided_by: [DEC-023, DEC-024]
+- **Context:** TASK-013 re-took the settle-up rule (DEC-023: exact minimum when ≤ 8 members have a non-zero balance, greedy fallback beyond). This decision fixes the component, the algorithm and the determinism the rule needs — the design-side half of the advisor ticket #1.
+- **Component:** a pure module `server/settle-up.ts`, beside `server/balances.ts` (type-only imports, no HTTP). Exports `settleUp(balances): Payment[]` where `Payment = { from_member_id, to_member_id, amount_cents }`. The route `GET /api/settle-up` in `server/app.ts` calls it — one money rule with the balances (DES-001).
+- **Algorithm:**
+  - **Branch guard (computed once, RVW-1602):** `countNonZero(balances)` selects the branch from a single `N = 8` module constant *before* any solver runs — the exact solver is never handed more than 8 items. This is the load-bearing cost bound (DEC-023), so it is named and testable, not implicit.
+  - **Exact branch — ≤ 8 non-zero balances:** minimum transfers = `n − (max number of disjoint groups of non-zero balances each summing to 0)`; computed by a bounded search (memoised/DP) over at most 8 items (≤ 2⁸ = 256 combinations), which keeps the cost well inside REQ-102.
+  - **Fallback branch — > 8 non-zero balances:** greedy — repeatedly the largest debtor pays the largest creditor; guaranteed `≤ debtors + creditors − 1` payments. (REQ-003 AC6.)
+  - **Determinism (OQ-008 → DEC-024):** among all minimum solutions, choose the one whose payment list, sorted by `(from_member_id, to_member_id)`, is lexicographically smallest; emit the list in that order. The fallback output is sorted the same way. This makes the output independent of the solver's enumeration, so tests can pin it exactly.
+- **Invariants:** every payment is creditor-ward and strictly positive; after applying the payments every balance is 0; all-zero balances → `[]`; the output is deterministic for a given ledger.
+- **Precondition & termination (RVW-1601):** `settleUp` requires `sum(balances) === 0` (all ids known) — the property a valid ledger guarantees (balances.ts header). On a violated precondition it must **fail bounded, not loop**: assert the sum at entry and, on violation, throw a typed error the shared handler maps to `500 {"error":"internal error"}` (REQ-006 AC3); in the greedy branch, bound the loop to `debtors + creditors` iterations. A non-terminating loop on the single shared container would be a whole-service availability loss — so termination is a stated contract, with a unit test feeding an unbalanced input that asserts a bounded failure, not a hang.
+- **Reversibility:** Low cost — `N = 8` is a module constant and the module is pure (no schema, no route contract change needed to retune it).
+- **Review trigger:** if a flat routinely exceeds 8 non-zero balances (fallback dominates) or REQ-102 tightens — re-evaluate N or the search bound.
+- **Status:** accepted
+
+## Security Notes
+
+_Design-layer security pass (Step 5.5, security-auditor, sprint 5). Findings: **0 HIGH / 1 MEDIUM / 1 LOW**, both resolved in-activity. The trust model (public, no-accounts shared list) is accepted by DEC-004 and not re-litigated; DES-010 introduces no new input boundary, no new dependency and no new information exposure._
+
+- **RVW-1601 [MEDIUM] — `settleUp` precondition & bounded termination.** Resolved by amending DES-010 (Precondition & termination bullet): `sum(balances) === 0` is a stated precondition, and a violation must fail *bounded* (typed error → `500`, REQ-006 AC3), never loop; the greedy branch is bounded to `debtors + creditors` iterations. A hang on the single shared container would be a whole-service availability loss. Verified at TESTS by a unit test feeding an unbalanced input.
+- **RVW-1602 [LOW] — the ≤ 8 branch guard is the load-bearing cost bound.** Resolved: DES-010 names `countNonZero` + the `N = 8` constant as a single pre-solver guard, and TESTS asserts 9 non-zero balances take the fallback and that the exact solver never receives > 8 items (guards against a silent `N` bump or counting members instead of non-zero balances).
+
 ## Open Questions
 
 _Only `status: pending` design questions are carried to the next sprint._
 
 _None pending._
+
+## Inform-tier Decisions
+
+_Autonomous design choices made this activity (P7 Inform tier) — accepted as-is at the DESIGN closure Gate, not escalated._
+
+- The settle-up algorithm lives in a **new pure module `server/settle-up.ts`** (beside `balances.ts`) rather than being folded into `balances.ts` — mirrors the existing one-responsibility-per-module pattern.
+- The exact branch is expressed as **`n − (max disjoint zero-sum groups)`** and implemented as a **bounded memoised search** over ≤ 8 items, rather than an exhaustive permutation search.
+- `N = 8` is a **module constant** (the method-switch threshold), not a member cap — REQ-005's 50-member cap is untouched.
+- Both branches emit payments **sorted by `(from_member_id, to_member_id)`** (the ordering DEC-024's tie-break needs).
+- The superseded "greedy" contract text was **kept in place with a "Superseded text" note** rather than deleted — preserves the audit trail (P6).
+- The component diagram now **names `settle-up.ts`** alongside `balances.ts`.

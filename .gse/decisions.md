@@ -525,3 +525,24 @@
 - **Traces:** derives_from: [REQ-003, RVW-211, advisor-issue-1] · impacts: [REQ-003, REQ-102, TASK-006, DES-010]
 - **Status:** accepted
 - **Decided by:** user (approved at the sprint-5 REQS Gate; shown the concrete greedy-vs-minimum example first)
+
+### DEC-024 — The settle-up output is deterministic: the lexicographically smallest minimum solution
+
+- **Sprint:** 5
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-05/integration
+- **Decision:** Among all minimum-transfer solutions, the app shows the one whose payment list, sorted by `(from_member_id, to_member_id)`, is **lexicographically smallest**, and emits the list in that order. The fallback branch's output is sorted the same way.
+- **Context:** OQ-008 — DEC-023's exact branch (≤ 8 non-zero balances) can have several equally-minimal solutions, so the shown output is ambiguous without a tie-break, and tests need one fixed output. Example: balances −10/−10/+10/+10 admit two 2-payment solutions (Alice→Carol + Bob→Dave, vs Alice→Dave + Bob→Carol); both are minimal.
+- **Options considered:** lexicographically smallest sorted payment list (**chosen**) · first optimal found under member-join-order enumeration · pin only the documented cases (AC1/AC2/AC4) and value-check elsewhere.
+- **Chosen:** lexicographically smallest sorted payment list.
+- **Excluded alternative:** first-found-under-enumeration — deterministic on this implementation, but it couples the observable output to the search internals; a solver rewrite could change the answer even though nothing observable changed, which would break the tests it was meant to protect.
+- **Rationale:** solution-order-independent — any correct enumeration yields the same output; the rule is total and easy to express in a test's expected value.
+- **Consequence horizon:** **now** — the exact output is pinned, so REQ-003's AC1/AC2/AC4 are assertable; **3 months** — the settle-up tests stay robust to a solver rewrite; **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Low cost — the tie-break is inside the pure module; changing it changes outputs, not the contract shape.
+- **Review trigger:** if the chosen tie-break ever looks arbitrary to a user (it prefers a particular pairing), or a second consumer needs a different order.
+- **Traces:** derives_from: [OQ-008, REQ-003] · impacts: [DES-010, TASK-006]
+- **Status:** accepted
+- **Decided by:** user (approved at the sprint-5 DESIGN Gate; shown the two-solution worked example first)

@@ -2528,8 +2528,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 5
     summarized: false
 
-last_activity: "/gse:reqs"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T11:00:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:design"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T11:20:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2552,6 +2552,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T11:00:00Z"
     sprint: 5
     notes: "REQ-003 re-taken at the REQS Gate (TASK-013): exact minimum when <=8 non-zero balances, bounded greedy fallback beyond (DEC-023, user-approved after the concrete greedy-vs-minimum example). AC4 added = the RVW-211 counterexample (fails under greedy); AC5 validates the solution; AC6 the fallback boundary. Status reviewed -> approved. REQ-102 widened to GET /api/settle-up. OQ-008 raised for DESIGN (deterministic tie-break). NEXT: /gse:design."
+  - activity: design
+    completed_at: "2026-12-11T11:20:00Z"
+    sprint: 5
+    notes: "DES-010 written (server/settle-up.ts pure module; exact <=8 via the countNonZero guard; deterministic lexicographically-smallest tie-break; bounded greedy fallback with a stated sum==0 precondition and bounded termination). DEC-024 recorded; OQ-008 resolved (worked example); intent.md line 26 aligned; TASK-006 redefined and held at 1 pt; security pass 0 HIGH/1 MEDIUM/1 LOW, both folded in (## Security Notes). PREVIEW skipped (API-only sprint) -> active: TESTS. NEXT: /gse:tests --strategy."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 1           # /gse:go 2026-12-11: no TASK status change since the sprint-5 promotion snapshot (TASK-013/006 both still `planned`; the REQS work is inside a task, not a status move). Threshold 3.

@@ -10,8 +10,8 @@
 
 items:
   - id: TASK-006
-    title: Settle-up (rule to be confirmed by TASK-013 — title still says greedy)
-    description: 'GET /api/settle-up: largest debtor pays largest creditor until settled. NOTE: DEC-006 requires the exact minimum; TASK-013 re-takes the decision and aligns this task''s definition before it is built (sprint 3).'
+    title: "Build GET /api/settle-up (exact ≤ 8 non-zero balances, deterministic minimum; greedy fallback beyond)"
+    description: 'Build server/settle-up.ts (a pure module beside balances.ts) and the GET /api/settle-up route returning [{from_member_id, to_member_id, amount_cents}]. Rule (DEC-023): exact minimum when ≤ 8 members have a non-zero balance; bounded greedy fallback beyond (≤ debtors + creditors − 1 payments). Determinism (DEC-024): among minimal solutions, show the lexicographically smallest payment list sorted by (from_member_id, to_member_id). Balances come from balances.ts (one money rule). Aligned by TASK-013 at sprint 5 (was: "largest debtor pays largest creditor", DEC-006).'
     artefact_type: code
     sprint: 5
     priority: must
@@ -19,11 +19,14 @@ items:
     traces:
       implements:
       - REQ-003
+      - REQ-102
       derives_from:
       - INT-001
       - DEC-006
+      - DEC-023
+      - DEC-024
       - RVW-211
-    acceptance_criteria: 'GET /api/settle-up for those balances -> exactly 2 payments: Carol -> Alice 35.00, Bob -> Alice 20.00.'
+    acceptance_criteria: 'GET /api/settle-up returns the exact minimum: balances +55.00/-20.00/-35.00 -> 2 payments (Carol->Alice 35.00, Bob->Alice 20.00); the AC4 counterexample -8/-8/-7/+8/+15 -> exactly 3 payments (greedy would emit 4); >8 non-zero balances -> the bounded fallback (every balance cleared, at most debtors+creditors-1 payments); all-zero -> []; the shown minimum is deterministic (lexicographically smallest by (from_member_id, to_member_id)).'
     status: planned
     requires_review: true
     delivered_at: null

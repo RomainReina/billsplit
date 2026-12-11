@@ -30,9 +30,11 @@ workflow:
     - {activity: assess, completed_at: "2026-12-11T10:36:00Z", notes: "gap analysis over 12 goals: 8 covered / 2 partial (persistence, deploy) / 1 at risk (settle-up -> TASK-013+TASK-006) / 1 uncovered (README -> TASK-009); 0 new tasks"}
     - {activity: plan, completed_at: "2026-12-11T10:40:00Z", notes: "PLN-005; sprint 5 = TASK-013 (2 pts, the rule re-take + alignment) + TASK-006 (1 pt, GET /api/settle-up); budget 3/3; adopts the seeded sprint-05 folder; advisor issue #1 answered by TASK-013"}
     - {activity: reqs, completed_at: "2026-12-11T11:00:00Z", notes: "REQ-003 re-taken (DEC-023: exact <=8 non-zero balances, greedy fallback beyond; AC4 = the RVW-211 counterexample that fails under greedy; capability and criteria now agree; approved) + REQ-102 metric widened to include GET /api/settle-up; OQ-008 raised for DESIGN (deterministic tie-break); TASK-013 delivered its REQS half."}
-  active: design
-  pending: [preview, tests, produce, review, deliver]
-  skipped: []
+    - {activity: design, completed_at: "2026-12-11T11:20:00Z", notes: "DES-010: the settle-up algorithm in a pure server/settle-up.ts (exact <=8 via countNonZero guard, deterministic tie-break, bounded greedy fallback with a stated sum==0 precondition + bounded termination); DEC-024 (lexicographically smallest minimum); OQ-008 resolved; intent.md aligned (no longer 'greedy'); TASK-006 redefined + held at 1 pt; security pass 0 HIGH/1 MEDIUM/1 LOW, both folded in. TASK-013's DESIGN half delivered."}
+  active: tests
+  pending: [produce, review, deliver]
+  skipped:
+    - {activity: preview, reason: "API-only sprint (GET /api/settle-up); no UI element in scope — the settle-up display stays deferred until after TASK-006. Preview will not run."}
 
 coherence:
   last_evaluated: "2026-12-11T10:40:00Z"

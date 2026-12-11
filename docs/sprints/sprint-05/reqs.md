@@ -283,11 +283,13 @@ _Requirements quality pass (Step 7.5, requirements-analyst, sprint 4): RVW-1201.
 - **OQ-008** — When several *minimum*-transfer solutions exist (the exact branch), how is the one shown chosen, so tests are deterministic?
   - resolves_in: DESIGN
   - impact: architectural
-  - status: pending
+  - status: resolved
   - raised_at: REQ-003 (sprint 5)
-  - answer: —
-  - answered_by: —
-  - confidence: —
-  - traces: []
+  - resolved_at: "2026-12-11"
+  - resolved_in: DESIGN
+  - answer: "Among all minimum-transfer solutions, show the one whose payment list, sorted by (from_member_id, to_member_id), is lexicographically smallest, and emit the list in that order. Worked example: balances −10/−10/+10/+10 has two 2-payment solutions — Alice→Carol + Bob→Dave, and Alice→Dave + Bob→Carol — and the rule picks the first (Alice→Carol). This makes the output independent of the solver's enumeration, so tests can pin it exactly."
+  - answered_by: user
+  - confidence: High
+  - traces: [DES-010, DEC-024]
 
 _Sprint-5 note: the settle-up rule was re-taken at REQS (DEC-023). The remaining technical question — the deterministic selection + tie-break of the minimum solution, and the shape of `GET /api/settle-up` — is raised as OQ-008 for DESIGN._

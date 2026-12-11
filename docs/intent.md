@@ -23,7 +23,7 @@ _Derived from the finished project card at `docs/project.md`._
 - One person tracks a shared flat's bills through a single web app with its own in-container backend; there are no accounts.
 - Each expense records who paid and who shares it, always split equally — one share per participant.
 - Net balances are derived from the expense list and always sum to zero.
-- The app suggests a short settle-up (greedy: the largest debtor pays the largest creditor).
+- The app suggests a settle-up with the fewest transfers: the **exact minimum** when the flat is small (≤ 8 members with a non-zero balance), and a bounded greedy fallback (largest debtor pays largest creditor) beyond; the shown minimum is deterministic (DEC-023, DEC-024).
 - A repayment is recorded as an ordinary expense (the debtor is the payer, the creditor is the sole participant), so no separate ledger is stored.
 - Expenses persist server-side in SQLite under `DATA_DIR` (`/data`); money is computed in integer cents.
 
