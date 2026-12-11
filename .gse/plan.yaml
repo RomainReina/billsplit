@@ -5,7 +5,7 @@ version: 1
 id: "PLN-003"
 sprint: 3
 mode: full
-status: active
+status: completed
 goal: "Sprint 3 — the first BillSplit page: members, add-expense and balances on the existing API (advisor ticket #4)."
 
 tasks:
