@@ -5,7 +5,7 @@ version: 1
 id: "PLN-007"
 sprint: 7
 mode: full
-status: active
+status: completed
 goal: "Sprint 7 — put the demo online and document it: deploy BillSplit to a public address (advisor #5) and write the README + demo script."
 
 tasks:
@@ -33,8 +33,11 @@ workflow:
     - {activity: design, completed_at: "2026-12-11T15:25:00Z", notes: "DES-012 (the deploy: training mode, the stack Dockerfile unchanged, data under /data, secrets from a git-ignored .env). Approved."}
     - {activity: tests, completed_at: "2026-12-11T15:30:00Z", notes: "TST-063 (policy — the README carries the required sections). REQ-101 is verified by the deploy itself (build + / health). Approved."}
     - {activity: produce, completed_at: "2026-12-11T16:05:00Z", notes: "TASK-025 DEPLOYED to https://miniproject-learnerv05.gse.streamtex.org (healthy, 200); TASK-009 the README + demo script (TST-063). Both -> review; 86/86; budget 3/3."}
-  active: fix
-  pending: [deliver]
+    - {activity: review, completed_at: "2026-12-11T16:20:00Z", notes: "4 perspectives (requirements, test-strategist, security, devil's advocate; app-code N/A): 0C/2H/9M/9L. The 2 HIGH are the recurring self-certification class (REQ-004 AC2 unmet on the deployed app; TST-063 self-certifies the live address). TASK-025/009 -> fixing."}
+    - {activity: fix, completed_at: "2026-12-11T16:40:00Z", notes: "Fixed the 2 HIGH + all 9 MEDIUM (RVW-1801..1811): switched to v05 (persistent), tightened TST-063, corrected the README (npm start, DB path, ethics), recorded the token blast radius, DEC-029 (sprint-6 review waived); 87/87; TASK-025/009 -> done."}
+    - {activity: deliver, completed_at: "2026-12-11T16:50:00Z", notes: "Sprint 7 delivered as v0.7.0 (main 4fa21fb); branches cleaned; TASK-025/009 -> delivered."}
+  active: null
+  pending: []
   skipped:
     - {activity: preview, reason: "no UI task this sprint (a deploy + documentation); preview will not run."}
 
@@ -50,4 +53,4 @@ risks:
   - "TASK-025 is `config`/deploy work, not code: REQS is light (REQ-101 already exists); TESTS mostly apply to the built image, not to a unit."
 
 created: "2026-12-11T15:05:00Z"
-updated: "2026-12-11T15:05:00Z"
+updated: "2026-12-11T16:50:00Z"
