@@ -1802,8 +1802,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 3
     summarized: false
 
-last_activity: "/gse:plan"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T08:20:53Z"            # ISO 8601 timestamp
+last_activity: "/gse:reqs"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:26:46Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1822,6 +1822,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T08:20:53Z"
     sprint: 3
     notes: "PLN-003 promoted sprint 3 (current_sprint 2 -> 3). Scope = TASK-008 (UI) only, 1 pt (user choice); advisor ticket #4 accepted and linked to TASK-008 (3 screens: members, add-expense, balances; settle-up screen deferred); docs/plan.md reconciled; risks[2] cleared and risks[5] corrected; activity_history reset for sprint 3. NEXT: /gse:reqs (the UI requirement)."
+  - activity: reqs
+    completed_at: "2026-12-11T08:26:46Z"
+    sprint: 3
+    notes: "REQ-007 added (feature ui, Must) with 6 acceptance criteria (list members, add a member, add an expense, show balances summing to 0, surface API error messages, output-encode displayed values) and REQ-103 added (browser compatibility). requirements-analyst pass RVW-1101..1107 (0 HIGH / 3 MEDIUM / 4 LOW) resolved in-activity; TASK-008.traces.implements -> [REQ-007]. OQ-006 (page look/layout) raised to DESIGN."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 3 promotion, 2026-12-11) per the rule; the MOOT sprint-2 value (3) is superseded.

@@ -25,8 +25,9 @@ workflow:
     - {activity: collect, completed_at: "2026-12-11T08:11:22Z", notes: "sprint-3 opening inventory — 68 files, ~35 tracked artefacts, no external sources; sprint-3 seeded folder present"}
     - {activity: assess, completed_at: "2026-12-11T08:13:03Z", notes: "gap analysis over 10 goals: 5 covered / 2 partial / 1 at risk / 2 uncovered (UI + README); 0 new tasks"}
     - {activity: plan, completed_at: "2026-12-11T08:20:53Z", notes: "PLN-003; sprint 3 = TASK-008 (UI) only, 1 pt (user choice); advisor ticket #4 accepted and scopes TASK-008 to members + add-expense + balances; docs/plan.md reconciled; risks[2] cleared and risks[5] corrected"}
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - {activity: reqs, completed_at: "2026-12-11T08:26:46Z", notes: "REQ-007 added (feature ui, Must, 6 ACs incl. add-member + output-encoding + empty states) and REQ-103 added (browser compatibility); requirements-analyst pass RVW-1101..1107 (0 HIGH / 3 MEDIUM / 4 LOW) resolved in-activity; TASK-008.traces.implements -> [REQ-007]"}
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
@@ -37,11 +38,11 @@ coherence:
   alerts: []
 
 risks:
-  - "TASK-008 (UI) is a code task with traces.implements: [] — the Hard guardrail 'No PRODUCE without REQS' blocks it until sprint-3 REQS creates the UI requirement (now the very next activity)."
+  - "RESOLVED at REQS (2026-12-11): REQ-007 (feature ui, Must, 6 ACs incl. add-member) and REQ-103 (browser compatibility) now exist; TASK-008.traces.implements = [REQ-007]. PRODUCE is unblocked once TESTS wires the TST- links."
   - "The settle-up screen is deferred: TASK-006 (GET /api/settle-up) does not exist yet, so the demo's settle-up step cannot be shown from the UI this sprint. TASK-013 (rule) + TASK-006 (build) + the UI screen are scheduled after sprint 3."
   - "Estimate risk: TASK-008 is sized 1 pt (the backlog estimate, kept by the user's choice); advisor ticket #4 warned 'four screens in one point is the task most likely to overrun'. The 3-screen cut reduces this, but PRODUCE may reveal more scope."
   - "docs/plan.md had drifted (sprint 2 shown in progress; sprint 3 = settle-up) — reconciled at this PLAN; the dangling refresh commit 48d323d was superseded by this rewrite."
   - "TASK-014 / TASK-015 remain `deferred` (their content shipped in v0.2.0 via TASK-004; advisor issues #2/#3 are closed) — left as-is deliberately, not flipped to done."
 
 created: "2026-12-11T08:20:53Z"
-updated: "2026-12-11T08:20:53Z"
+updated: "2026-12-11T08:26:46Z"

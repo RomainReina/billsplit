@@ -68,16 +68,17 @@ items:
     github_issue: null
   - id: TASK-008
     title: 'UI (first BillSplit page): members, add expense, balances'
-    description: 'React pages calling the server only through src/api.ts. Scope shaped by advisor ticket #4: the member list, the add-expense form and the balances, on the endpoints that already exist. The settle-up screen is DEFERRED until TASK-006 (GET /api/settle-up) is built.'
+    description: 'React pages calling the server only through src/api.ts. Scope shaped by advisor ticket #4 plus the sprint-3 REQS: the member list with an add-member form, the add-expense form and the balances, on the endpoints that already exist. The settle-up screen is DEFERRED until TASK-006 (GET /api/settle-up) is built.'
     artefact_type: code
     sprint: 3
     priority: must
     complexity: 1
     traces:
-      implements: []                     # to be filled at sprint-3 REQS (UI requirement) — the UI has no REQ yet; see PLN-003 risks
+      implements:
+      - REQ-007
       derives_from:
       - INT-001
-    acceptance_criteria: 'The page lists the members, adds an expense through the form, and shows the balances list; a jsdom test proves it. (The settle-up display is deferred to when TASK-006 exists — advisor ticket #4.)'
+    acceptance_criteria: 'The page lists and adds members, adds an expense through the form, and shows the balances list; a jsdom test proves it. (The settle-up display is deferred to when TASK-006 exists — advisor ticket #4.)'
     status: planned
     requires_review: true
     delivered_at: null

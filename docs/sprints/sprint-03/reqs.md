@@ -3,14 +3,14 @@ gse:
   type: requirement
   sprint: 3
   branch: gse/sprint-03/integration
-  elicitation_summary: "Carried user words (sprint 1): wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo. Agent reformulation (sprint 2, advisor-driven): a flatmate records an expense through the API (including a repayment as an ordinary expense); the store refuses writes past its declared cap of 5,000 expenses; the API answers with the honest status code (known input problem -> 400, oversized body -> 413, unexpected failure -> 500) so a client mistake never looks like a server crash; each member's net balance derives from the ledger and sums to exactly 0. Settle-up (REQ-003) rule is re-taken with TASK-013 in sprint 3."
+  elicitation_summary: "Carried user words (sprint 1): wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo. Agent reformulation (sprint 2, advisor-driven): a flatmate records an expense through the API (including a repayment as an ordinary expense); the store refuses writes past its declared cap of 5,000 expenses; the API answers with the honest status code (known input problem -> 400, oversized body -> 413, unexpected failure -> 500) so a client mistake never looks like a server crash; each member's net balance derives from the ledger and sums to exactly 0. Settle-up (REQ-003) rule is re-taken with TASK-013 in sprint 3. Sprint-3 elicitation (2026-12-11): 'I want to do the UI now' — make the first BillSplit page visible on the existing API: the member list, the add-expense form and the balances. Advisor ticket #4 agrees and scopes it to the three screens the API supports; the settle-up screen is deferred until TASK-006 exists. Quality expectation: the page must show the data the API already returns and surface the API's error messages (REQ-006) instead of failing."
   traces:
-    derives_from: [PLN-002]
-    decided_by: [DEC-001, DEC-002, DEC-006, DEC-009, DEC-010]
-  status: seeded
+    derives_from: [PLN-002, PLN-003]
+    decided_by: [DEC-001, DEC-002, DEC-006, DEC-009, DEC-010, DEC-018]
+  status: approved
   carried_from: 2
   created: "2026-12-10T20:02:46Z"
-  updated: "2026-12-10T20:02:46Z"
+  updated: "2026-12-11"
 ---
 
 # Requirements — Sprint 3
@@ -20,6 +20,7 @@ gse:
 > REQ-001..099 functional · REQ-101..199 non-functional. IDs project-unique, never reused.
 > Carry-over: this file holds the complete current state of the project's requirements (every REQ, active and retired). `Since` = the sprint that created a REQ (never changes); `Changed` = the last sprint that modified it.
 > Sprint-2 changes (carried): **REQ-001 modified** (cap boundary, advisor ticket #2 / DEC-009; **and AC3's attribution corrected** at TASK-005) and **REQ-006 added** (API error contract, advisor ticket #3 / DEC-010); **REQ-003 lowered to `reviewed`** pending the TASK-013 re-take.
+> **Sprint-3 changes:** **REQ-007 added** (feature `ui` — the first page; advisor ticket #4 / DEC-018) and **REQ-103 added** (page browser compatibility); the settle-up display is deferred to TASK-006. No REQ retired.
 
 ## Functional Requirements
 
@@ -128,6 +129,26 @@ gse:
   4. Given each of the above, when the response is returned, then its body carries only a safe message — no raw input echoed, no stack trace, no SQL, no file path.
 - **Traces:** derives_from (TASK-004) | tested_by (TST-026, TST-027, TST-028, TST-029, TST-030, TST-031) | supersedes (—) | superseded_by (—)
 
+### REQ-007 — The web page shows and edits the flat's data
+- **Feature:** ui
+- **Status:** approved
+- **Since:** sprint 3
+- **Changed:** —
+- **Type:** functional
+- **Actor:** flatmate
+- **Capability:** see the flat's data, add a member and add an expense from a web page, not through the API only
+- **Rationale:** two sprints of server work are invisible to the person the product is for (and to the demo) while the page is still the starter screen (advisor ticket #4)
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given the app is open, when the page loads, then it lists the current members (REQ-005); with no members it shows an explicit empty state.
+  2. Given the members screen, when a valid member name is added through the form, then the member appears in the list (REQ-005); an empty or over-60-character name is refused and the API's message is shown.
+  3. Given at least one member, when a valid expense is submitted through the form (description, amount, payer, participants), then it is stored and the page shows the updated balances (REQ-001, REQ-002).
+  4. Given expenses stored, when the balances are shown, then each member's net balance is displayed and their sum is 0.00 (REQ-002); with no expenses every balance is 0.00.
+  5. Given the API refuses a form submission with a client-visible error (invalid amount, empty or over-200-character description, unknown payer, zero participants), when it is submitted, then the page shows the message the API returned (REQ-006) and does not crash. *(Transport-level failures — malformed or oversized bodies — are REQ-006's concern and are not reachable from the form.)*
+  6. Given any user-supplied value (member name, expense description) or any API error message, when it is displayed, then it is rendered as text, never as HTML.
+- **Deferred:** the settle-up display is out of scope until TASK-006 (`GET /api/settle-up`) exists (advisor ticket #4).
+- **Traces:** derives_from (TASK-008) | tested_by (—) | supersedes (—) | superseded_by (—)
+
 ## Non-Functional Requirements
 
 ### REQ-101 — Runs as one container
@@ -158,6 +179,19 @@ gse:
 - **Priority:** Should
 - **Traces:** derives_from (TASK-005) | tested_by (TST-023) | supersedes (—) | superseded_by (—)
 
+### REQ-103 — The page works in a current desktop browser
+- **Feature:** ui
+- **Status:** approved
+- **Since:** sprint 3
+- **Changed:** —
+- **Type:** non-functional
+- **Category:** compatibility
+- **Metric:** the page renders and its three sections work in a current desktop browser
+- **Target:** current stable Chromium and Firefox (the browsers used in the demo); no legacy-browser support
+- **Measurement:** the jsdom render test for the three sections plus one manual check in a browser at PREVIEW
+- **Priority:** Should
+- **Traces:** derives_from (TASK-008) | tested_by (—) | supersedes (—) | superseded_by (—)
+
 ## Retired Requirements
 
 _None yet._
@@ -172,8 +206,10 @@ _None yet._
 | REQ-004 | persistence | sprint 1 | DES-002 | TST-016, 017, 024 | approved | — |
 | REQ-005 | members     | sprint 1 | DES-003 | TST-010, 011, 012, 013 | approved | — |
 | REQ-006 | api-errors  | sprint 2 | DES-003, DES-004 | TST-026, 027, 028, 029, 030, 031 | approved | — |
+| REQ-007 | ui          | sprint 3 | —                | —                                | approved | — |
 | REQ-101 | deployment  | sprint 1 | DES-002 | TST-018 | approved | — |
 | REQ-102 | balances    | sprint 1 | DES-001 | TST-023 | approved | — |
+| REQ-103 | ui          | sprint 3 | —       | —       | approved | — |
 
 ## Quality Coverage Matrix
 
@@ -182,10 +218,10 @@ _None yet._
 | Performance       | Partial  | REQ-102      | load/stress conditions limited to single client (MVP) |
 | Security          | Partial  | —            | no accounts by design (public shared list); description rendered as text (output-encoded) so no stored XSS; accepted for MVP (DEC-004) |
 | Reliability       | Yes      | REQ-001, REQ-004, REQ-006, REQ-101 | balances sum to 0 exactly (REQ-002 AC); concurrent writes are safe appends (REQ-004 AC3); the API reports honest status codes (REQ-006); **the 5,000-expense cap is enforced atomically** (REQ-001 AC5, DES-005) — the load-bearing mitigation DEC-005 depends on |
-| Usability         | Yes      | REQ-001, REQ-006 | the error-message wording gap is **closed** — DES-004 fixed every client-visible literal (400 / 413 / 415 / capacity / 500), each asserted by a test |
+| Usability         | Yes      | REQ-001, REQ-006, REQ-007 | the error-message wording gap is **closed** — DES-004 fixed every client-visible literal (400 / 413 / 415 / capacity / 500), each asserted by a test; REQ-007 surfaces those messages on the page |
 | Maintainability   | Partial  | REQ-102      | coverage target set by the TESTS strategy |
-| Accessibility     | No       | —            | deferred (MVP, single-user demo); tracked as TASK-012 (sprint 5) |
-| Compatibility     | Yes      | REQ-101      | one container, ARM64, 512 MB |
+| Accessibility     | No       | —            | deferred (MVP, single-user demo); tracked as TASK-012 (sprint 6) |
+| Compatibility     | Yes      | REQ-101, REQ-103 | one container, ARM64, 512 MB; the page runs in a current desktop browser (REQ-103) |
 | Scalability       | N/A      | —            | single-user demo (DEC-004); the row is named for ISO-25010 exhaustiveness |
 | Availability      | N/A      | —            | best-effort demo, no uptime target (DEC-004) |
 
@@ -193,4 +229,12 @@ _None yet._
 
 _Only `status: pending` questions are carried to the next sprint. All sprint-2 questions (OQ-003, OQ-004, OQ-005) were resolved at `/gse:design` and are **not** carried here — see `docs/sprints/sprint-02/reqs.md → ## Open Questions` for the recorded answers and their consequences (DES-004/005, DEC-011/012)._
 
-_None pending._
+_Requirements quality pass (Step 7.5, requirements-analyst, 2026-12-11): RVW-1101..1107 — 0 HIGH / 3 MEDIUM / 4 LOW. Resolved in-activity: **RVW-1101** (traceability — `TASK-008.traces.implements` wired to REQ-007; the DES-/TST- links fill at DESIGN/TESTS), **RVW-1102** (add-member form added as REQ-007 AC2), **RVW-1103** (REQ-103 added — browser compatibility). LOWs amended in REQ-007 (AC5 error scoping, AC6 output-encoding, empty-state ACs) and in this header block. None deferred._
+
+- **OQ-006** — What look and feel should the first page have, and how should the three sections be laid out?
+  - resolves_in: DESIGN
+  - impact: cosmetic
+  - status: pending
+  - raised_at: REQ-007
+  - question: "Plain/minimal styling, or a reference to match? One page with three sections, or separate views (members / add expense / balances)?"
+  - note: "_No style guide exists; `src/style.css` is currently the starter's._"
