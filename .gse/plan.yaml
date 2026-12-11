@@ -32,8 +32,9 @@ workflow:
     - {activity: reqs, completed_at: "2026-12-11T15:20:00Z", notes: "REQ-009 added (feature docs — the project is documented and demonstrable: README + demo script). REQ-101 unchanged (the deploy delivers it). Approved."}
     - {activity: design, completed_at: "2026-12-11T15:25:00Z", notes: "DES-012 (the deploy: training mode, the stack Dockerfile unchanged, data under /data, secrets from a git-ignored .env). Approved."}
     - {activity: tests, completed_at: "2026-12-11T15:30:00Z", notes: "TST-063 (policy — the README carries the required sections). REQ-101 is verified by the deploy itself (build + / health). Approved."}
-  active: produce
-  pending: [review, deliver]
+    - {activity: produce, completed_at: "2026-12-11T16:05:00Z", notes: "TASK-025 DEPLOYED to https://miniproject-learnerv05.gse.streamtex.org (healthy, 200); TASK-009 the README + demo script (TST-063). Both -> review; 86/86; budget 3/3."}
+  active: fix
+  pending: [deliver]
   skipped:
     - {activity: preview, reason: "no UI task this sprint (a deploy + documentation); preview will not run."}
 

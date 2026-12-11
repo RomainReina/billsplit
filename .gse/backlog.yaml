@@ -21,7 +21,7 @@ items:
       derives_from:
       - INT-001
     acceptance_criteria: The README shows the pitch, how to run the app, the live address and the known limits; a 5-7 min demo script lists the steps to show.
-    status: review
+    status: fixing
     requires_review: false
     delivered_at: null
     completed_at: null
@@ -41,7 +41,6 @@ items:
       pass_rate: 100
       code_coverage: 98.0
       summary: "86/86 tests pass; the README + demo script covered by TST-063 (policy, 2 tests). The live address (REQ-009 AC3) answered 200 at the deploy."
-
   - id: TASK-010
     title: Remove the starter items entity and /api/items routes
     description: Delete items table + listItems/addItem + the example SPA screen; align code with the design data model (RVW-231/308).
@@ -376,7 +375,7 @@ items:
       implements: [REQ-101]
       derives_from: [REQ-101]
     acceptance_criteria: "The app answers HTTP 200 at a public URL; GET /api/settle-up and the page work there; the deploy is recorded (server, app URL) so it can be re-run."
-    status: review
+    status: fixing
     requires_review: false
     delivered_at: null
     completed_at: null
@@ -396,4 +395,3 @@ items:
       pass_rate: 100
       code_coverage: 0
       summary: "Deployed to https://miniproject-learnerv05.gse.streamtex.org — Coolify build healthy, / HTTP 200, /api/health ok, /api/settle-up live. REQ-101 verified by the deploy (not a unit). NOTE: tutor data REJECTS learnerv05 (requires vNN) -> /data NOT persisted; the DB resets on redeploy (user accepted)."
-
