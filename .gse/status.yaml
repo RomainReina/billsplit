@@ -2169,8 +2169,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 4
     summarized: false
 
-last_activity: "/gse:preview"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T10:02:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:tests"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T10:05:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2196,7 +2196,11 @@ activity_history:                      # list of { activity, completed_at, sprin
   - activity: design
     completed_at: "2026-12-11T10:00:00Z"
     sprint: 4
-    notes: "OQ-007 resolved; DES-009 + DEC-021 — GET /api/expenses gains an additive shares[] field via a splitExpense() helper (the same largest-remainder rule as computeBalances — one source of truth). TASK-022 re-sized 1 -> 2 pts (the coach's estimate-class caveat confirmed at DESIGN). design approved."
+    notes: "OQ-007 resolved; DES-009 + DEC-021 — GET /api/expenses gains an additive shares[] field via a splitExpense() helper (the same largest-remainder rule as computeBalances — one source of truth). TASK-022 re-sized 1 -> 2 pts (the coach's estimate-class caveat confirmed at DESIGN). design approved. PREVIEW was SKIPPED by user choice (a small change to an already-previewed page) — recorded in plan.yaml.workflow.skipped."
+  - activity: tests
+    completed_at: "2026-12-11T10:05:00Z"
+    sprint: 4
+    notes: "strategy carried; TST-042..TST-048 added (7) for REQ-008 (splitExpense unit; the /api/expenses shares integration; the page lines jsdom; the one-source-of-truth policy; REQ-102 expenses-listing perf). No STRATEGY/TST-SPEC trigger. test-strategy approved."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 4 promotion, 2026-12-11) per the rule.
