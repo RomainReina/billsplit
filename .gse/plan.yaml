@@ -20,8 +20,8 @@ tasks:
 
 budget:
   total: 4
-  consumed: 0
-  remaining: 4
+  consumed: 4
+  remaining: 0
 
 workflow:
   expected: [collect, assess, plan, fix, tests, deliver]
