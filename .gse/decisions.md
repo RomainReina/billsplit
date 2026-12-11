@@ -597,7 +597,7 @@
 - **Date:** 2026-12-11
 - **Activity:** session end (before /gse:review)
 - **Branch:** gse/sprint-06/integration
-- **Decision:** Sprint 6 is **produced but not reviewed** — the user chose *"do not review, we will do it next sprint"*. REVIEW (and the FIX it may trigger) is deferred to the next sprint; DELIVER waits on it.
+- **Decision:** Sprint 6 is **produced and delivered without a `/gse:review` pass** — the user first chose *"do not review, we will do it next sprint"* (this DEC), then, when offered the review again after delivery, chose *"skip the review — move on"*. The review is therefore **skipped**, not deferred: sprint 6's three tasks shipped unreviewed (see DEC-028) and **no sprint-6 review will be run**. *(Amended at the delivery close — the "next sprint" deferral was superseded by the explicit skip.)*
 - **Context:** sprint 6 delivered TASK-024 (the Settle-up section), TASK-007 (persistence verified) and TASK-020 (the dev-CSP fix); 84/84 tests pass on the integration branch; budget 3/3. The normal lifecycle runs REVIEW before DELIVER. The user ended the session at the produce/review boundary.
 - **Options considered:** run REVIEW now · **defer REVIEW to the next sprint (chosen by the user)** · deliver without review (rejected — the Hard guardrail blocks delivery of TASKs not at `reviewed`/`done`).
 - **Chosen:** defer.
