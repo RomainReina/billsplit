@@ -31,7 +31,7 @@ gse:
 
 ## Test Cases — Sprint 3
 
-_Derived from REQ-007 (6 acceptance criteria) and REQ-103. Next id block: TST-033 .. TST-040 (highest existing TST id was TST-032). `unit` here = jsdom page tests; `policy` = static analysis; `e2e` = manual browser check._
+_Derived from REQ-007 (7 acceptance criteria) and REQ-103. Next id block: TST-033 .. TST-041 (highest existing TST id was TST-032). `unit` here = jsdom page tests; `policy` = static analysis; `e2e` = manual browser check._
 
 ### TST-033 — The page renders the three sections; members list and empty state
 - **Level:** unit

@@ -1930,7 +1930,7 @@ sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 
 task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: planned, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 3): TASK-008 -> planned. TASK-001..005 archived in .gse/backlog-archive.yaml, kept here as delivered for continuity.
 
 # Review findings counter (used by hooks)
-review_findings_open: 17               # sprint-3 TASK-008: the CRITICAL (RVW-1401) + 3 HIGH (RVW-1402..1404) were fixed at /gse:fix; 17 MEDIUM (RVW-1405..1421) remain open (carried). LOW (RVW-1422..1437) tracked but not counted. Decremented by /gse:fix.
+review_findings_open: 16               # sprint-3 TASK-008: CRITICAL (RVW-1401) + 3 HIGH (RVW-1402..1404) fixed at /gse:fix; RVW-1406 (traceability) fixed when wiring DELIVER; 16 MEDIUM (RVW-1405, 1407..1421) remain open (carried). LOW (RVW-1422..1437) tracked but not counted.
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

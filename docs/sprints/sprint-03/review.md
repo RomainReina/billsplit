@@ -328,6 +328,7 @@ RVW-1421 [MEDIUM] — The sprint's in-activity "0 HIGH" self-reviews are self-ce
 | **RVW-1402** | HIGH | **RESOLVED BY RECORDING** — the produce note corrected: the acceptance test and the code were committed together; recorded as **test-after**, not atdd. |
 | **RVW-1403** | HIGH | **FIXED** — one authoritative figure recorded on the review SHA: **59/59 tests (11 files)**; `src/**` coverage **62.85%** stmts (App.tsx 92.95%, api.ts 0% — mocked). |
 | **RVW-1404** | HIGH | **FIXED** — Scope Reconciliation run (baseline `0e2ee15`); the branch-only deviation recorded as **DEC-020**. |
+| **RVW-1406** | MEDIUM | **FIXED (doc half)** — REQ-007 `tested_by (TST-033..038, 041)` + Design cells (DES-006/007/008); REQ-103 `tested_by (TST-040)` + Design (DES-006); test-strategy header corrected to 7 ACs / TST-033..041. The two `TST-033` test-case labels remain (one TST, two cases) — cosmetic. |
 
 **Remaining open:** RVW-1405..1421 (17 MEDIUM) and RVW-1422..1437 (16 LOW) — carried, not fixed in this pass (the user scoped the fix to CRITICAL + HIGH). The MEDIUM set is the strongest candidate for a follow-up task (traceability wiring, `src/api.ts` tests, AC5 expense-path tests, the in-scope UX items).
 
