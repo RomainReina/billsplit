@@ -2233,6 +2233,90 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     key_observations: ["sprint-4 span ~2h; 2 pts"]
     severity_trend: stable
     count_raw_entries: 4
+  # --- /gse:go after recovery check (sprint-4 close / sprint-5 opening) — coach invocation, Step 2.8 ---
+  - axis: pedagogy
+    moment: "/gse:go after recovery check"
+    decision: disabled
+    observation: "Axis disabled by user choice; no preamble evaluated."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-11T10:36:00Z"
+    closed_at: "2026-12-11T10:36:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:go after recovery check"
+    decision: advise
+    observation: "Sprint 5 inherits the project's least-reliable estimate class in its most concrete form: TASK-006 is sized 1 pt CONDITIONALLY — it holds only if TASK-013 chooses a bounded rule — while TASK-013 (2 pts) sets TASK-006's cost. An unbounded exact rule makes TASK-006 exceed 1 pt and over-runs the 3-pt sprint."
+    evidence: "docs/plan.md S5 '1 pt holds only if TASK-013 chooses a bounded rule'; re-size series S2 TASK-004 1->3, S3 TASK-008 1->2, S4 TASK-022 1->2"
+    recommended_action: "At PLAN: record TASK-006's conditional 1 pt with the unbounded-rule over-run in risks[], and sequence TASK-013's rule Gate BEFORE TASK-006's re-estimate."
+    severity: medium
+    timestamp: "2026-12-11T10:36:00Z"
+    closed_at: "2026-12-11T10:36:00Z"
+    sprint: 5
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    decision: advise
+    observation: "The RECORD-COMPLETION defect recurred in sprint 4 on both fronts (4th occurrence), falsifying the promotion-time claim that PLN-004's workflow was canonical: (a) PLN-004 closed with status: completed while workflow.active still held `deliver` and completed stopped at `fix` — and unlike sprint 3 it was NOT repaired at the close; (b) the coach Step-5 paired observations were again absent for design/preview/tests/produce/review/fix/deliver (2nd consecutive sprint). [ORCHESTRATOR REPAIR at /gse:go: deliver appended to PLN-004's workflow.completed, active set to null.]"
+    evidence: "plan.yaml before repair {status: completed, active: deliver, completed ends at fix}; S3/S4 condensations both flag the class; the S4 promotion advise 'PLN-004's workflow is canonical' is falsified"
+    recommended_action: "Treat the structural remedy as overdue — /gse:audit --auto (T30) for the finalize invariant + the paired-observation check on the same atomic write; a class standing across four sprints is not a one-off."
+    severity: medium
+    timestamp: "2026-12-11T10:36:00Z"
+    closed_at: "2026-12-11T10:36:00Z"
+    sprint: 5
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No new measurement since the sprint-4 close. The trend is recorded: findings density 9.0 -> 17.3 -> 18.5 -> 12.0 per point — the FIRST improvement in four sprints, the sprint-3 correction applied so the series is comparable, and sprint-4's figures reproducible. The failure CLASS is unchanged (the sprint-4 HIGH was again a self-certification guard)."
+    evidence: "sprint-4 review.md 24 findings on 2 pts ~12.0/pt; series from sprint-2/3/4 plan-summaries"
+    severity: low
+    timestamp: "2026-12-11T10:36:00Z"
+    closed_at: "2026-12-11T10:36:00Z"
+    sprint: 5
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:go after recovery check"
+    decision: advise
+    observation: "NEW calibration finding (not the carried staleness): the sprint-4 COMPOUND calibration review ran for the first time and found the P16 pushback thresholds (3/5/8) have NEVER fired in four sprints, because the counters have never written — the constants are empirically unvalidated for this project. The staleness itself stays carried (HIGH)."
+    evidence: "compound.md Axe 2 'the thresholds have never fired in 4 sprints'; plan-summary sprint-4 'counter writes STILL broken'; it_expertise intermediate -> threshold 5"
+    recommended_action: "At the sprint-5 close, either restore the counter writes (so the constants can fire) or re-derive the thresholds from observed acceptance runs — an unvalidated constant gives false assurance that pushback protection is active."
+    severity: medium
+    timestamp: "2026-12-11T10:36:00Z"
+    closed_at: "2026-12-11T10:36:00Z"
+    sprint: 5
+    summarized: false
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No new divergence — profile_drift_signals empty; the sprint-4 dispositions were deliberate and consistent with the declared profile."
+    evidence: "profile_drift_signals: {} (empty)"
+    severity: low
+    timestamp: "2026-12-11T10:36:00Z"
+    closed_at: "2026-12-11T10:36:00Z"
+    sprint: 5
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No new DEC-typed user deviation — the recovery check + GSE-state commit are sanctioned. Sprint 4's two skips (PREVIEW by choice; Scope Reconciliation via DEC-020) are recorded; the resolves_in/TESTS workaround stays carried."
+    evidence: "decisions.md methodology-deviation [DEC-007, DEC-013, DEC-017, DEC-020]; no new DEC since DEC-021/022"
+    severity: low
+    timestamp: "2026-12-11T10:36:00Z"
+    closed_at: "2026-12-11T10:36:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:go after recovery check"
+    decision: skip
+    observation: "No cadence/absence signal — sprint 4 ran ~2h for 2 pts (the 1 pt ~= 1h anchor); sprint 5 is sized 3 pts, back at policy after two sub-policy sprints."
+    evidence: "sprint-4 span ~2h; S5 = 3 pts"
+    severity: low
+    timestamp: "2026-12-11T10:36:00Z"
+    closed_at: "2026-12-11T10:36:00Z"
+    sprint: 5
+    summarized: false
 
 last_activity: "/gse:integrate"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T10:30:00Z"            # ISO 8601 timestamp

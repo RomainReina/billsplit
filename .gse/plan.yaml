@@ -31,7 +31,8 @@ workflow:
     - {activity: produce, completed_at: "2026-12-11T10:10:00Z", notes: "TASK-022 produced on gse/sprint-04/feat/expense-split: splitExpense() in balances.ts (reuses splitEqually — one money rule); GET /api/expenses gains shares[] (DES-009); the page lists each participant with their share. 67/67 tests (14 files), typecheck 0, coverage 63.2%. Budget 2/2. TASK-022 -> review."}
     - {activity: review, completed_at: "2026-12-11T10:15:00Z", notes: "7 perspectives + devil's advocate (isolated): 24 findings (0 CRITICAL + 1 HIGH + 11 MEDIUM + 12 LOW); TASK-022 -> fixing."}
     - {activity: fix, completed_at: "2026-12-11T10:20:00Z", notes: "HIGH + all 11 MEDIUM fixed (RVW-1501..1512); 68/68 tests; TASK-022 -> done."}
-  active: deliver
+    - {activity: deliver, completed_at: "2026-12-11T10:25:00Z", notes: "Sprint 4 delivered as v0.4.0 (main 39ecab0); feat/expense-split + integration merged and cleaned; TASK-022 -> delivered. [RECORD REPAIR at /gse:go 2026-12-11: deliver was MISSING from workflow.completed with active still 'deliver' — the 4th unclosed-transition recurrence (S1..S4), flagged by the coach; the promotion-time claim 'PLN-004's workflow is canonical' was falsified.]"}
+  active: null
   pending: []
   skipped: [{activity: preview, reason: "user choice — a small change to an already-previewed page (sprint 3's PREVIEW covered it); PRODUCE will show the result on http://localhost:3000"}]
 
