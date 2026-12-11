@@ -423,7 +423,7 @@ items:
     artefact_type: code
     sprint: 4
     priority: must
-    complexity: 1
+    complexity: 2
     traces:
       implements:
       - REQ-008
