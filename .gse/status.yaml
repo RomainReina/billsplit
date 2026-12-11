@@ -2693,6 +2693,89 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T11:35:00Z"
     sprint: 5
     summarized: false
+  # --- /gse:produce closure (sprint-5 TASK-006) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:produce"
+    decision: disabled
+    observation: "Axis disabled by user choice; no preamble evaluated."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-11T12:10:00Z"
+    closed_at: "2026-12-11T12:10:00Z"
+    sprint: 5
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "No new divergence — abstraction_capability resolved at the tests close; PRODUCE ran no user Gate."
+    evidence: "profile_drift_signals: {} (empty); abstraction_capability: concrete-first"
+    severity: low
+    timestamp: "2026-12-11T12:10:00Z"
+    closed_at: "2026-12-11T12:10:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "RESOLVED favourably: TASK-006 held at exactly 1 pt under the 9-test surface — the FIRST single-task sprint with no mid-sprint re-size (series S2 1->3 / S3 1->2 / S4 1->2 broken). Sprint 5 stays 3/3, 1 pt consumed."
+    evidence: "plan budget {total 3, consumed 1}; TASK-006 complexity 1 unchanged"
+    severity: low
+    timestamp: "2026-12-11T12:10:00Z"
+    closed_at: "2026-12-11T12:10:00Z"
+    sprint: 5
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "Flow canonical (collect..produce); Scope Reconciliation ALIGNED (4 files all traced), so the closure Gate was correctly skipped."
+    evidence: "plan workflow.completed ends at produce, active review; activity_start_sha cleared"
+    severity: low
+    timestamp: "2026-12-11T12:10:00Z"
+    closed_at: "2026-12-11T12:10:00Z"
+    sprint: 5
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:produce"
+    decision: advise
+    observation: "The scheduled check came back structural: TASK-006's atdd red commit (20ce43a) failed with 'Cannot find module' — a STRUCTURAL red that evidences test-first ORDERING only, NOT the falsifiability TST-053 exists to provide. So across the 9-test surface, whether any assertion can actually fail remains uncertified — the project's invariant failure class at the exact point it was first countered by design."
+    evidence: "commit 20ce43a red = 'Cannot find module'; git diff --quiet 20ce43a clean (ordering intact, falsifiability unproven); TST-053 'FAILS under a greedy implementation'; sprint-2 analogue RVW-801"
+    recommended_action: "At /gse:review, verify TST-053 fails SPECIFICALLY under a greedy implementation (a temporary canary / revert-to-greedy) and record that genuine red."
+    severity: low
+    timestamp: "2026-12-11T12:10:00Z"
+    closed_at: "2026-12-11T12:10:00Z"
+    sprint: 5
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "Carried HIGH (P16 counter staleness) not re-advised; PRODUCE ran no user Gate."
+    evidence: "counters_last_write 2026-12-10T14:15:36Z"
+    severity: high
+    timestamp: "2026-12-11T12:10:00Z"
+    closed_at: "2026-12-11T12:10:00Z"
+    sprint: 5
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:produce"
+    decision: advise
+    observation: "NEW and systemic (DEC-025): sprint-5's planning artefacts were committed DIRECTLY on main, so gse/sprint-05/integration sat 11 commits behind; discovered only at TASK-006 Step 2. protect_main/git.protect_main are true but NOT enforced (no active git hooks) — a Hard guardrail present only as configuration. Repaired by fast-forwarding the integration branch; PRODUCE ran branch-only (repeating DEC-020). The P12 integration model was silently broken; the root cause re-opens at every activity until a real hook exists."
+    evidence: "DEC-025; integration 11 behind main; config protect_main true, no active hooks; DEC-020 (sprint 3)"
+    recommended_action: "Close it structurally: /gse:audit --auto (T30) to confirm the guardrail gap, then install an active protect_main pre-commit hook (or a pause-style preflight). Until then, verify the integration branch against main at every sprint opening."
+    severity: medium
+    timestamp: "2026-12-11T12:10:00Z"
+    closed_at: "2026-12-11T12:10:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:produce"
+    decision: skip
+    observation: "No cadence drift — sprint 5 ran collect 10:34 -> produce 12:10 (~1h36) at the full 3-pt policy; sessions_without_progress 2 is a status-move artifact (MOOT after this close)."
+    evidence: "sprint-5 closes 10:34..12:10; budget_per_sprint 3"
+    severity: low
+    timestamp: "2026-12-11T12:10:00Z"
+    closed_at: "2026-12-11T12:10:00Z"
+    sprint: 5
+    summarized: false
 
 last_activity: "/gse:produce"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T12:10:00Z"            # ISO 8601 timestamp
