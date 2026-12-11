@@ -1,79 +1,123 @@
-// PREVIEW shell for sprint 3 (TASK-008) — the first BillSplit page.
-// Layout: one scrollable page, three stacked sections — Members, Add expense,
-// Balances (DES-006 / DEC-019). Every displayed value is a React text node;
-// raw-HTML injection props are forbidden (DES-006 control / REQ-007 AC6, enforced
-// by tests/policy.test.ts TST-021).
-//
-// PREVIEW: the data below is PLACEHOLDER. PRODUCE replaces it with
-// fetchMembers() / fetchExpenses() / fetchBalances() from src/api.ts (DES-007)
-// and re-reads after each mutation (DES-008). The submit handlers are STUBS:
-// they set a placeholder message so the status/error surface is exercised, but
-// they are NOT the production write path.
-import { useState, type FormEvent } from "react";
-
-type Member = { id: number; name: string };
-type Balance = { member_id: number; name: string; balance_cents: number };
-
-// PREVIEW: placeholder members — PRODUCE calls fetchMembers() (DES-007).
-// Set to [] to see the empty state (REQ-007 AC1).
-const PREVIEW_MEMBERS: Member[] = [
-  { id: 1, name: "Alice" },
-  { id: 2, name: "Bob" },
-  { id: 3, name: "Carol" },
-];
-
-// PREVIEW: placeholder balances — PRODUCE calls fetchBalances() (DES-007).
-// Set to [] to see the zero-balances state (REQ-007 AC4).
-const PREVIEW_BALANCES: Balance[] = [
-  { member_id: 1, name: "Alice", balance_cents: 5500 },
-  { member_id: 2, name: "Bob", balance_cents: -2000 },
-  { member_id: 3, name: "Carol", balance_cents: -3500 },
-];
-
-const PREVIEW_ERROR = "PREVIEW: the API's message appears here (REQ-007 AC5).";
+// The first BillSplit page (TASK-008). One scrollable page, three stacked
+// sections — Members, Add expense, Balances (DES-006 / DEC-019). The page reaches
+// the server only through src/api.ts (DES-007) and re-reads after each mutation
+// (DES-008). Every displayed value is a React text node; raw-HTML injection props
+// are forbidden (DES-006 / REQ-007 AC6; enforced by tests/policy.test.ts TST-021).
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import {
+  addExpense,
+  addMember,
+  fetchBalances,
+  fetchMembers,
+  type Balance,
+  type Member,
+} from "./api";
 
 function formatCents(cents: number): string {
   return (cents / 100).toFixed(2);
 }
 
+function parseEurosToCents(value: string): number {
+  const euros = Number(value.replace(",", "."));
+  if (!Number.isFinite(euros)) return Number.NaN;
+  return Math.round(euros * 100);
+}
+
 export default function App() {
+  const [members, setMembers] = useState<Member[]>([]);
+  const [balances, setBalances] = useState<Balance[]>([]);
+  const [loadError, setLoadError] = useState("");
+
   const [memberName, setMemberName] = useState("");
-  const [memberMessage, setMemberMessage] = useState("");
+  const [memberError, setMemberError] = useState("");
+  const [memberBusy, setMemberBusy] = useState(false);
+
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
-  const [expenseMessage, setExpenseMessage] = useState("");
+  const [payerId, setPayerId] = useState("");
+  const [participantIds, setParticipantIds] = useState<number[]>([]);
+  const [expenseError, setExpenseError] = useState("");
+  const [expenseBusy, setExpenseBusy] = useState(false);
 
-  const hasMembers = PREVIEW_MEMBERS.length > 0;
+  // DES-008: re-read the authoritative server state after every mutation.
+  const reload = useCallback(async () => {
+    try {
+      const [nextMembers, nextBalances] = await Promise.all([fetchMembers(), fetchBalances()]);
+      setMembers(nextMembers);
+      setBalances(nextBalances);
+      setLoadError("");
+    } catch (error) {
+      setLoadError((error as Error).message);
+    }
+  }, []);
 
-  function onAddMember(event: FormEvent) {
+  useEffect(() => {
+    void reload();
+  }, [reload]);
+
+  useEffect(() => {
+    if (payerId === "" && members.length > 0) setPayerId(String(members[0].id));
+  }, [members, payerId]);
+
+  const hasMembers = members.length > 0;
+  const balanceTotal = balances.reduce((sum, balance) => sum + balance.balance_cents, 0);
+
+  async function onAddMember(event: FormEvent) {
     event.preventDefault();
-    // PREVIEW: no-op — PRODUCE calls addMember() then re-reads members (DES-008)
-    // and sets this message from the API's {error} on refusal (REQ-007 AC2).
-    setMemberName("");
-    setMemberMessage(PREVIEW_ERROR);
+    setMemberError("");
+    setMemberBusy(true);
+    try {
+      await addMember(memberName);
+      setMemberName("");
+      await reload();
+    } catch (error) {
+      setMemberError((error as Error).message);
+    } finally {
+      setMemberBusy(false);
+    }
   }
 
-  function onAddExpense(event: FormEvent) {
+  async function onAddExpense(event: FormEvent) {
     event.preventDefault();
-    // PREVIEW: no-op — PRODUCE calls addExpense() then re-reads balances (DES-008)
-    // and sets this message from the API's {error} on refusal (REQ-007 AC5).
-    setDescription("");
-    setAmount("");
-    setExpenseMessage(PREVIEW_ERROR);
+    setExpenseError("");
+    setExpenseBusy(true);
+    try {
+      await addExpense({
+        description,
+        amount_cents: parseEurosToCents(amount),
+        payer_id: Number(payerId),
+        participant_ids: participantIds,
+      });
+      setDescription("");
+      setAmount("");
+      setParticipantIds([]);
+      await reload();
+    } catch (error) {
+      setExpenseError((error as Error).message);
+    } finally {
+      setExpenseBusy(false);
+    }
+  }
+
+  function toggleParticipant(id: number) {
+    setParticipantIds((current) =>
+      current.includes(id) ? current.filter((x) => x !== id) : [...current, id],
+    );
   }
 
   return (
     <main>
       <h1>BillSplit</h1>
+      <p className="hint" id="demo-data-hint">
+        Demo data only — this ledger is public and unauthenticated (DES-006).
+      </p>
+      {loadError && <p role="alert">{loadError}</p>}
 
       <section aria-labelledby="members-heading">
         <h2 id="members-heading">Members</h2>
-        <p className="hint" id="members-hint">
-          Demo data only — this list is public and unauthenticated (DES-006).
-        </p>
         {hasMembers ? (
           <ul>
-            {PREVIEW_MEMBERS.map((member) => (
+            {members.map((member) => (
               <li key={member.id}>{member.name}</li>
             ))}
           </ul>
@@ -84,59 +128,86 @@ export default function App() {
           <label htmlFor="member-name">Add member</label>
           <input
             id="member-name"
-            aria-describedby="members-hint"
+            aria-describedby="demo-data-hint"
             value={memberName}
             onChange={(event) => setMemberName(event.target.value)}
           />
-          <button type="submit">Add</button>
+          <button type="submit" disabled={memberBusy}>
+            Add
+          </button>
         </form>
-        {memberMessage && <p role="alert">{memberMessage}</p>}
+        {memberError && <p role="alert">{memberError}</p>}
       </section>
 
       <section aria-labelledby="expense-heading">
         <h2 id="expense-heading">Add expense</h2>
-        <p className="hint" id="expense-hint">
-          Demo data only — anyone can read this ledger (DES-006).
-        </p>
         {!hasMembers && <p className="empty">Add a member first — an expense needs a payer.</p>}
         <form onSubmit={onAddExpense}>
-          <label htmlFor="description">Description</label>
-          <input
-            id="description"
-            aria-describedby="expense-hint"
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-          />
-          <label htmlFor="amount">Amount (euros)</label>
-          <input
-            id="amount"
-            type="number"
-            min="0.01"
-            step="0.01"
-            placeholder="0.00"
-            value={amount}
-            onChange={(event) => setAmount(event.target.value)}
-          />
-          {/* PREVIEW: payer select + participant checkboxes are wired to
-              fetchMembers() at PRODUCE (REQ-007 AC3). */}
-          <button type="submit" disabled={!hasMembers}>
+          <p>
+            <label htmlFor="description">Description</label>
+            <input
+              id="description"
+              aria-describedby="demo-data-hint"
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+          </p>
+          <p>
+            <label htmlFor="amount">Amount (euros)</label>
+            <input
+              id="amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+              value={amount}
+              onChange={(event) => setAmount(event.target.value)}
+            />
+          </p>
+          <p>
+            <label htmlFor="payer">Payer</label>
+            <select id="payer" value={payerId} onChange={(event) => setPayerId(event.target.value)}>
+              {members.map((member) => (
+                <option key={member.id} value={member.id}>
+                  {member.name}
+                </option>
+              ))}
+            </select>
+          </p>
+          <fieldset>
+            <legend>Participants</legend>
+            {members.map((member) => (
+              <label key={member.id} className="check">
+                <input
+                  type="checkbox"
+                  checked={participantIds.includes(member.id)}
+                  onChange={() => toggleParticipant(member.id)}
+                />
+                {member.name}
+              </label>
+            ))}
+          </fieldset>
+          <button type="submit" disabled={!hasMembers || expenseBusy}>
             Add expense
           </button>
         </form>
-        {expenseMessage && <p role="alert">{expenseMessage}</p>}
+        {expenseError && <p role="alert">{expenseError}</p>}
       </section>
 
       <section aria-labelledby="balances-heading">
         <h2 id="balances-heading">Balances</h2>
         <p className="hint">A positive balance means the member is owed money.</p>
-        {PREVIEW_BALANCES.length > 0 ? (
-          <ul>
-            {PREVIEW_BALANCES.map((balance) => (
-              <li key={balance.member_id}>
-                {balance.name}: {formatCents(balance.balance_cents)}
-              </li>
-            ))}
-          </ul>
+        {balances.length > 0 ? (
+          <>
+            <ul>
+              {balances.map((balance) => (
+                <li key={balance.member_id}>
+                  {balance.name}: <span className="amount">{formatCents(balance.balance_cents)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="hint">Sum: {formatCents(balanceTotal)}</p>
+          </>
         ) : (
           <p className="empty">No expenses yet — every balance is 0.00.</p>
         )}

@@ -1,25 +1,120 @@
 // @vitest-environment jsdom
-// Page test for the sprint-3 PREVIEW shell (TASK-008).
-// The shell renders placeholder data and does not call src/api.ts yet, so no
-// mock is needed. PRODUCE rewires the page to src/api.ts and this test grows
-// the real add-member / add-expense assertions (TESTS wires the TST ids).
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+// Page tests for the first BillSplit page (TASK-008). The server calls are
+// replaced by fakes (vi.mock of ../src/api), so these run without a server.
+// TST-033 .. TST-038 — see docs/sprints/sprint-03/test-strategy.md.
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../src/App";
+
+// vi.mock is hoisted, so the fakes must be created with vi.hoisted.
+const api = vi.hoisted(() => ({
+  fetchMembers: vi.fn(),
+  addMember: vi.fn(),
+  fetchExpenses: vi.fn(),
+  addExpense: vi.fn(),
+  fetchBalances: vi.fn(),
+}));
+
+vi.mock("../src/api", () => api);
+
+function members(...names: string[]) {
+  return names.map((name, index) => ({ id: index + 1, name }));
+}
+
+function section(name: string) {
+  return within(screen.getByRole("region", { name }));
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  api.fetchMembers.mockResolvedValue(members("Alice", "Bob"));
+  api.fetchBalances.mockResolvedValue([
+    { member_id: 1, name: "Alice", balance_cents: 5500 },
+    { member_id: 2, name: "Bob", balance_cents: -2000 },
+  ]);
+  api.addMember.mockImplementation(async (name: string) => ({ id: 3, name }));
+  api.addExpense.mockResolvedValue({
+    id: 1,
+    description: "Dinner",
+    amount_cents: 1000,
+    payer_id: 1,
+    participant_ids: [1],
+    created_at: "",
+  });
+});
 
 afterEach(cleanup);
 
-describe("App (preview shell)", () => {
-  it("renders the three sections of the page", () => {
+describe("App", () => {
+  it("TST-033 renders the three sections and the current members", async () => {
     render(<App />);
     expect(screen.getByRole("heading", { name: "Members" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Add expense" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Balances" })).toBeTruthy();
+    expect(await section("Members").findByText("Alice")).toBeTruthy();
+    expect(section("Members").getByText("Bob")).toBeTruthy();
   });
 
-  it("shows placeholder members and balances", () => {
+  it("TST-033 shows explicit empty states when there is no data", async () => {
+    api.fetchMembers.mockResolvedValue([]);
+    api.fetchBalances.mockResolvedValue([]);
     render(<App />);
-    expect(screen.getByText("Alice")).toBeTruthy();
-    expect(screen.getByText(/Carol: -35\.00/)).toBeTruthy();
+    expect(await section("Members").findByText(/No members yet/)).toBeTruthy();
+    expect(section("Balances").getByText(/No expenses yet/)).toBeTruthy();
+  });
+
+  it("TST-034 adds a member through the form and re-reads the list", async () => {
+    render(<App />);
+    await section("Members").findByText("Alice");
+    api.fetchMembers.mockResolvedValue(members("Alice", "Bob", "Carol"));
+    fireEvent.change(screen.getByLabelText("Add member"), { target: { value: "Carol" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    await waitFor(() => expect(api.addMember).toHaveBeenCalledWith("Carol"));
+    expect(await section("Members").findByText("Carol")).toBeTruthy();
+  });
+
+  it("TST-035 adds an expense and re-reads the balances", async () => {
+    render(<App />);
+    await section("Members").findByText("Alice");
+    fireEvent.change(screen.getByLabelText("Description"), { target: { value: "Dinner" } });
+    fireEvent.change(screen.getByLabelText("Amount (euros)"), { target: { value: "10.00" } });
+    fireEvent.click(section("Add expense").getByLabelText("Alice")); // participant checkbox
+    fireEvent.click(screen.getByRole("button", { name: "Add expense" }));
+    await waitFor(() =>
+      expect(api.addExpense).toHaveBeenCalledWith({
+        description: "Dinner",
+        amount_cents: 1000,
+        payer_id: 1,
+        participant_ids: [1],
+      }),
+    );
+    await waitFor(() => expect(api.fetchBalances).toHaveBeenCalledTimes(2));
+  });
+
+  it("TST-036 shows each member's net balance and their sum", async () => {
+    render(<App />);
+    expect(await section("Balances").findByText("55.00")).toBeTruthy();
+    expect(section("Balances").getByText("-20.00")).toBeTruthy();
+    expect(section("Balances").getByText(/Sum: 35\.00/)).toBeTruthy();
+  });
+
+  it("TST-037 shows the API's message on a refused submission and does not crash", async () => {
+    api.addMember.mockRejectedValue(new Error("name is required"));
+    render(<App />);
+    await section("Members").findByText("Alice");
+    fireEvent.change(screen.getByLabelText("Add member"), { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toContain("name is required");
+    expect(screen.getByRole("heading", { name: "Members" })).toBeTruthy();
+  });
+
+  it("TST-038 renders a script-bearing name as text, not HTML", async () => {
+    const name = "<script>alert(1)</script>";
+    api.fetchMembers.mockResolvedValue([{ id: 1, name }]);
+    api.fetchBalances.mockResolvedValue([{ member_id: 1, name, balance_cents: 0 }]);
+    const { container } = render(<App />);
+    expect(await section("Members").findByText(name)).toBeTruthy();
+    expect(container.querySelector("script")).toBeNull();
   });
 });
