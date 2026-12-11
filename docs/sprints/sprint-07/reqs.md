@@ -179,7 +179,7 @@ gse:
 ### REQ-009 — The project is documented and demonstrable
 
 - **Feature:** docs
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 7
 - **Changed:** —
 - **Type:** functional
@@ -191,7 +191,7 @@ gse:
   1. Given the repository root, then the **README** states the **pitch**, how to **run** the app (dev and production), the **live address** (once deployed), and the **known limits**.
   2. Given the README, then a **5-7 minute demo script** lists the ordered steps to show — members → add expense → expenses (with per-person shares) → balances → settle-up.
   3. Given the app is deployed, then the README's **live address** answers HTTP 200 and shows the page (REQ-101).
-- **Traces:** derives_from (TASK-009) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-009) | tested_by (TST-063) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -252,7 +252,7 @@ _None yet._
 | REQ-006 | api-errors  | sprint 2 | DES-003, DES-004 | TST-026, 027, 028, 029, 030, 031 | approved | — |
 | REQ-007 | ui          | sprint 3 | DES-006, DES-007, DES-008 | TST-033..038, 041 | approved | — |
 | REQ-008 | expense-split | sprint 4 | DES-009 | TST-042..047, 049 | approved | — |
-| REQ-009 | docs        | sprint 7 | —      | TST-063.. (TESTS) | draft | — |
+| REQ-009 | docs        | sprint 7 | DES-012 | TST-063 | approved | — |
 | REQ-101 | deployment  | sprint 1 | DES-002 | TST-018 | approved | — |
 | REQ-102 | balances    | sprint 1 | DES-001 | TST-023, 048, 057 | approved | — |
 | REQ-103 | ui          | sprint 3 | DES-006 | TST-040 | approved | — |
