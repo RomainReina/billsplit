@@ -495,3 +495,83 @@ items:
     pass_rate: 100
     code_coverage: 98.0
     summary: "86/86 tests pass; the README + demo script covered by TST-063 (policy, 2 tests). The live address (REQ-009 AC3) answered 200 at the deploy."
+
+- id: TASK-021
+  title: "Address the sprint-3 review MEDIUM set (design drift, tests, in-scope UX)"
+  description: "The 16 MEDIUM findings carried from the sprint-3 TASK-008 review. Sub-items: reconcile DES-006/DEC-019 to four sections (RVW-1405); add src/api.ts client tests — currently 0% covered behind the mock (RVW-1407); add REQ-007 AC5 expense-form error tests (RVW-1408); euro->cents parsing by integer string, with tests (RVW-1417); in-scope UX: loading-vs-empty status (RVW-1410), map raw API literals to user sentences (RVW-1411), client-side required/maxLength validation (RVW-1412), in-flight/success announcements (RVW-1413), a failed-refresh-after-write path (RVW-1414), error-to-field association + aria-invalid (RVW-1415); confirm the payer default (RVW-1420)."
+  artefact_type: code
+  sprint: 8
+  priority: could
+  complexity: 2
+  traces:
+    implements:
+    - REQ-007
+    derives_from: [RVW-1405, RVW-1407, RVW-1408, RVW-1410, RVW-1411, RVW-1412, RVW-1413, RVW-1414, RVW-1415, RVW-1417, RVW-1420]
+  acceptance_criteria: "Each listed MEDIUM finding is resolved or explicitly re-deferred with a recorded reason; the design artefact matches the built page; the new tests pass."
+  status: delivered
+  requires_review: true
+  delivered_at: "2026-12-11T18:15:00Z"
+  completed_at: "2026-12-11T18:00:00Z"
+  review_findings_fixed: 10
+  origin: review
+  origin_ref: "RVW-1405..1421 (sprint-3 review)"
+  git:
+    branch: gse/sprint-08/fix/review-debt-s3
+    branch_status: planned
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+- id: TASK-023
+  title: "Add src/api.ts client tests + address the sprint-4 review LOWs"
+  description: "COMPOUND Axe 1 / review. `src/api.ts` is 0% covered (mocked in every screen test), so its type contract is enforced only by TypeScript — which was shown to lie (RVW-1502/1507). Add a fetch-stubbed client test per function (URL/method/body + the error surfacing). Also the carried LOW set from the sprint-4 TASK-022 review (RVW-1513..1524): the currency symbol on amounts (RVW-1522), the bounded response amplification (RVW-1521), and recording the coverage command in the evidence (RVW-1514)."
+  artefact_type: code
+  sprint: 8
+  priority: could
+  complexity: 2
+  traces:
+    implements: []
+    derives_from: [RVW-1502, RVW-1507, RVW-1513, RVW-1514, RVW-1521, RVW-1522]
+  acceptance_criteria: "src/api.ts has a real test per exported function; the listed LOW findings are each resolved or re-deferred with a reason."
+  status: delivered
+  requires_review: true
+  delivered_at: "2026-12-11T18:15:00Z"
+  completed_at: "2026-12-11T18:00:00Z"
+  review_findings_fixed: 5
+  origin: review
+  origin_ref: "sprint-4 TASK-022 review (RVW-1502..1522)"
+  git:
+    branch: gse/sprint-08/fix/review-debt-s4
+    branch_status: planned
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+# list of:
+# - id: TASK-NNN                       # Unique, never recycled
+#   title: ""                          # Short one-line title
+#   description: ""                    # Optional longer description (distinct from title)
+#   artefact_type: code                # code | requirement | design | test | doc | config | import | spike
+#   sprint: null                       # null = pool (unplanned), integer = assigned to sprint
+#   priority: must                     # must | should | could
+#   complexity: null                   # integer points (P10 unit), null if unestimated
+#   traces:
+#     implements: []                   # requirements this task implements [REQ-NNN, ...]
+#     derives_from: []                 # design/intent this task derives from [DES-NNN, INT-NNN, ...]
+#   acceptance_criteria: ""            # User-visible success definition
+#   status: open                       # open | planned | in-progress | review | reviewed | fixing | done | delivered | deferred
+#   requires_review: true              # set false for complexity <= 1 OR --no-review OR spikes
+#   delivered_at: null                 # ISO 8601 timestamp, set by /gse:deliver Step 5 — Cleanup
+#   completed_at: null                 # ISO 8601 timestamp, set when status -> done or reviewed
+#   origin: user                       # plan | review | collect | user | import | ad-hoc | advisor
+#   origin_ref: null                   # Reference to originating artefact
+#   git:
+#     branch: null                     # e.g., gse/sprint-01/feat/auth
+#     branch_status: null              # null | planned | active | merged | deleted
+#     worktree: null
+#     worktree_status: null            # null | active | removed
+#     last_commit: null
+#     uncommitted_changes: 0
+#   github_issue: null
