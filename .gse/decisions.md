@@ -629,3 +629,24 @@
 - **Traces:** derives_from: [DEC-027] · impacts: [PLN-006, TASK-024, TASK-007, TASK-020] · supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-029 — The sprint-6 review is permanently waived (RVW-1808)
+
+- **Sprint:** 7
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:fix (finding RVW-1808)
+- **Branch:** gse/sprint-07/docs/readme-demo
+- **Decision:** the sprint-6 review — deferred at its delivery (DEC-027) and then skipped (DEC-028) — is now **permanently waived**. No sprint-6 review will be run; the findings-density series records sprint 6 as *"not measured"*.
+- **Context:** DEC-028's review trigger promised the review would run *"in the next sprint"*. Sprint 7 **is** that sprint, and its own review scope covers sprint 7 only — so the promise was left dangling (an unmet trigger). Running a sprint-6 review now would target a **delivered, merged** diff (reachable only via the `gse-backup/sprint-06-*` tags) with **no gating power**.
+- **Options considered:** run the sprint-6 review now on the backup-tag diff · **record a permanent waiver (chosen)** · discuss.
+- **Chosen:** permanent waiver.
+- **Excluded alternative:** running it — credible, but the sprint-6 code has been live since v0.6.0; a review could no longer gate the release, only trigger a follow-up fix.
+- **Rationale:** the user's explicit choice (DEC-027) stands; recording the waiver closes the dangling trigger honestly rather than leaving an unmet promise on the record.
+- **Consequence horizon:** **now** — the findings-density hole is documented, not silent; **3 months** — sprint-6's features (the Settle-up screen, the dev-CSP fix) carry no independent review record; **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Low — a review can still be run on demand against the sprint-6 diff (`gse-backup/sprint-06-feat-settle-up-screen-deleted`).
+- **Review trigger:** if a defect is later traced to `src/App.tsx`, `src/api.ts` or `server/{app,index}.ts` as changed in sprint 6.
+- **Traces:** derives_from: [DEC-027, DEC-028, RVW-1808] · impacts: [TASK-024, TASK-007, TASK-020] · supersedes: []
+- **Status:** accepted
+- **Decided by:** user
