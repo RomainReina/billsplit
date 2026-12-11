@@ -2558,8 +2558,8 @@ activity_history:                      # list of { activity, completed_at, sprin
     notes: "DES-010 written (server/settle-up.ts pure module; exact <=8 via the countNonZero guard; deterministic lexicographically-smallest tie-break; bounded greedy fallback with a stated sum==0 precondition and bounded termination). DEC-024 recorded; OQ-008 resolved (worked example); intent.md line 26 aligned; TASK-006 redefined and held at 1 pt; security pass 0 HIGH/1 MEDIUM/1 LOW, both folded in (## Security Notes). PREVIEW skipped (API-only sprint) -> active: TESTS. NEXT: /gse:tests --strategy."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 1           # /gse:go 2026-12-11: no TASK status change since the sprint-5 promotion snapshot (TASK-013/006 both still `planned`; the REQS work is inside a task, not a status move). Threshold 3.
-task_status_snapshot: {TASK-006: planned, TASK-007: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: planned, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open, TASK-023: open}   # Refreshed at /gse:go 2026-12-11 (sprint 5, post-reqs).
+sessions_without_progress: 2           # /gse:go 2026-12-11: no TASK status change again (TASK-013/006 still `planned`; REQS+DESIGN work is inside a task, not a status move) -> 2. Threshold 3. The coach `mid_sprint_stall` trigger reads this (>= 2).
+task_status_snapshot: {TASK-006: planned, TASK-007: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: planned, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open, TASK-023: open}   # Refreshed at /gse:go 2026-12-11 (sprint 5, post-design).
 
 # Review findings counter (used by hooks)
 review_findings_open: 0                # sprint-4 TASK-022: the HIGH (RVW-1501) + all 11 MEDIUM (RVW-1502..1512) fixed at /gse:fix. LOW (RVW-1513..1524) tracked but not counted. 16 sprint-3 MEDIUMs remain carried on TASK-021 (not this sprint's counter).
