@@ -29,6 +29,15 @@ describe("policy", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("TST-039 — the page reaches the server only through src/api.ts (DES-007)", () => {
+    const offenders = walk("src").filter((f) => {
+      if (f.endsWith("src/api.ts") || f.endsWith("api.ts")) return false;
+      const text = readFileSync(f, "utf8");
+      return /\b(fetch|XMLHttpRequest|axios)\s*\(/.test(text) || /from\s+["']axios["']/.test(text);
+    });
+    expect(offenders).toEqual([]);
+  });
+
   it("TST-020b — server/balances.ts is a pure domain module: no runtime import at all", () => {
     // RVW-962 / RVW-902: the module header claims balances.ts is "a pure domain module — no
     // Express and no SQL", but nothing enforced it. TST-020 above only greps for a runtime

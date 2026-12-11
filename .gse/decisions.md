@@ -441,3 +441,24 @@
 - **Traces:** derives_from: [OQ-006, REQ-007, advisor ticket #4] · impacts: [DES-006, TASK-008]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-020 — PRODUCE ran branch-only instead of the configured worktree strategy
+
+- **Sprint:** 3
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:produce (TASK-008)
+- **Branch:** gse/sprint-03/feat/ui
+- **Decision:** PRODUCE worked **branch-only in the main checkout** on `gse/sprint-03/feat/ui` rather than creating a dedicated worktree under `.worktrees/` as `config.yaml → git.strategy: worktree` prescribes.
+- **Context:** the PREVIEW scaffold (`src/App.tsx`) and the running production server already lived in the main checkout; a worktree would have separated the running server from the working tree. Surfaced by the devil's advocate (RVW-1404): the deviation also **disabled P6 Scope Reconciliation**, because `activity_start_sha` was never recorded.
+- **Options considered:** worktree (the configured default) · branch-only in the main checkout (**chosen**) · re-run in a worktree after the fact.
+- **Chosen:** branch-only.
+- **Excluded alternative:** the configured worktree — the safer isolation default, but re-creating it after the scaffold was committed would have duplicated an already-built page and re-pointed the running server.
+- **Rationale:** continuity with the scaffold and the live server, at the cost of the isolation guarantee; recorded rather than left implicit.
+- **Consequence horizon:** **now** — one working tree, no isolation; the deviation is on the record; **3 months** — little effect (the branch merges at delivery); **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Low cost — a worktree can be created for later tasks.
+- **Review trigger:** if a future PRODUCE needs isolation (parallel tasks, a risky refactor) — use the configured worktree.
+- **Traces:** derives_from: [RVW-1404] · impacts: [TASK-008, PLN-003]
+- **Status:** accepted
+- **Decided by:** agent (recorded after the fact; not pre-approved)
