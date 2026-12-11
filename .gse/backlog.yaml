@@ -266,10 +266,11 @@ items:
       - REQ-007
       derives_from: [RVW-1405, RVW-1407, RVW-1408, RVW-1410, RVW-1411, RVW-1412, RVW-1413, RVW-1414, RVW-1415, RVW-1417, RVW-1420]
     acceptance_criteria: "Each listed MEDIUM finding is resolved or explicitly re-deferred with a recorded reason; the design artefact matches the built page; the new tests pass."
-    status: planned
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-11T18:00:00Z"
+    review_findings_fixed: 10
     origin: review
     origin_ref: "RVW-1405..1421 (sprint-3 review)"
     git:
@@ -291,10 +292,11 @@ items:
       implements: []
       derives_from: [RVW-1502, RVW-1507, RVW-1513, RVW-1514, RVW-1521, RVW-1522]
     acceptance_criteria: "src/api.ts has a real test per exported function; the listed LOW findings are each resolved or re-deferred with a reason."
-    status: planned
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-11T18:00:00Z"
+    review_findings_fixed: 5
     origin: review
     origin_ref: "sprint-4 TASK-022 review (RVW-1502..1522)"
     git:

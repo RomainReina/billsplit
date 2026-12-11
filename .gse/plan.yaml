@@ -29,8 +29,9 @@ workflow:
     - {activity: collect, completed_at: "2026-12-11T17:15:00Z", notes: "sprint-8 opening inventory — 136 files; sprints 06/07/08(seeded); pool 11 tasks; v0.7.0 on main; 0 pending OQ(resolves_in: PLAN)"}
     - {activity: assess, completed_at: "2026-12-11T17:17:00Z", notes: "the pool is now debt + cleanups: TASK-021 (sprint-3 MEDIUM set, 2 pts) + TASK-023 (sprint-4/5/7 LOWs + client tests, 2 pts) are the substantive items; the rest are `could` cleanups. Sprint 8 = the two debt tasks = 4 pts (over the 3-pt policy, recorded)."}
     - {activity: plan, completed_at: "2026-12-11T17:20:00Z", notes: "PLN-008; TASK-021 (2 pts) + TASK-023 (2 pts) = 4 pts — accepted over-policy (budget_per_sprint 3), recorded as DEC-030 (precedent: DEC-013, sprint 2). Adopts the seeded sprint-08 folder. preview skipped (no UI task); no new REQS (the tasks fix existing review findings)."}
-  active: fix
-  pending: [tests, deliver]
+    - {activity: fix, completed_at: "2026-12-11T18:00:00Z", notes: "The debt, in 3 waves: (1) the src/api.ts client tests (8, TST-064) closes RVW-1407; (2) the App.tsx UX/a11y set (RVW-1410..1417, 1420, 1433) + TST-065/066; (3) the ordered-split helper (RVW-1519) + the share column (1522) + the matrix (1517) + stale comments (1520). 97/97 tests. NOTE: the fixed findings live in the FROZEN sprint-3/4 archives — recorded by commit + review_findings_fixed, not by editing those files (Sprint Freeze)."}
+  active: tests
+  pending: [deliver]
   skipped:
     - {activity: reqs, reason: "no new requirement — the tasks fix existing review findings."}
     - {activity: design, reason: "no structural decision in the fixes."}
