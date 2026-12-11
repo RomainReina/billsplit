@@ -1883,6 +1883,72 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T08:26:46Z"
     sprint: 3
     summarized: false
+  # --- SPRINT 3 CONDENSATION (COMPOUND Step 2.7, run at /gse:pause after the coach flagged it missing) — the sprint-3 raw entries condensed into 8 per-axis summaries; raw entries retained un-flagged (see the note below) ---
+  - axis: pedagogy
+    sprint: 3
+    summarized: true
+    timestamp: "2026-12-11T09:32:00Z"
+    summary_text: "Disabled by user choice (config.yaml coach.axes.pedagogy: false) for the whole sprint — every pedagogy reading is decision: disabled; no preamble evaluated and no inferred-gap scan run. COMPOUND Axe 3's LEARN proposal ('falsifiable acceptance criteria') was offered and left unanswered."
+    key_observations: ["all sprint-3 pedagogy entries — decision: disabled", "compound.md Axe 3 — LEARN offered, unanswered"]
+    severity_trend: stable
+    count_raw_entries: 4
+  - axis: profile_calibration
+    sprint: 3
+    summarized: true
+    timestamp: "2026-12-11T09:32:00Z"
+    summary_text: "No drift all sprint — profile_drift_signals stayed empty and the declared profile (collaborative / normal / intermediate / abstract-first) matched the observed behaviour at every Gate. No /gse:hug --update warranted."
+    key_observations: ["all sprint-3 profile_calibration entries — skip", "pause close: no drift"]
+    severity_trend: stable
+    count_raw_entries: 5
+  - axis: sprint_velocity
+    sprint: 3
+    summarized: true
+    timestamp: "2026-12-11T09:32:00Z"
+    summary_text: "Sprint 3 was the FIRST sized below the project's own 3-pt policy (2/2, 67%) — the user's deliberate narrowing. An advise fired at the reqs close (REQ-007's 6 criteria might exceed the 1-pt estimate) and was honoured: TASK-008 was re-sized to 2 pts at DESIGN. But debt inflow now OUTPACES delivery (integrate added TASK-020/021 = 3 pts against 2 delivered); the pool stands at 16 pts after three sprints delivering 9. The fix pass again booked 0 complexity points."
+    key_observations: ["activity_close:/gse:reqs — advise, 6 ACs vs 1 pt", "activity_close:/gse:design — re-sized to 2 pts", "pause close — advise, debt inflow 150% of delivery"]
+    severity_trend: degrading
+    count_raw_entries: 6
+  - axis: workflow_health
+    sprint: 3
+    summarized: true
+    timestamp: "2026-12-11T09:32:00Z"
+    summary_text: "The sprint-1/2 DELIVER-finalize defect recurred a THIRD time: plan.yaml.workflow.completed stopped at produce with active still 'produce' while status.yaml.activity_history, plan-summary.md and the git log already recorded review/fix/deliver — the two authorities again disagreeing about the same events. Repaired at /gse:pause (the coach flagged it); the sprint-3 ledger condensation was likewise missing and is recorded here. Flow was otherwise canonical (collect → assess → plan → reqs → design → preview → tests → produce → review → fix → deliver)."
+    key_observations: ["pause close — advise: plan.yaml stuck at produce (3rd recurrence)", "REPAIR at /gse:pause — review/fix/deliver appended; active set null"]
+    severity_trend: degrading
+    count_raw_entries: 6
+  - axis: quality_trends
+    sprint: 3
+    summarized: true
+    timestamp: "2026-12-11T09:32:00Z"
+    summary_text: "The 3-sprint archive threshold is met, so the first genuine cross-sprint trend exists — and findings density keeps rising (9.0 → 17.3 → 18.5 per point) while the FAILURE CLASS is stable and distinct: every top-severity finding across three sprints is a SELF-CERTIFICATION defect about the agent's own evidence. Sprint 3 produced the project's first CRITICAL (RVW-1401 — a test asserting the opposite of REQ-007 AC4, self-certified as covered); the independent review overturned three of the sprint's in-activity '0 HIGH' passes. Test pass rate flat (59/59)."
+    key_observations: ["pause close — advise, first real 3-sprint trend", "RVW-1401 CRITICAL — false certainty on AC4", "RVW-1421 — self-certified in-activity passes"]
+    severity_trend: degrading
+    count_raw_entries: 5
+  - axis: engagement_pattern
+    sprint: 3
+    summarized: true
+    timestamp: "2026-12-11T09:32:00Z"
+    summary_text: "No trustworthy counter measurement (counters_last_write is still frozen at 2026-12-10T14:15:36Z — no P16 write in sprint 3 either), so the HIGH engagement finding is UNRESOLVED and carried. Independent of the counter, the session's dispositions were deliberate, not rubber-stamps (advisor ticket #4 accepted, sizing moved 1→2 pts on evidence, fix scope narrowed by choice, merge strategy chosen)."
+    key_observations: ["pause close — HIGH, counters still frozen", "deliberate dispositions: DEC-018, sizing, fix scope, merge strategy"]
+    severity_trend: stable
+    count_raw_entries: 5
+  - axis: process_deviation
+    sprint: 3
+    summarized: true
+    timestamp: "2026-12-11T09:32:00Z"
+    summary_text: "One DEC-typed deviation this sprint: PRODUCE ran branch-only instead of git.strategy: worktree (DEC-020), which left activity_start_sha unset and skipped P6 Scope Reconciliation until /gse:fix ran it. Capitalized by COMPOUND Axe 2 theme 3. The recurring resolves_in/TESTS-target workaround stays carried."
+    key_observations: ["DEC-020 — branch-only PRODUCE disables Scope Reconciliation", "compound.md Axe 2 theme 3"]
+    severity_trend: stable
+    count_raw_entries: 4
+  - axis: sustainability
+    sprint: 3
+    summarized: true
+    timestamp: "2026-12-11T09:32:00Z"
+    summary_text: "RESOLVED, not carried: sprint 3 is the shortest full-sprint session on record (08:11:22Z → 09:35:00Z ≈ 1h24 for 2 pts + a full independent 7-perspective review, a fix pass, delivery, compound and integrate ≈ 42 min/pt) — the sprint-2 ~9h50 / ~148 min/pt signal does NOT recur; a single unbroken block again, but short and closing at the natural boundary. sessions_without_progress 0; no branch sprawl."
+    key_observations: ["pause close — skip, sprint-2 session-length signal RESOLVED"]
+    severity_trend: improving
+    count_raw_entries: 5
+  # NOTE (ledger completeness): only the collect, assess, plan-promotion, go, reqs and pause closures recorded coach observations this sprint — the design, preview, tests and produce closures did NOT (an orchestrator Step 5 omission, not a coach failure). The raw sprint-3 entries are retained un-flagged; these per-axis summaries are the durable signal.
 
 last_activity: "/gse:integrate"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T09:35:00Z"            # ISO 8601 timestamp
@@ -1939,7 +2005,7 @@ activity_history:                      # list of { activity, completed_at, sprin
   - activity: compound
     completed_at: "2026-12-11T09:30:00Z"
     sprint: 3
-    notes: "Sprint 3 capitalization. Axe 1: patterns (one-page/stacked sections; api.ts boundary; re-read after mutation), best practices (policy tests enforcing design controls), debt (the dev-CSP defect; 16 MEDIUMs). Axe 2: 6 observations -> 5 themes (self-certified in-activity passes; dev-CSP vs Vite; branch deviation disables Scope Reconciliation; stale evidence figures; process weight); calibration review SKIPPED (<2 Outcome-Metrics archives at review time); route = LOCAL EXPORT ONLY -> methodology-feedback.md. Axe 3: no competency-map change (pedagogy disabled); 1 LEARN proposal offered. Step 4.5: sprint-04 seeded (reqs/design/test-strategy); alignment.md written; traceability clean; REQ id guard OK. Step 5: TASK-008 archived; sprint-01 -> docs/archive. NOTE: the coach-ledger condensation (Step 2.7) was not run — the sprint-3 raw workflow_observations remain un-summarized."
+    notes: "Sprint 3 capitalization. Axe 1: patterns (one-page/stacked sections; api.ts boundary; re-read after mutation), best practices (policy tests enforcing design controls), debt (the dev-CSP defect; 16 MEDIUMs). Axe 2: 6 observations -> 5 themes (self-certified in-activity passes; dev-CSP vs Vite; branch deviation disables Scope Reconciliation; stale evidence figures; process weight); calibration review SKIPPED (<2 Outcome-Metrics archives at review time); route = LOCAL EXPORT ONLY -> methodology-feedback.md. Axe 3: no competency-map change (pedagogy disabled); 1 LEARN proposal offered. Step 4.5: sprint-04 seeded (reqs/design/test-strategy); alignment.md written; traceability clean; REQ id guard OK. Step 5: TASK-008 archived; sprint-01 -> docs/archive. NOTE (repaired at /gse:pause): the coach-ledger condensation (Step 2.7) was run at pause — 8 per-axis sprint-3 summaries appended; the design/preview/tests/produce closures recorded NO coach observations (an orchestrator Step 5 omission, not a coach failure)."
   - activity: integrate
     completed_at: "2026-12-11T09:35:00Z"
     sprint: 3
@@ -1947,7 +2013,7 @@ activity_history:                      # list of { activity, completed_at, sprin
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 3 promotion, 2026-12-11) per the rule; the MOOT sprint-2 value (3) is superseded.
-task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: planned, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 3): TASK-008 -> planned. TASK-001..005 archived in .gse/backlog-archive.yaml, kept here as delivered for continuity.
+task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: delivered, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open}   # Refreshed at /gse:pause (record repair): TASK-008 -> delivered; TASK-020/021 added at /gse:integrate. TASK-001..005, TASK-008 archived in backlog-archive.yaml.
 
 # Review findings counter (used by hooks)
 review_findings_open: 16               # sprint-3 TASK-008: CRITICAL (RVW-1401) + 3 HIGH (RVW-1402..1404) fixed at /gse:fix; RVW-1406 (traceability) fixed when wiring DELIVER; 16 MEDIUM (RVW-1405, 1407..1421) remain open (carried). LOW (RVW-1422..1437) tracked but not counted.

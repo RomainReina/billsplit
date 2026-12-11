@@ -30,12 +30,15 @@ workflow:
     - {activity: preview, completed_at: "2026-12-11T08:40:33Z", notes: "scaffold-as-preview: a runnable one-page shell in src/App.tsx (three sections, placeholder data, stubs marked PREVIEW:). UX pass RVW-1301..1307 (0 HIGH / 3 MEDIUM / 4 LOW) resolved in the shell (status/error surface, empty states, amount affordance, balance-sign legend, aria-describedby). typecheck 0; 51/51 tests. DEV-FLOW DEFECT found: the server CSP (default-src 'self') blocks Vite's inline dev preamble -> npm run dev blanks; the production build renders fine. preview approved."}
     - {activity: tests, completed_at: "2026-12-11T08:40:33Z", notes: "strategy carried; TST-033..TST-040 added (8) for REQ-007 (6 ACs, jsdom unit tests) + REQ-103 (e2e manual) + the DES-007 policy test. No STRATEGY/TST-SPEC review trigger fired (domain web, budget 2, 8 TSTs, no quality_gap). Strategy approved."}
     - {activity: produce, completed_at: "2026-12-11T08:44:00Z", notes: "TASK-008 produced (branch-only on gse/sprint-03/feat/ui — deviation from git.strategy: worktree, recorded as DEC-020). src/api.ts gained members/expenses/balances functions + error surfacing (DES-007); src/App.tsx is the real page (fetch + re-read after mutation DES-008; add member; add expense with payer + participants; live balances). TEST-AFTER, not atdd (RVW-1402). Evidence on the frozen review SHA: 59/59 tests; src coverage 62.85% stmts. Sprint budget 2/2. TASK-008: review -> fixing -> done. Scope Reconciliation run at /gse:fix."}
-  active: produce
-  pending: [review, deliver]
+    - {activity: review, completed_at: "2026-12-11T08:50:00Z", notes: "7 perspectives + devil's advocate (isolated): 37 findings (1 CRITICAL + 3 HIGH + 17 MEDIUM + 16 LOW); TASK-008 -> fixing. [RECORD REPAIR at /gse:pause — review/fix/deliver were missing from workflow.completed (active still 'produce'); appended from status.yaml.activity_history, the authoritative source. The coach flagged this same unclosed-transition defect for the third sprint running.]"}
+    - {activity: fix, completed_at: "2026-12-11T08:53:00Z", notes: "CRITICAL + HIGH fixed (RVW-1401..1404) + traceability wired (RVW-1406); TASK-008 -> done; review_findings_open 21 -> 16."}
+    - {activity: deliver, completed_at: "2026-12-11T08:55:00Z", notes: "Delivered as v0.3.0 (main d3e5bff, --no-ff); feat/ui + integration merged and cleaned; TASK-008 -> delivered."}
+  active: null
+  pending: []
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T08:20:53Z"
+  last_evaluated: "2026-12-11T09:32:00Z"
   scope_changes:
     - {timestamp: "2026-12-11T08:20:53Z", trigger: advisor-ticket, description: "Advisor ticket #4 accepted into sprint 3 and linked to TASK-008 (github_issue 4); TASK-008 re-scoped to the 3 screens the existing API supports (members, add-expense, balances); the settle-up screen deferred until TASK-006. Sprint scope = TASK-008 only (user choice), narrower than the earlier seeded UI+README.", budget_impact: "0"}
     - {timestamp: "2026-12-11T08:20:53Z", trigger: sprint-promotion, description: "Reconciliation carried from sprint 2: risks[2] (SUPERSEDED) cleared; risks[5] corrected (the UI's requirement trace is now sprint-3 REQS, not sprint-4); docs/plan.md rewritten to sprint 3 = the first page.", budget_impact: "0"}
@@ -51,4 +54,4 @@ risks:
   - "TASK-014 / TASK-015 remain `deferred` (their content shipped in v0.2.0 via TASK-004; advisor issues #2/#3 are closed) — left as-is deliberately, not flipped to done."
 
 created: "2026-12-11T08:20:53Z"
-updated: "2026-12-11T08:26:46Z"
+updated: "2026-12-11T09:32:00Z"
