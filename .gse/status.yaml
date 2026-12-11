@@ -2860,6 +2860,88 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T12:30:00Z"
     sprint: 5
     summarized: false
+  # --- /gse:fix closure (sprint-5 RVW-1610 + 5 MEDIUM) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:fix"
+    decision: disabled
+    observation: "Axis disabled by user choice."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-11T12:45:00Z"
+    closed_at: "2026-12-11T12:45:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:fix"
+    decision: advise
+    observation: "At the fix close both planned tasks are delivered while PLN-005's budget still read one point consumed — TASK-006 (1) + TASK-013 (2) both done but TASK-013's 2 pts never registered (it was produced artefact-only across REQS/DESIGN/TESTS, with no PRODUCE activity to increment the counter). Left as-is, the DELIVER plan-summary Outcome Metrics would record 1 pt consumed for a fully-delivered 3-pt sprint, and the findings-per-point denominator would inherit the distortion. [ORCHESTRATOR FIX at DELIVER-start: budget reconciled to consumed 3/3.]"
+    evidence: "plan.yaml budget before: {total 3, consumed 1, remaining 2}; TASK-006 {done,1pt} + TASK-013 {done,2pt}; the sprint-5 promotion advise asked the trend be read against the fixed 3-pt policy"
+    recommended_action: "Reconcile budget.consumed to 3 (done) or record that a requirement-type task delivered outside PRODUCE does not register points; carry the metric-design note to COMPOUND Axe 2."
+    severity: medium
+    timestamp: "2026-12-11T12:45:00Z"
+    closed_at: "2026-12-11T12:45:00Z"
+    sprint: 5
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "The review-close advise is RESOLVED: RVW-1610 narrowed (option a) + pinned by TST-053c; RVW-1621's greedy mirror is now a committed artefact. 79/79 green; review_findings_open 22 -> 16."
+    evidence: "commit 8a40e6d; TST-053c; tests/settle-up-falsifiability.test.ts"
+    severity: low
+    timestamp: "2026-12-11T12:45:00Z"
+    closed_at: "2026-12-11T12:45:00Z"
+    sprint: 5
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "Flow canonical — fix was inserted at the head of pending (per Step 1.2) and executed; sprint advanced fix -> deliver with pending []."
+    evidence: "plan workflow.completed ends at fix, active deliver"
+    severity: low
+    timestamp: "2026-12-11T12:45:00Z"
+    closed_at: "2026-12-11T12:45:00Z"
+    sprint: 5
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "No new DEC-typed deviation — DEC-025 remains the sole sprint-5 deviation entry."
+    evidence: "decisions.md methodology-deviation [DEC-007, DEC-013, DEC-017, DEC-020, DEC-025]"
+    severity: low
+    timestamp: "2026-12-11T12:45:00Z"
+    closed_at: "2026-12-11T12:45:00Z"
+    sprint: 5
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "No new divergence; the option-(a) choice was a deliberate disposition consistent with the declared profile."
+    evidence: "profile_drift_signals: {} (empty)"
+    severity: low
+    timestamp: "2026-12-11T12:45:00Z"
+    closed_at: "2026-12-11T12:45:00Z"
+    sprint: 5
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "Carried HIGH (P16 counter staleness) not re-advised; counters unmoved."
+    evidence: "counters_last_write 2026-12-10T14:15:36Z"
+    severity: high
+    timestamp: "2026-12-11T12:45:00Z"
+    closed_at: "2026-12-11T12:45:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:fix"
+    decision: skip
+    observation: "No cadence drift — sprint 5 ran collect 10:34 -> fix 12:45 (~2h11) at ~44 min/pt, within the anchor; sprints 3/4/5 in one unbroken block, below threshold."
+    evidence: "sprint-5 closes 10:34..12:45; budget_per_sprint 3"
+    severity: low
+    timestamp: "2026-12-11T12:45:00Z"
+    closed_at: "2026-12-11T12:45:00Z"
+    sprint: 5
+    summarized: false
 
 last_activity: "/gse:fix"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T12:45:00Z"            # ISO 8601 timestamp
