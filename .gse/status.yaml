@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                  # stamped by /gse:hug from VERSION registry at project init
-current_sprint: 4                      # PLAN promoted sprint 4 at 2026-12-11T09:50:00Z (PLN-004)
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — sprint 4 delivered (plan.yaml completed); LC02 -> LC03 at /gse:deliver
+current_sprint: 5                      # PLAN promoted sprint 5 at 2026-12-11T10:40:00Z (PLN-005)
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — promotion resets to LC01; sprint 5 opening (collect -> assess -> plan done; reqs next)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -988,7 +988,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     moment: "activity_close:/gse:fix"
     decision: skip
     observation: "No session-boundary signal and no cadence drift beyond the anchor: sprint 2 spans 12:35:30Z -> 15:04:39Z (~2h29) for 3 pts consumed plus one fix cycle — consistent with 1 pt ~= 1h once the fix cycle is counted. The unbudgeted FIX effort is reported on sprint_velocity."
-    evidence: "sessions_without_progress: 0; budget_per_sprint 3 vs accepted 4"
+    evidence: "sessions_without_progress: 0; budget_per_sprint 3; sprint-2 span 12:35:30Z -> 15:04:39Z; two fix cycles at 0 complexity points"
     severity: low
     timestamp: "2026-12-10T15:04:39Z"
     closed_at: "2026-12-10T15:04:39Z"
@@ -2324,56 +2324,24 @@ last_activity_timestamp: "2026-12-11T10:30:00Z"            # ISO 8601 timestamp
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                      # list of { activity, completed_at, sprint, notes } — reset at sprint promotion; sprints 1-3 archived in docs/sprints/sprint-0{1,2}/plan-summary.md + docs/archive/sprint-01/
-  # --- Sprint 4 (promoted 2026-12-11 by /gse:plan --strategic, PLN-004) ---
+activity_history:                      # list of { activity, completed_at, sprint, notes } — reset at sprint promotion; sprints 1-4 archived in docs/sprints/sprint-0{3,4}/plan-summary.md + docs/archive/sprint-0{1,2}/
+  # --- Sprint 5 (promoted 2026-12-11 by /gse:plan --strategic, PLN-005) ---
   - activity: collect
-    completed_at: "2026-12-11T09:45:00Z"
-    sprint: 4
-    notes: "Sprint-4 opening inventory: 95 files; sprints 1 (archived) / 2 / 3 (delivered v0.3.0) / 4 (seeded); server 5 + src 4 + tests 11 (59/59 green); 2 untracked user files."
+    completed_at: "2026-12-11T10:34:00Z"
+    sprint: 5
+    notes: "Sprint-5 opening inventory: 108 files; sprints 3/4/5; 68/68 green; 16 pool tasks; advisor #1 open (TASK-013's scope)."
   - activity: assess
-    completed_at: "2026-12-11T09:47:00Z"
-    sprint: 4
-    notes: "Sprint-4 opening gap analysis: 6 covered / 2 partial / 1 at risk (settle-up) / 2 uncovered (README, the split -> TASK-022); 0 new tasks."
+    completed_at: "2026-12-11T10:36:00Z"
+    sprint: 5
+    notes: "Sprint-5 opening gap analysis: 8 covered / 2 partial (persistence, deploy) / 1 at risk (settle-up -> TASK-013+TASK-006) / 1 uncovered (README -> TASK-009); 0 new tasks."
   - activity: plan
-    completed_at: "2026-12-11T09:50:00Z"
-    sprint: 4
-    notes: "PLN-004 promoted sprint 4 (current_sprint 3 -> 4). Scope = TASK-022 (the per-expense split) only, 1 pt (user-shaped); REQ-008 at REQS; the share API at DESIGN; docs/plan.md resequenced (S4=split, S5=settle-up, S6=persistence/README/debt). NEXT: /gse:reqs (REQ-008)."
-  - activity: reqs
-    completed_at: "2026-12-11T09:55:00Z"
-    sprint: 4
-    notes: "REQ-008 added (feature expense-split, Must, 5 ACs); requirements-analyst RVW-1201..1210 (0 HIGH / 5 MEDIUM / 5 LOW) all resolved in-activity; OQ-007 raised -> DESIGN; TASK-022.traces.implements -> [REQ-008]."
-  - activity: design
-    completed_at: "2026-12-11T10:00:00Z"
-    sprint: 4
-    notes: "OQ-007 resolved; DES-009 + DEC-021 — GET /api/expenses gains an additive shares[] field via a splitExpense() helper (the same largest-remainder rule as computeBalances — one source of truth). TASK-022 re-sized 1 -> 2 pts (the coach's estimate-class caveat confirmed at DESIGN). design approved. PREVIEW was SKIPPED by user choice (a small change to an already-previewed page) — recorded in plan.yaml.workflow.skipped."
-  - activity: tests
-    completed_at: "2026-12-11T10:05:00Z"
-    sprint: 4
-    notes: "strategy carried; TST-042..TST-048 added (7) for REQ-008 (splitExpense unit; the /api/expenses shares integration; the page lines jsdom; the one-source-of-truth policy; REQ-102 expenses-listing perf). No STRATEGY/TST-SPEC trigger. test-strategy approved."
-  - activity: produce
-    completed_at: "2026-12-11T10:10:00Z"
-    sprint: 4
-    notes: "TASK-022 produced on gse/sprint-04/feat/expense-split: splitExpense() in server/balances.ts (reuses splitEqually — one money rule); GET /api/expenses gains shares[] (DES-009/DEC-021); src/App.tsx lists each participant with their share. 67/67 tests (14 files), typecheck 0, coverage 63.2%. Budget 2/2. TASK-022 -> review. Scope Reconciliation skipped (no activity_start_sha — the branch-only deviation, DEC-020)."
-  - activity: review
-    completed_at: "2026-12-11T10:15:00Z"
-    sprint: 4
-    notes: "7 perspectives + devil's advocate (isolated). 24 findings: 0 CRITICAL, 1 HIGH (RVW-1501 — TST-047 is a name-grep that a real duplicate evades), 11 MEDIUM, 12 LOW. Core design faithfully implemented; regression CLEAN (59 -> 67); figures reproducible (the sprint-3 wrong-figure mode absent). TASK-022 -> fixing. Health 5.5 -> 5.8."
-  - activity: fix
-    completed_at: "2026-12-11T10:20:00Z"
-    sprint: 4
-    notes: "HIGH + all 11 MEDIUM fixed. RVW-1501 (TST-047 now asserts the page reads expense.shares + flags the largest-remainder fingerprint); 1502 (CreatedExpense type + TST-049); 1503 ((expense.shares ?? [])); 1504 (REQ-008/REQ-102 tested_by + matrix); 1505 (OQ-007 resolved); 1506 (the Expenses contract + H1); 1507 (ExpenseWithShares + withShares); 1508 (dropped ??0); 1509 (file-backed perf + env block); 1510 (DEC-022: four sections); 1511 (role=list + aria-label); 1512 (TST-045 file). 68/68 tests, coverage 63.2%. TASK-022 -> done. review_findings_open 12 -> 0."
-  - activity: deliver
-    completed_at: "2026-12-11T10:25:00Z"
-    sprint: 4
-    notes: "Sprint 4 delivered as v0.4.0 (tag on main 39ecab0). --no-ff throughout (user choice). feat/expense-split + integration merged and cleaned; backup tags kept. docs/plan.md (the S4/S5/S6 resequencing) reached main via the merge. release.md + plan-summary.md written; TASK-022 -> delivered. No advisor ticket for this sprint (issue #1 stays linked to TASK-013)."
-  - activity: integrate
-    completed_at: "2026-12-11T10:30:00Z"
-    sprint: 4
-    notes: "Sprint 4 integration. Axe 1: TASK-023 (src/api.ts client tests + the sprint-4 review LOWs, 2 pts, could) added to the pool. Axe 2: no-op BY DESIGN — the compound route was local export only, so no draft file exists and nothing was submitted upstream. Axe 3: nothing persisted (the LEARN proposal is unanswered)."
+    completed_at: "2026-12-11T10:40:00Z"
+    sprint: 5
+    notes: "PLN-005 promoted sprint 5 (current_sprint 4 -> 5). Scope = TASK-013 (2 pts, re-take the settle-up rule + align REQ-003/design/TST-007/008/intent) + TASK-006 (1 pt, GET /api/settle-up); budget 3/3. Advisor issue #1 answered by TASK-013. NEXT: /gse:reqs (REQ-003 re-take)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # /gse:go 2026-12-11: TASK-022 progressed planned -> delivered (and was archived) -> reset to 0 per the rule.
-task_status_snapshot: {TASK-006: open, TASK-007: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open, TASK-023: open}   # Refreshed at /gse:go 2026-12-11 (sprint 4 close): TASK-001..005, 008, 022 archived in backlog-archive.yaml; TASK-023 added at /gse:integrate.
+sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 5 promotion, 2026-12-11).
+task_status_snapshot: {TASK-006: planned, TASK-007: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: planned, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open, TASK-023: open}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 5): TASK-013/TASK-006 -> planned. TASK-001..005, 008, 022 archived in backlog-archive.yaml.
 
 # Review findings counter (used by hooks)
 review_findings_open: 0                # sprint-4 TASK-022: the HIGH (RVW-1501) + all 11 MEDIUM (RVW-1502..1512) fixed at /gse:fix. LOW (RVW-1513..1524) tracked but not counted. 16 sprint-3 MEDIUMs remain carried on TASK-021 (not this sprint's counter).

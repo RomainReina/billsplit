@@ -13,7 +13,7 @@ items:
     title: Settle-up (rule to be confirmed by TASK-013 — title still says greedy)
     description: 'GET /api/settle-up: largest debtor pays largest creditor until settled. NOTE: DEC-006 requires the exact minimum; TASK-013 re-takes the decision and aligns this task''s definition before it is built (sprint 3).'
     artefact_type: code
-    sprint: null
+    sprint: 5
     priority: must
     complexity: 1
     traces:
@@ -24,15 +24,15 @@ items:
       - DEC-006
       - RVW-211
     acceptance_criteria: 'GET /api/settle-up for those balances -> exactly 2 payments: Carol -> Alice 35.00, Bob -> Alice 20.00.'
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: plan
     origin_ref: docs/plan.md#T6
     git:
-      branch: null
-      branch_status: null
+      branch: gse/sprint-05/feat/settle-up
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -176,7 +176,7 @@ items:
     title: Re-take the settle-up decision and align REQ-003, design, tests and intent
     description: 'Advisor ticket #1. DEC-006 requires the exact minimum number of transfers, but the sprint-2 design, TST-007/008, TASK-006 and intent.md still describe greedy, and the cost of exact settle-up (~2^n over non-zero balances) is not checked against REQ-102. Re-take the decision as a Gate (e.g. exact up to N non-zero balances with a stated fallback, or a lower member cap), add the RVW-211 counterexample ([-8,-8,-7,+8,+15] -> 3 payments) as an acceptance example, then align REQ-003, design.md, TST-007/008, TASK-006 and intent.md.'
     artefact_type: requirement
-    sprint: null
+    sprint: 5
     priority: must
     complexity: 2
     traces:
@@ -187,15 +187,15 @@ items:
       - DEC-006
       - RVW-211
     acceptance_criteria: REQ-003, the sprint-2 design, TST-007/008, TASK-006 and intent.md all state the same settle-up rule; the counterexample [-8,-8,-7,+8,+15] yields 3 payments in an acceptance example; the chosen rule's cost is bounded and checked against REQ-102.
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: advisor
     origin_ref: https://github.com/RomainReina/billsplit/issues/1
     git:
-      branch: null
-      branch_status: null
+      branch: gse/sprint-05/docs/settle-up-rule
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
