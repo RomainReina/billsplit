@@ -2307,8 +2307,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     count_raw_entries: 10
     key_observations: [activity_history; budget_per_sprint 3]
     summary_text: "No cadence drift — sprint 5 ran collect 10:34 -> deliver 12:55 (~2h21) at ~47 min/pt, within the ~1 pt ~= 1h anchor, 3-pt policy. Sprints 3/4/5 ran back-to-back (08:11 -> 12:55, ~4h45) with NO /gse:pause at any boundary; per-sprint totals (3,4,2,2,3) below the spec §8 feature guidance (12) — noted, not escalated."
-last_activity: "/gse:deliver"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T16:50:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:integrate"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T17:00:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.

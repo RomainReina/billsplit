@@ -80,6 +80,13 @@ gse:
 
 ## Integration (Axe 1 / Axe 2 / Axe 3)
 
-- **Axe 1:** the deploy runbook recorded; the duplicate-app debt flagged (trainer action).
-- **Axe 2:** see the Gate below.
-- **Axe 3:** no learning notes (pedagogy off); competency map unchanged.
+_Run at `/gse:integrate` (sprint-7 close)._
+
+### Axe 1 — Project solutions
+- The **deploy runbook** recorded (compound.md, Patterns). The **duplicate-app debt** flagged for trainer cleanup. No config key added (no enforcement surface).
+
+### Axe 2 — Methodology solutions
+- **No GitHub ticket proposals — Axe 2 handoff file absent** (`export-only` chosen at COMPOUND). The 3 themes preserved in `docs/sprints/sprint-07/methodology-feedback.md`.
+
+### Axe 3 — Competency solutions
+- **No learning notes** (pedagogy disabled); competency map unchanged; no accepted LEARN proposals.
