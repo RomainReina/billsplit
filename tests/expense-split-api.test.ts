@@ -34,4 +34,17 @@ describe("GET /api/expenses — per-participant shares (REQ-008 AC5, TASK-022)",
     );
     expect(total).toBe(expense.amount_cents);
   });
+
+  it("TST-049 creates an expense with NO shares (the POST shape) while the GET carries them", async () => {
+    const db = openDb(":memory:");
+    const app = createApp(db);
+    addMember(db, "Alice");
+    const created = await request(app)
+      .post("/api/expenses")
+      .send({ description: "x", amount_cents: 100, payer_id: 1, participant_ids: [1] });
+    expect(created.status).toBe(201);
+    // DES-009 exposes shares on the GET listing only — the POST response must not promise them.
+    expect(created.body.shares).toBeUndefined();
+    expect(created.body.amount_cents).toBe(100);
+  });
 });

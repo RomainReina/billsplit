@@ -2,7 +2,7 @@
 import express from "express";
 import type { NextFunction, Request, Response } from "express";
 import type { DatabaseSync } from "node:sqlite";
-import { computeBalances, splitExpense } from "./balances.js";
+import { computeBalances, splitExpense, type Share } from "./balances.js";
 import {
   addExpense,
   addItem,
@@ -14,10 +14,18 @@ import {
   listMembers,
   MAX_EXPENSES,
   MAX_MEMBERS,
+  type Expense,
 } from "./db.js";
 import { validateExpense } from "./validation.js";
 
 const CSP = "default-src 'self'; object-src 'none'; frame-ancestors 'none'";
+
+// DES-009 / DEC-021 (REQ-008): the wire shape of GET /api/expenses — each expense with its
+// per-participant shares. Named once here rather than assembled inline at the route (RVW-1507).
+type ExpenseWithShares = Expense & { shares: Share[] };
+function withShares(expense: Expense): ExpenseWithShares {
+  return { ...expense, shares: splitExpense(expense.amount_cents, expense.participant_ids) };
+}
 
 // DES-004: every client-visible path answers with a FIXED literal — the passthrough
 // carries the STATUS only, never the upstream message (body-parser embeds a fragment
@@ -163,7 +171,7 @@ export function createApp(db: DatabaseSync) {
 
   app.get("/api/expenses", (_req, res) => {
     // DES-009 / DEC-021 (REQ-008): each expense carries its per-participant shares.
-    res.json(listExpenses(db).map((expense) => ({ ...expense, shares: splitExpense(expense.amount_cents, expense.participant_ids) })));
+    res.json(listExpenses(db).map(withShares));
   });
 
   // Balances API (design §Interface Contracts): derived on read from the ledger; the balances sum

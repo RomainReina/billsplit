@@ -55,7 +55,7 @@ _Derived from REQ-008 (5 acceptance criteria). Next id block: TST-042 .. TST-048
 - **Level:** integration
 - **Validates:** REQ-008 (AC5)
 - **Given/When/Then:** given stored expenses, when `GET /api/expenses` is called, then each expense carries `shares: [{ member_id, share_cents }]` and each expense's shares sum exactly to its `amount_cents`.
-- **File:** `tests/expenses.test.ts`
+- **File:** `tests/expense-split-api.test.ts`
 
 ### TST-046 — The page renders one line per participant with their share
 - **Level:** unit (jsdom)
@@ -74,6 +74,12 @@ _Derived from REQ-008 (5 acceptance criteria). Next id block: TST-042 .. TST-048
 - **Validates:** REQ-102 (widened to `GET /api/expenses`)
 - **Given/When/Then:** given 1,000 seeded expenses, when `GET /api/expenses` is requested 20 warm sequential times, then p95 ≤ 300 ms.
 - **File:** `tests/expenses-perf.test.ts`
+
+### TST-049 — `POST /api/expenses` does NOT carry shares (the create shape)
+- **Level:** integration
+- **Validates:** REQ-008 (the DES-009 contract — the split is exposed on the GET listing only)
+- **Given/When/Then:** given a valid expense, when it is created, then the 201 response has no `shares` field (while `GET /api/expenses` carries them) — the contract `src/api.ts`'s `CreatedExpense` type asserts.
+- **File:** `tests/expense-split-api.test.ts`
 
 ## Test Data
 

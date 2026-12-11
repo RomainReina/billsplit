@@ -33,7 +33,9 @@ export function splitEqually(amountCents: number, orderedIds: number[]): Map<num
 export function splitExpense(amountCents: number, participantIds: number[]): Share[] {
   const orderedIds = [...participantIds].sort((a, b) => a - b);
   const shares = splitEqually(amountCents, orderedIds);
-  return orderedIds.map((id) => ({ member_id: id, share_cents: shares.get(id) ?? 0 }));
+  // `orderedIds` is exactly the map's key set, so `get(id)` is never undefined (RVW-1507): no fallback.
+  // If splitEqually ever returned an incomplete map, this would surface as `undefined`, not a silent 0.
+  return orderedIds.map((id) => ({ member_id: id, share_cents: shares.get(id) as number }));
 }
 
 // Each member's net balance: what they paid minus what they owe on the expenses they share.

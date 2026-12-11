@@ -162,12 +162,13 @@ describe("App", () => {
     render(<App />);
     const expenses = section("Expenses");
     await expenses.findByText(/meal/);
-    const lines = expenses
+    // RVW-1513: scope to the nested shares list, so the assertion fails if the per-participant
+    // lines break (the outer <li>'s concatenated text would otherwise satisfy it).
+    const sharesList = expenses.getByRole("list", { name: /Shares of meal/ });
+    const lines = within(sharesList)
       .getAllByRole("listitem")
       .map((li) => li.textContent?.trim() ?? "");
-    expect(lines).toContain("Alice 16.67");
-    expect(lines).toContain("Bob 16.67");
-    expect(lines).toContain("Carol 16.66");
+    expect(lines).toEqual(["Alice 16.67", "Bob 16.67", "Carol 16.66"]);
   });
 
   it("TST-041 lists the expenses with payer and participants", async () => {

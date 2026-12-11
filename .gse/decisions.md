@@ -483,3 +483,24 @@
 - **Traces:** derives_from: [OQ-007, REQ-008] · impacts: [DES-009, TASK-022]
 - **Status:** accepted
 - **Decided by:** user (approved at the sprint-4 DESIGN Gate)
+
+### DEC-022 — The page has FOUR sections (Members, Add expense, Expenses, Balances) — amends DES-006 / DEC-019
+
+- **Sprint:** 4
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:fix (RVW-1510, from the /gse:review pass)
+- **Branch:** gse/sprint-04/feat/expense-split
+- **Decision:** the page's structure is **four** stacked sections — Members, Add expense, **Expenses** (the list, added at sprint-3 PRODUCE as REQ-007 AC7), Balances. This amends DES-006 / DEC-019, which said three.
+- **Context:** sprint 3 added an Expenses list during PRODUCE (REQ-007 AC7) but DES-006/DEC-019 and REQ-103 still described three sections. Carried as RVW-1405/1425; the sprint-4 review (RVW-1510) confirmed it was still open on the file TASK-022 edits. DES-006 lives in the **frozen** sprint-3 design, so it is amended via this new DEC rather than edited in place.
+- **Options considered:** amend DES-006 in the frozen sprint-3 file (rejected — Sprint Freeze) · supersede via a new DEC + fix the live REQ-103 and the source comment (**chosen**) · leave the drift.
+- **Chosen:** DEC-022 supersedes the "three sections" text; REQ-103 (sprint 4) and the `src/App.tsx` header now say four.
+- **Excluded alternative:** editing the frozen sprint-3 DES-006 in place — the Sprint Freeze invariant forbids retroactive edits to a delivered sprint's artefacts.
+- **Rationale:** the design-of-record must match the built page; a superseding DEC is the sanctioned way to change a past decision.
+- **Consequence horizon:** **now** — the design, the requirement and the code agree; **3 months** — no further drift on this point; **1 year** — n/a.
+- **Reversibility:** Low cost.
+- **Review trigger:** if the page gains a fifth section.
+- **Traces:** derives_from: [RVW-1510, RVW-1405, RVW-1425] · impacts: [DES-006, DEC-019, REQ-103]
+- **Status:** accepted
+- **Decided by:** agent (recorded at /gse:fix, on the review finding)

@@ -189,6 +189,27 @@ RVW-1512 [MEDIUM] — TST-045's declared file is wrong
 
 ---
 
+## Fix Pass (/gse:fix, 2026-12-11)
+
+| ID | severity | resolution |
+|---|---|---|
+| **RVW-1501** | HIGH | **FIXED** — TST-047 no longer a name-grep: it **asserts the page reads `expense.shares`** (positive) **and** flags the largest-remainder fingerprint (`Math.floor(` / a modulo) in `src/` (excluding `api.ts`) instead of four identifiers. |
+| **RVW-1502** | MEDIUM | **FIXED** — split the type: `CreatedExpense` (POST, no shares) vs `Expense` (GET, with shares); `addExpense(): Promise<CreatedExpense>`; **TST-049** asserts the POST shape has no `shares`. |
+| **RVW-1503** | MEDIUM | **FIXED** — the page renders `(expense.shares ?? [])` (tolerates an older/other caller) rather than crashing. |
+| **RVW-1504** | MEDIUM | **FIXED** — REQ-008 `tested_by (TST-042..047, 049)` + matrix `TST-042..047, 049`; REQ-102 `tested_by (TST-023, 048)`. |
+| **RVW-1505** | MEDIUM | **FIXED** — OQ-007 marked resolved (answer: the additive `shares[]` field; traces `[DES-009, DEC-021]`). |
+| **RVW-1506** | MEDIUM | **FIXED** — the `Interface: Expenses API` contract now carries `shares` on GET and states the POST shape; the design H1 retitled "Sprint 4". |
+| **RVW-1507** | MEDIUM | **FIXED** — a named `ExpenseWithShares` + `withShares()` at the API boundary; the route maps via it (no inline assembly); **TST-049** pins the wire shapes. |
+| **RVW-1508** | MEDIUM | **FIXED** — the dead `?? 0` removed; `splitExpense` now surfaces an inconsistent map as `undefined` rather than a silent 0 that would break AC2. |
+| **RVW-1509** | MEDIUM | **FIXED** — TST-048 measures a **file-backed** SQLite (not `:memory:`), with an **Environment block** logged and an explicit 60 s timeout (the file-DB seed is ~30 s; the measured region is unchanged). |
+| **RVW-1510** | MEDIUM | **FIXED** — **DEC-022** supersedes the "three sections" text (the page is four); REQ-103 and the `src/App.tsx` header now say four. |
+| **RVW-1511** | MEDIUM | **FIXED** — `role="list"` on both `<ul>`s + an accessible name per sub-list (`aria-label="Shares of <expense>"`). |
+| **RVW-1512** | MEDIUM | **FIXED** — TST-045's File pointer corrected to `tests/expense-split-api.test.ts`. |
+
+**Evidence after the fix:** **68/68 tests** (14 files), typecheck clean, `src` coverage 63.2%.
+
+**Remaining open:** RVW-1513..1524 (12 LOW) — carried (the user scoped the fix to HIGH + MEDIUM). Notable among them: TST-046's scoping and TST-048's env/command were addressed with the MEDIUMs; the rest (the currency symbol, the response amplification, `node:sqlite` experimental) are TASK-021/019 territory.
+
 ## AI Integrity Findings (P16)
 
 `[AI-INTEGRITY]`: RVW-1501, 1502, 1503, 1504, 1505, 1506, 1507, 1508, 1509, 1510, 1513, 1514, 1515, 1518, 1520, 1523, 1524 (17).
