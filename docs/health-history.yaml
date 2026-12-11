@@ -38,3 +38,8 @@ entries:
     dimensions: {requirements_coverage: 10.0, test_pass_rate: 10.0, design_debt: 9.5, review_findings: 0.0, complexity_budget: 0.0, traceability: 9.0, git_hygiene: 9.5, ai_integrity: 7.5}
     recorded: "2026-12-11"
     note: "v0.7.0 (the first ONLINE release — deploy + README); requirements_coverage reached 10/10 (every REQ delivered). The review found 2 HIGH + 9 MEDIUM (the recurring self-certification class, twice) and all were fixed. review_findings stays 0 (carried sprint-3 MEDIUMs)."
+  - sprint: 8
+    overall: 7.3
+    dimensions: {requirements_coverage: 10.0, test_pass_rate: 10.0, design_debt: 9.5, review_findings: 2.0, complexity_budget: 0.0, traceability: 9.0, git_hygiene: 10.0, ai_integrity: 7.5}
+    recorded: "2026-12-11"
+    note: "v0.8.0 (the review-debt sprint) — the HIGHEST overall since S1, and earned: review_findings rose OFF the floor (0 -> 2) as 15 carried findings were fixed (16 -> 3 open). src/api.ts is covered for the first time. Caveat: the fixed findings still read 'open' in the frozen sprint-3/4 archives; the counter is the authority."
