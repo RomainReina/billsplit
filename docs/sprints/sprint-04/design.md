@@ -4,11 +4,11 @@ gse:
   sprint: 4
   branch: gse/sprint-04/integration
   traces:
-    derives_from: [TASK-008]
-    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-101, REQ-102, REQ-103]
+    derives_from: [PLN-004]
+    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-101, REQ-102, REQ-103]
     tested_by: []
-    decided_by: []
-  status: seeded
+    decided_by: [DEC-019, DEC-021]
+  status: approved
   carried_from: 3
   created: "2026-12-10T20:02:46Z"
   updated: "2026-12-11"
@@ -120,6 +120,20 @@ _Carried over from sprint 2._
 | Persistence | `node:sqlite` (built into Node) | no native module; ARM64-safe; satisfies REQ-004/REQ-101 | Postgres (needs a second service), `localStorage` (fails REQ-004) |
 | Money | integer cents (DEC-001) | exact sums, balances sum to 0 | floats |
 | Tests | Vitest (API with supertest, pages with jsdom) | course stack; runs in the Docker build | Jest, pytest |
+
+## Design Decisions
+
+_Sprint-4 decisions (the per-expense split). Earlier sprints' DES- stay in their own folders._
+
+### DES-009 — `GET /api/expenses` gains a `shares` field, computed by one helper
+
+- **Responsibility:** expose each expense's participants and each one's share, from the server.
+- **Contract (additive):** `GET /api/expenses` returns, per expense, `shares: [{ member_id, share_cents }]` alongside the existing fields (`id, description, amount_cents, payer_id, participant_ids[], created_at`). Adding a field is backward-compatible — the existing consumers (the page's Expenses list, TASK-010's cleanup) keep working.
+- **Rule:** a new `splitExpense(amountCents, participantIds)` helper in `server/balances.ts` — equal share, integer cents, **largest remainder**, ties by **member join order** — the **same** rule `computeBalances` uses (REQ-002 AC3). One definition of money (AC4).
+- **Why not the page:** recomputing the split client-side would create a second definition of the money rule (the sprint-3 "one fact, two sources" lesson). The server is the single source.
+- **Requirements:** REQ-008.
+- **Decision:** DEC-021.
+- **Errors:** unchanged (REQ-006).
 
 ## Open Questions
 

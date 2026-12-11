@@ -5,7 +5,7 @@ version: 1
 id: "PLN-004"
 sprint: 4
 mode: full
-status: draft
+status: active
 goal: "Sprint 4 — show each expense's participants and their shares on the page (the per-expense split)."
 
 tasks:
@@ -15,9 +15,9 @@ tasks:
     branch: gse/sprint-04/feat/expense-split
 
 budget:
-  total: 1
+  total: 2
   consumed: 0
-  remaining: 1
+  remaining: 2
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -25,17 +25,21 @@ workflow:
     - {activity: collect, completed_at: "2026-12-11T09:45:00Z", notes: "sprint-4 opening inventory — 95 files; sprints 1 (archived) / 2 / 3 (delivered v0.3.0) / 4 (seeded); 59/59 green; 2 untracked user files"}
     - {activity: assess, completed_at: "2026-12-11T09:47:00Z", notes: "gap analysis over 11 goals: 6 covered (incl. the page, delivered v0.3.0) / 2 partial (persistence, deploy) / 1 at risk (settle-up -> TASK-013/T6, sprint 5) / 2 uncovered (README -> TASK-009; the per-expense split -> TASK-022); 0 new tasks"}
     - {activity: plan, completed_at: "2026-12-11T09:50:00Z", notes: "PLN-004; sprint 4 = TASK-022 (the per-expense split), 1 pt (user-shaped at the sprint-4 planning discussion); REQ-008 will be written at REQS; the share API is a DESIGN decision; docs/plan.md resequenced (S4=split, S5=settle-up, S6=persistence/README/debt)"}
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
-  skipped: []
+    - {activity: reqs, completed_at: "2026-12-11T09:55:00Z", notes: "REQ-008 added (feature expense-split, Must, 5 ACs); requirements-analyst RVW-1201..1210 (0 HIGH / 5 MEDIUM / 5 LOW) all resolved in-activity; OQ-007 raised -> DESIGN; reqs.md -> approved."}
+    - {activity: design, completed_at: "2026-12-11T10:00:00Z", notes: "OQ-007 resolved; DES-009 + DEC-021 — GET /api/expenses gains an additive shares[] field via a splitExpense() helper (the same largest-remainder rule as computeBalances, one source of truth). TASK-022 re-sized 1 -> 2 pts (the coach's estimate-class caveat confirmed at DESIGN: server helper + contract + API tests + page + jsdom tests). design approved."}
+    - {activity: tests, completed_at: "2026-12-11T10:05:00Z", notes: "strategy carried; TST-042..TST-048 added (7) for REQ-008: splitExpense unit tests (even sum, largest remainder, single-participant/payer-not-participant), a GET /api/expenses shares integration test, the page's per-participant-line jsdom test, a one-source-of-truth policy test, and a REQ-102 expenses-listing performance test. No STRATEGY/TST-SPEC review trigger fired. test-strategy approved."}
+  active: produce
+  pending: [review, deliver]
+  skipped: [{activity: preview, reason: "user choice — a small change to an already-previewed page (sprint 3's PREVIEW covered it); PRODUCE will show the result on http://localhost:3000"}]
 
 coherence:
   last_evaluated: "2026-12-11T09:50:00Z"
-  scope_changes: []
+  scope_changes:
+    - {timestamp: "2026-12-11T10:00:00Z", trigger: tactical-replan, description: "TASK-022 re-sized 1 -> 2 pts at DESIGN on the coach's estimate-class caveat (confirmed: a new server helper splitExpense() + the /api/expenses contract change + API-level tests + the page's per-participant lines + jsdom tests). Sprint 4 budget 2/3.", budget_impact: "+1"}
   alerts: []
 
 risks:
-  - "TASK-022 is sized 1 pt, but it adds a new requirement (REQ-008) + a share-API DESIGN decision + a new server-side computation beside balances.ts + page changes + tests — the exact shape that over-ran in sprints 2 (TASK-004 1 -> 3 pts) and 3 (TASK-008 1 -> 2 pts). Re-size explicitly at the REQS/DESIGN closes (coach, sprint-4 collect close)."
+  - "TASK-022 is sized 2 pts after the DESIGN re-size (was 1). It adds a new server helper (`splitExpense()`) + the `/api/expenses` contract change + API-level tests + the page's per-participant lines + jsdom tests — the exact shape that over-ran in sprints 2 (TASK-004 1 -> 3 pts) and 3 (TASK-008 1 -> 2 pts). Confirmed by the coach at the sprint-4 collect close; the sprint still fits the 3-pt policy at 2/3."
   - "Sprint 4 is 1 pt against a 3-pt policy (the user's deliberate narrowing) — the only sprint so far below policy."
   - "The per-expense split shares the money rule with balances.ts (largest remainder, ties by member join order) — the DESIGN must keep ONE source of truth, or the page and the server can drift (a sprint-3 lesson)."
 

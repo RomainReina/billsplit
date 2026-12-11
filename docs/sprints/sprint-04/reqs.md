@@ -3,24 +3,25 @@ gse:
   type: requirement
   sprint: 4
   branch: gse/sprint-04/integration
-  elicitation_summary: "Carried user words (sprint 1): wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo. Agent reformulation (sprint 2, advisor-driven): a flatmate records an expense through the API (including a repayment as an ordinary expense); the store refuses writes past its declared cap of 5,000 expenses; the API answers with the honest status code (known input problem -> 400, oversized body -> 413, unexpected failure -> 500) so a client mistake never looks like a server crash; each member's net balance derives from the ledger and sums to exactly 0. Settle-up (REQ-003) rule is re-taken with TASK-013 in sprint 3. Sprint-3 elicitation (2026-12-11): 'I want to do the UI now' — make the first BillSplit page visible on the existing API: the member list, the add-expense form and the balances. Advisor ticket #4 agrees and scopes it to the three screens the API supports; the settle-up screen is deferred until TASK-006 exists. Quality expectation: the page must show the data the API already returns and surface the API's error messages (REQ-006) instead of failing."
+  elicitation_summary: "Carried user words (sprint 1): wants an app to record who paid each shared bill, see everyone's net balance, and settle up in as few payments as possible; data must survive a reload and be visible on another browser. Quality expectations: simple and quick to use, deterministic enough to demo. Agent reformulation (sprint 2, advisor-driven): a flatmate records an expense through the API (including a repayment as an ordinary expense); the store refuses writes past its declared cap of 5,000 expenses; the API answers with the honest status code (known input problem -> 400, oversized body -> 413, unexpected failure -> 500) so a client mistake never looks like a server crash; each member's net balance derives from the ledger and sums to exactly 0. Settle-up (REQ-003) rule is re-taken with TASK-013 in sprint 3. Sprint-3 elicitation (2026-12-11): 'I want to do the UI now' — make the first BillSplit page visible on the existing API: the member list, the add-expense form and the balances. Advisor ticket #4 agrees and scopes it to the three screens the API supports; the settle-up screen is deferred until TASK-006 exists. Quality expectation: the page must show the data the API already returns and surface the API's error messages (REQ-006) instead of failing. Sprint-4 elicitation (2026-12-11): 'can you add the details by lines?' — under each expense, show each participant and their share (the per-participant split). The user's example: 'meal: 50.00 — paid by Romain for Romain, Mom, Dad, and below, Romain 16.66, Mom 16.66, Dad 16.67, the details for each person'; the shares must follow the same exact-cent rule as the balances (corrected to 16.67/16.67/16.66), computed server-side. Quality expectation: the split must never disagree with the balances (one money rule)."
   traces:
-    derives_from: [PLN-002, PLN-003]
-    decided_by: [DEC-001, DEC-002, DEC-006, DEC-009, DEC-010, DEC-018]
-  status: seeded
+    derives_from: [PLN-002, PLN-003, PLN-004]
+    decided_by: [DEC-001, DEC-002, DEC-006, DEC-009, DEC-010, DEC-018, DEC-021]
+  status: approved
   carried_from: 3
   created: "2026-12-10T20:02:46Z"
   updated: "2026-12-11"
 ---
 
-# Requirements — Sprint 3
+# Requirements — Sprint 4
 
 > This file was **seeded** by `/gse:compound` Step 4.5 — Sprint Consolidation from `docs/sprints/sprint-03/reqs.md`. It holds the complete current state of the project's requirements carried from sprint 3; no requirement was added, changed or retired by the seeding itself.
 >
 > REQ-001..099 functional · REQ-101..199 non-functional. IDs project-unique, never reused.
 > Carry-over: this file holds the complete current state of the project's requirements (every REQ, active and retired). `Since` = the sprint that created a REQ (never changes); `Changed` = the last sprint that modified it.
 > Sprint-2 changes (carried): **REQ-001 modified** (cap boundary, advisor ticket #2 / DEC-009; **and AC3's attribution corrected** at TASK-005) and **REQ-006 added** (API error contract, advisor ticket #3 / DEC-010); **REQ-003 lowered to `reviewed`** pending the TASK-013 re-take.
-> **Sprint-3 changes:** **REQ-007 added** (feature `ui` — the first page; advisor ticket #4 / DEC-018) and **REQ-103 added** (page browser compatibility); the settle-up display is deferred to TASK-006. No REQ retired.
+> Sprint-3 changes (carried): **REQ-007 added** (feature `ui` — the first page; advisor ticket #4 / DEC-018) and **REQ-103 added** (page browser compatibility); the settle-up display is deferred to TASK-006.
+> **Sprint-4 changes:** **REQ-008 added** (feature `expense-split` — the per-participant split under each expense; user request / DEC-021); the money rule is shared with the balances (REQ-002 AC3). No REQ retired.
 
 ## Functional Requirements
 
@@ -150,6 +151,24 @@ gse:
 - **Deferred:** the settle-up display is out of scope until TASK-006 (`GET /api/settle-up`) exists (advisor ticket #4).
 - **Traces:** derives_from (TASK-008) | tested_by (TST-033, TST-034, TST-035, TST-036, TST-037, TST-038, TST-041) | supersedes (—) | superseded_by (—)
 
+### REQ-008 — See how each expense is split among its participants
+- **Feature:** expense-split
+- **Status:** approved
+- **Since:** sprint 4
+- **Changed:** —
+- **Type:** functional
+- **Actor:** flatmate
+- **Capability:** see, for each expense, its participants and each one's share
+- **Rationale:** know who owes what for each expense without doing the arithmetic (extends REQ-007's page)
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given 50.00 paid by Alice, participants Alice/Bob/Carol **in member join order** (as seeded — the standard fixtures), when the page shows the expenses, then it lists each participant with their share: **Alice 16.67, Bob 16.67, Carol 16.66**.
+  2. Given any expense, then its participants' shares sum **exactly** to the expense amount.
+  3. Given an uneven split (10.00 among Alice/Bob/Carol, member join order), then the shares are Alice 3.34, Bob 3.33, Carol 3.33 (largest remainder, ties by member join order) — the **same rule** as the balances (REQ-002 AC3).
+  4. Given a single-participant repayment (Bob pays Alice 20.00, payer Bob, sole participant Alice), then Alice's share is 20.00; given a payer who is not a participant (Alice pays 30.00 shared only by Bob/Carol), then the shares are Bob 15.00 and Carol 15.00 (AC2's sum invariant holds in both).
+  5. Given the expenses listing, when its response is read, then each expense carries each participant's share **from the server** (an API-level test asserts the shares and that they sum exactly) — the page renders what the server returns.
+- **Traces:** derives_from (TASK-022) | related_to (REQ-002, REQ-007) | tested_by (—) | supersedes (—) | superseded_by (—)
+
 ## Non-Functional Requirements
 
 ### REQ-101 — Runs as one container
@@ -174,7 +193,7 @@ gse:
 - **Changed:** —
 - **Type:** non-functional
 - **Category:** performance
-- **Metric:** p95 response time of `GET /api/balances` (display rounding included)
+- **Metric:** p95 response time of `GET /api/balances` **and `GET /api/expenses` (with the per-expense `shares` field, REQ-008)** (display rounding included)
 - **Target:** <= 300 ms, p95 over 20 warm sequential requests, single client, on a seeded dataset of 1,000 expenses
 - **Measurement:** timing test on the seeded dataset
 - **Priority:** Should
@@ -208,6 +227,7 @@ _None yet._
 | REQ-005 | members     | sprint 1 | DES-003 | TST-010, 011, 012, 013 | approved | — |
 | REQ-006 | api-errors  | sprint 2 | DES-003, DES-004 | TST-026, 027, 028, 029, 030, 031 | approved | — |
 | REQ-007 | ui          | sprint 3 | DES-006, DES-007, DES-008 | TST-033..038, 041 | approved | — |
+| REQ-008 | expense-split | sprint 4 | DES-009 | pending (TESTS) | approved | — |
 | REQ-101 | deployment  | sprint 1 | DES-002 | TST-018 | approved | — |
 | REQ-102 | balances    | sprint 1 | DES-001 | TST-023 | approved | — |
 | REQ-103 | ui          | sprint 3 | DES-006 | TST-040 | approved | — |
@@ -230,7 +250,7 @@ _None yet._
 
 _Only `status: pending` questions are carried to the next sprint. All sprint-2 questions (OQ-003, OQ-004, OQ-005) were resolved at `/gse:design` and are **not** carried here — see `docs/sprints/sprint-02/reqs.md → ## Open Questions` for the recorded answers and their consequences (DES-004/005, DEC-011/012)._
 
-_Requirements quality pass (Step 7.5, requirements-analyst, 2026-12-11): RVW-1101..1107 — 0 HIGH / 3 MEDIUM / 4 LOW. Resolved in-activity: **RVW-1101** (traceability — `TASK-008.traces.implements` wired to REQ-007; the DES-/TST- links fill at DESIGN/TESTS), **RVW-1102** (add-member form added as REQ-007 AC2), **RVW-1103** (REQ-103 added — browser compatibility). LOWs amended in REQ-007 (AC5 error scoping, AC6 output-encoding, empty-state ACs) and in this header block. None deferred._
+_Requirements quality pass (Step 7.5, requirements-analyst, sprint 4): RVW-1201..1210 — 0 HIGH / 5 MEDIUM / 5 LOW, **all resolved in-activity**: RVW-1201 (AC1 join order pinned + standard fixtures), RVW-1202 (AC4 split into an observable API-level criterion + OQ-007 raised), RVW-1203 (Traceability Matrix row + downstream `implements:`), RVW-1204 (`TASK-022.traces.implements: [REQ-008]`), RVW-1205 (elicitation_summary updated), RVW-1206 (header retitled), RVW-1207 (`derives_from` + PLN-004), RVW-1208 (a repayment/single-participant boundary AC), RVW-1209 (REQ-102 scope widened), RVW-1210 (`related_to (REQ-002, REQ-007)`). None deferred._
 
 - **OQ-006** — What look and feel should the first page have, and how should the three sections be laid out?
   - resolves_in: DESIGN
@@ -243,3 +263,10 @@ _Requirements quality pass (Step 7.5, requirements-analyst, 2026-12-11): RVW-110
   - answered_by: user
   - confidence: High
   - traces: [DES-006, DEC-019]
+
+- **OQ-007** — How are the per-expense shares exposed by the server?
+  - resolves_in: DESIGN
+  - impact: architectural
+  - status: pending
+  - raised_at: REQ-008
+  - question: "A new `shares: [{ member_id, share_cents }]` field on `GET /api/expenses`, a new route (`GET /api/expenses/:id/split`), or a `splitExpense()` exported from `balances.ts`?"
