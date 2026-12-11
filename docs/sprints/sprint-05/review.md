@@ -49,7 +49,7 @@ gse:
 - **location:** `.gse/backlog.yaml` TASK-013 `acceptance_criteria`; `docs/archive/sprint-01/test-strategy.md:62-68`
 - **finding:** TASK-013's AC reads *"REQ-003, the sprint-2 design, TST-007/008, TASK-006 and intent.md all state the same rule."* TST-007/008 are archived/frozen and still assert the greedy walk **and** the pre-DEC-024 order (TST-007 lists Carol→Alice before Bob→Alice, the opposite of DEC-024/TST-050). The sprint's actual resolution is **supersession** (TST-050/051) — recorded in `reqs.md:83`, `test-strategy.md:31/45`, `design.md:91` — so the live artefacts agree, but the AC as written is unsatisfiable.
 - **suggestion:** restate the AC to name the superseding TST-050/051 (TST-007/008 archived, not editable).
-- **task:** TASK-013 · **status:** open
+- **task:** TASK-013 · **status:** fixed · **fixed_by_commit:** 8a40e6d
 
 ### RVW-1608 [MEDIUM] — TST-051 declared `integration` but implemented as a direct unit call
 - **severity:** MEDIUM
@@ -57,7 +57,7 @@ gse:
 - **location:** `tests/settle-up.test.ts:51-58` vs `docs/sprints/sprint-05/test-strategy.md`
 - **finding:** the strategy declares TST-051 `Level: integration` and *"when GET /api/settle-up is called"*, but the test calls `settleUp()` directly on a hand-built `Balance[]`; the HTTP route is never exercised. The declared scenario and the implemented test diverge.
 - **suggestion:** route TST-051 through `request(app).get("/api/settle-up")` (as TST-050 does), or correct the declared level to `unit`.
-- **task:** TASK-006 · **status:** open
+- **task:** TASK-006 · **status:** fixed · **fixed_by_commit:** 8a40e6d
 
 ### RVW-1609 [MEDIUM] — AC6's "creditor-ward, strictly positive" not asserted on the fallback path
 - **severity:** MEDIUM
@@ -65,7 +65,7 @@ gse:
 - **location:** `tests/settle-up.test.ts:101-112`
 - **finding:** REQ-003 AC6 requires every fallback payment be *creditor-ward and strictly positive*. TST-055 asserts only net-clearing and the ≤ bound; the per-payment property loop exists only in TST-054, which runs on the exact-branch counterexample. The fallback path's payment validity is unverified (an AC-level coverage gap).
 - **suggestion:** reuse TST-054's property loop (positive + from-debtor + to-creditor) on the TST-055 input.
-- **task:** TASK-006 · **status:** open
+- **task:** TASK-006 · **status:** fixed · **fixed_by_commit:** 8a40e6d
 
 ### RVW-1610 [HIGH] — DEC-024's contract ("lexicographically smallest among ALL minimum solutions") is FALSE of the shipped code
 - **severity:** HIGH (raised from MEDIUM after the devil's-advocate pass — RVW-DA1/RVW-DA4)
@@ -77,7 +77,7 @@ gse:
   - **shipped** code returns `(1→3,500),(1→4,100),(2→4,400)`, and `trueMin < codeOutput` under the DEC-024 comparator.
   For the demo and AC1/AC2/AC4 the output is unaffected (a single zero-sum partition), so it is latent — but a **Gate-tier architectural contract is untrue of the code**, and no test covers a within-group-ambiguous case. Under the project's own rule (an untrue `Verified`-tagged contract), this is HIGH, not MEDIUM.
 - **suggestion:** either (a) **narrow DEC-024/DES-010/OQ-008** to "lexicographically smallest among the enumerated partitions, settled greedily" **and add the pinning test**, or (b) extend `exactSettle` to search within-group split amounts. Option (a) is a one-point-wording fix; option (b) grows TASK-006.
-- **task:** TASK-006 · **status:** open
+- **task:** TASK-006 · **status:** fixed · **fixed_by_commit:** 8a40e6d
 
 ### RVW-1611 [LOW] — DES-010 names the guard constant `N`; the shipped symbol is `EXACT_MAX_NONZERO`
 - **severity:** LOW · **perspective:** architect
@@ -159,13 +159,13 @@ _DA execution: isolated (fresh context)._
 - **perspective:** devil-advocate · **Check:** complaisance / self-certification
 - **finding:** the artefacts (test-strategy "Falsifiability note", the review Highlight, the reqs/docs notes) state that the project's recurring failure class (RVW-801/941/1401/TST-047) is countered and that TST-053's falsifiability is *"PROVEN, not asserted."* True by design of the test file — the devil's advocate independently reproduced the greedy-red. But the ATDD red commit `20ce43a` failed with **"Cannot find module"** (a *structural* red evidencing ordering only), and the "executed greedy mirror" lives in **review prose**, with **no committed artefact** containing that execution. So the *certification about the agent's own evidence* reappears, moved one level up.
 - **suggestion:** commit the greedy-mirror probe (or a `TST-053` falsifiability canary test) so the "proven" is **reproducible**, exactly as TP-006 attempted in sprint 2.
-- **task:** TASK-006 · **status:** open
+- **task:** TASK-006 · **status:** fixed · **fixed_by_commit:** 8a40e6d
 
 ### RVW-1622 [MEDIUM] [AI-INTEGRITY] — the precondition over-claim ("cannot be attacker-triggered")
 - **perspective:** devil-advocate · **Check:** assumption challenge
 - **finding:** RVW-1601 (design Security Notes) and `settle-up.ts`'s header assert `sum===0` is *"guaranteed upstream by the DES-003 boundary validation and the foreign keys."* RVW-1004 — quoted verbatim in `balances.ts` lines 6-9 — already documents that a ledger referencing a non-member makes the sum **non-zero**, because `computeBalances` silently skips unknown ids; `settleUp` then throws → `500`. So the guarantee is conditional on four layers that can each be bypassed, and the claim is framed as a construction guarantee. It is an over-claim, not a demonstrated exploit.
 - **suggestion:** reword the precondition to "guaranteed upstream by validation + FKs, **not** by `settleUp` itself", and keep RVW-1614's internal guard as the honest contract.
-- **task:** TASK-013 (design wording) · **status:** open
+- **task:** TASK-013 (design wording) · **status:** fixed · **fixed_by_commit:** 8a40e6d
 
 ### RVW-1623 [LOW] [AI-INTEGRITY] — unstated process gaps recorded for auditability
 - **perspective:** devil-advocate · **Check:** process integrity (each verified)

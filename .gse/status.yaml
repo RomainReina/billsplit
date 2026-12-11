@@ -2861,8 +2861,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 5
     summarized: false
 
-last_activity: "/gse:review"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T12:30:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:fix"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T12:45:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2903,7 +2903,7 @@ sessions_without_progress: 2           # /gse:go 2026-12-11: no TASK status chan
 task_status_snapshot: {TASK-006: planned, TASK-007: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: planned, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open, TASK-023: open}   # Refreshed at /gse:go 2026-12-11 (sprint 5, post-design).
 
 # Review findings counter (used by hooks)
-review_findings_open: 22               # /gse:review sprint 5: 1 HIGH (RVW-1610) + 5 MEDIUM (RVW-1607/1608/1609/1621/1622) open this sprint, plus 16 carried sprint-3 MEDIUMs (TASK-021). Decremented by /gse:fix. (LOW findings are tracked but not counted.)
+review_findings_open: 16               # /gse:review sprint 5: 1 HIGH (RVW-1610) + 5 MEDIUM (RVW-1607/1608/1609/1621/1622) open this sprint, plus 16 carried sprint-3 MEDIUMs (TASK-021). Decremented by /gse:fix. (LOW findings are tracked but not counted.)
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
