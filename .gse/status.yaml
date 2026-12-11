@@ -13,17 +13,17 @@ pause_checkpoint: ""                    # filename of the active checkpoint (cle
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 6.5                            # /gse:health recompute at the sprint-4 close (was 6.3 at the fix close, on a narrower review_findings reading).
+  score: 6.9                            # /gse:review recompute (sprint 5). UP from 6.5 — requirements_coverage rose (REQ-003 now has code) and complexity_budget is no longer 0 (mid-sprint, 2/3 remaining). review_findings floors at 0 (the carried sets + this sprint's findings).
   dimensions:
-    requirements_coverage: 7.3            # 8 of 11 active REQs have delivered code (REQ-003 settle-up, REQ-004/101 persistence do not)
-    test_pass_rate: 10                  # 68/68 (14 files)
-    design_debt: 8                       # the "three sections" drift resolved (DEC-022); the rest LOW
-    review_findings: 0                   # 10 - (16 carried sprint-3 MEDIUM x0.8 + 12 sprint-4 LOW x0.3) -> floored. The 16 are routed to TASK-021.
-    complexity_budget: 0                 # 0 at every close by construction (flagged metric-design issue)
-    traceability: 8                      # TASK-022 <-> REQ-008 wired; TASK-009/010/011/012/017..023 lack `implements`
-    git_hygiene: 10                      # 0 feature branches, 0 stale, 0 conflicts, main clean + v0.4.0
-    ai_integrity: 8.5                    # 0 CRITICAL; the 1 HIGH fixed; the P16 counters are dead (3 sprints) — carried
-  last_computed: "2026-12-11T10:35:00Z"
+    requirements_coverage: 8.2            # 9 of 11 active REQs have delivered code (REQ-003 settle-up NOW delivered; REQ-004 persistence + REQ-101 deploy do not)
+    test_pass_rate: 10                  # 77/77 (16 files)
+    design_debt: 7.5                     # design-wording findings: RVW-1611/1612/1613 (LOW) + RVW-1622 (MEDIUM)
+    review_findings: 0                   # 10 - open(HIGH x1.5 + MEDIUM x0.8 + LOW x0.3): this sprint 1 HIGH + 5 MEDIUM + 10 LOW, plus 16 carried sprint-3 MEDIUM (TASK-021) -> floored
+    complexity_budget: 6.7               # 2 of 3 remaining (TASK-006 consumed 1)
+    traceability: 8                      # TASK-006 <-> REQ-003/REQ-102 + TASK-013 <-> REQ-003 wired; pool tasks lack `implements`
+    git_hygiene: 9                       # one feature branch, 0 stale, 0 conflicts; review.md + state committed at close (no uncommitted)
+    ai_integrity: 6                      # the DA found 1 HIGH (RVW-1610, an untrue Gate-tier contract) + 2 MEDIUM [AI-INTEGRITY] (RVW-1621/1622); P16 counters still stale
+  last_computed: "2026-12-11T12:30:00Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -2777,8 +2777,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 5
     summarized: false
 
-last_activity: "/gse:produce"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T12:10:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:review"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T12:30:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2819,7 +2819,7 @@ sessions_without_progress: 2           # /gse:go 2026-12-11: no TASK status chan
 task_status_snapshot: {TASK-006: planned, TASK-007: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: planned, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open, TASK-023: open}   # Refreshed at /gse:go 2026-12-11 (sprint 5, post-design).
 
 # Review findings counter (used by hooks)
-review_findings_open: 0                # sprint-4 TASK-022: the HIGH (RVW-1501) + all 11 MEDIUM (RVW-1502..1512) fixed at /gse:fix. LOW (RVW-1513..1524) tracked but not counted. 16 sprint-3 MEDIUMs remain carried on TASK-021 (not this sprint's counter).
+review_findings_open: 22               # /gse:review sprint 5: 1 HIGH (RVW-1610) + 5 MEDIUM (RVW-1607/1608/1609/1621/1622) open this sprint, plus 16 carried sprint-3 MEDIUMs (TASK-021). Decremented by /gse:fix. (LOW findings are tracked but not counted.)
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
