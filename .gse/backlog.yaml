@@ -366,6 +366,57 @@ items:
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
+  - id: TASK-020
+    title: "Fix the dev-server CSP so `npm run dev` renders"
+    description: "COMPOUND Axe 1 debt / RVW-1419. The server sets `Content-Security-Policy: default-src 'self'` on every response, including the Vite-middleware dev HTML; Vite's inline React-refresh preamble is blocked, so `npm run dev` renders blank (the production build is fine). Make the CSP dev-aware (allow 'unsafe-inline' for script-src/style-src in non-production only) WITHOUT loosening the production CSP; update the README and the preview notes."
+    artefact_type: config
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-1419]
+    acceptance_criteria: "`npm run dev` renders the page under the dev CSP; the production CSP header is unchanged; the README documents a working dev command."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: RVW-1419
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+  - id: TASK-021
+    title: "Address the sprint-3 review MEDIUM set (design drift, tests, in-scope UX)"
+    description: "The 16 MEDIUM findings carried from the sprint-3 TASK-008 review. Sub-items: reconcile DES-006/DEC-019 to four sections (RVW-1405); add src/api.ts client tests — currently 0% covered behind the mock (RVW-1407); add REQ-007 AC5 expense-form error tests (RVW-1408); euro->cents parsing by integer string, with tests (RVW-1417); in-scope UX: loading-vs-empty status (RVW-1410), map raw API literals to user sentences (RVW-1411), client-side required/maxLength validation (RVW-1412), in-flight/success announcements (RVW-1413), a failed-refresh-after-write path (RVW-1414), error-to-field association + aria-invalid (RVW-1415); confirm the payer default (RVW-1420)."
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: 2
+    traces:
+      implements:
+      - REQ-007
+      derives_from: [RVW-1405, RVW-1407, RVW-1408, RVW-1410, RVW-1411, RVW-1412, RVW-1413, RVW-1414, RVW-1415, RVW-1417, RVW-1420]
+    acceptance_criteria: "Each listed MEDIUM finding is resolved or explicitly re-deferred with a recorded reason; the design artefact matches the built page; the new tests pass."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-1405..1421 (sprint-3 review)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title

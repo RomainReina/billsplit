@@ -1884,8 +1884,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 3
     summarized: false
 
-last_activity: "/gse:compound"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T09:30:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:integrate"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:35:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1940,6 +1940,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T09:30:00Z"
     sprint: 3
     notes: "Sprint 3 capitalization. Axe 1: patterns (one-page/stacked sections; api.ts boundary; re-read after mutation), best practices (policy tests enforcing design controls), debt (the dev-CSP defect; 16 MEDIUMs). Axe 2: 6 observations -> 5 themes (self-certified in-activity passes; dev-CSP vs Vite; branch deviation disables Scope Reconciliation; stale evidence figures; process weight); calibration review SKIPPED (<2 Outcome-Metrics archives at review time); route = LOCAL EXPORT ONLY -> methodology-feedback.md. Axe 3: no competency-map change (pedagogy disabled); 1 LEARN proposal offered. Step 4.5: sprint-04 seeded (reqs/design/test-strategy); alignment.md written; traceability clean; REQ id guard OK. Step 5: TASK-008 archived; sprint-01 -> docs/archive. NOTE: the coach-ledger condensation (Step 2.7) was not run — the sprint-3 raw workflow_observations remain un-summarized."
+  - activity: integrate
+    completed_at: "2026-12-11T09:35:00Z"
+    sprint: 3
+    notes: "Sprint 3 integration. Axe 1: TASK-020 (fix the dev-server CSP, RVW-1419, 1 pt, config) + TASK-021 (the sprint-3 MEDIUM set, 2 pts, code) added to the pool. Axe 2: no-op BY DESIGN — the compound route was local export only, so no draft file exists and nothing was submitted upstream. Axe 3: nothing persisted (the LEARN proposal is unanswered; no user-led evidence)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 3 promotion, 2026-12-11) per the rule; the MOOT sprint-2 value (3) is superseded.
