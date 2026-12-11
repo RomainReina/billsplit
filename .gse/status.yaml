@@ -7,8 +7,8 @@ current_sprint: 3                      # PLAN promoted sprint 3 at 2026-12-11T08
 current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — sprint 3 delivered (plan.yaml completed); LC02 -> LC03 at /gse:deliver
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: false                  # true between /gse:pause and /gse:resume
-pause_checkpoint: ""                    # filename of the active checkpoint (cleared by /gse:resume 2026-12-11)
+session_paused: true                   # true between /gse:pause and /gse:resume
+pause_checkpoint: "checkpoint-2026-12-11-0932.yaml"   # filename of the active checkpoint
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
