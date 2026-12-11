@@ -82,3 +82,18 @@ gse:
 **Coach invocation (`/gse:compound Axe 3 feed`):** `pedagogy` is **disabled** by user choice (`config.yaml coach.axes.pedagogy: false`) and the `profile_calibration` axis was resolved this sprint (`abstraction_capability` → concrete-first via `/gse:hug --update`). No proactive LEARN proposal is raised (pedagogy off).
 - **Skills demonstrated:** the user drove three example-first Gates (the greedy-vs-minimum choice, the lexicographic tie-break, the diff review) — a **concrete-first** working style now reflected in the profile.
 - **Competency map:** unchanged this sprint (no `/gse:learn` session). Next target (user's call): the sprint-6 candidates — the **on-page Settle-up section** (UI) and the **first deploy** (advisor #5).
+
+## Integration (Axe 1 / Axe 2 / Axe 3)
+
+_Run at `/gse:integrate` (sprint-5 close)._
+
+### Axe 1 — Project solutions routed
+- **Patterns** (falsifiability-at-design-time; one-money-rule; determinism-is-a-contract): recorded as project conventions. **No config key added** — the project has no linter/`review.custom_checks` surface that would *enforce* them, and adding an inert key would violate the lightness discipline; the enforcement lives in the practice (REQ-003 AC4, DES-010's determinism clause).
+- **Lessons learned** (the failure class is migrating; a contract must match the code): carried to Axe 2 theme 1, with the concrete improvement proposal.
+- **Technical debt → backlog pool:** **TASK-024** (on-page Settle-up section — the demo finale) and **TASK-025** (first deploy — advisor #5) added. The `git-model-mismatch` debt is a **methodology** item (Axe 2), routed to the local export, not a project task.
+
+### Axe 2 — Methodology solutions routed
+- **No GitHub ticket proposals to process — Axe 2 handoff file absent** (`export-only` chosen at COMPOUND). The three themes are preserved in `docs/sprints/sprint-05/methodology-feedback.md` for manual submission.
+
+### Axe 3 — Competency solutions routed
+- **No learning notes** written (`pedagogy` axis disabled by user choice); **competency map** unchanged (no `/gse:learn` session); `profile.yaml` already carries the corrected `abstraction_capability: concrete-first`. **No accepted LEARN proposals** to persist (none proposed).
