@@ -1,13 +1,13 @@
 version: 1
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 user:
   name: "Romain"
   git_email: "romain.reina98@gmail.com"
 dimensions:
   it_expertise: intermediate
   scientific_expertise: familiar
-  abstraction_capability: abstract-first
+  abstraction_capability: concrete-first   # updated 2026-12-11 via /gse:hug --update (coach profile_calibration advise): was abstract-first, but two sprints of concrete-first behaviour (worked example before the REQS Gate, "what does lexicographically mean here?", the diff before approving the DESIGN Gate).
   language:
     chat: en
     artifacts: en
