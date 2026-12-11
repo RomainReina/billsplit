@@ -5,7 +5,7 @@ version: 1
 id: "PLN-005"
 sprint: 5
 mode: full
-status: active
+status: completed
 goal: "Sprint 5 — settle-up: re-take the rule, then build GET /api/settle-up (the demo's last step)."
 
 tasks:
@@ -35,13 +35,13 @@ workflow:
     - {activity: produce, completed_at: "2026-12-11T12:10:00Z", notes: "TASK-006 delivered (atdd): 20ce43a the failing acceptance tests (TST-050..057), 645ca77 server/settle-up.ts + GET /api/settle-up; 77/77 tests pass (was 68). Scope Reconciliation aligned (4 files, all traced to REQ-003/REQ-102/DES-010). TASK-006 -> review; TASK-013 -> review (artefact-only production across REQS/DESIGN/TESTS, disposition revisited at REVIEW per the user's choice). Branch-only in the main checkout (DEC-020 practice); integration branch fast-forwarded to main first (the sprint-5 docs had been committed on main — recorded as DEC-025)."}
     - {activity: review, completed_at: "2026-12-11T12:30:00Z", notes: "6 perspectives (2a inline-degraded — its sub-agent was cancelled) + the devil's advocate: 0 CRITICAL / 1 HIGH (RVW-1610, DEC-024's 'all minimum solutions' contract is false of the code) / 5 MEDIUM / 10 LOW / 2 INFO. TASK-006 + TASK-013 -> fixing. Regression clean (77/77). TST-053's falsifiability independently PROVEN (greedy emits 4). FIX inserted into the workflow."}
     - {activity: fix, completed_at: "2026-12-11T12:45:00Z", notes: "Fixed the HIGH + all 5 MEDIUM (8a40e6d): RVW-1610 (DEC-024/DES-010/OQ-008 narrowed to the enumerated-partition contract + TST-053c pins it), RVW-1607 (TASK-013 AC -> TST-050/051), RVW-1608 (TST-051 level -> unit), RVW-1609 (AC6 property loop on the fallback), RVW-1621 (greedy canary test committed), RVW-1622 (precondition reworded). 79/79 tests pass (+2). TASK-006 + TASK-013 -> done. 10 LOW tracked."}
-  active: deliver
+  active: null
   pending: []
   skipped:
     - {activity: preview, reason: "API-only sprint (GET /api/settle-up); no UI element in scope — the settle-up display stays deferred until after TASK-006. Preview will not run."}
 
 coherence:
-  last_evaluated: "2026-12-11T12:30:00Z"
+  last_evaluated: "2026-12-11T12:55:00Z"
   scope_changes:
     - {trigger: review, description: "1 HIGH + 5 MEDIUM findings → fix inserted into workflow.pending (post-REVIEW mutation)", at: "2026-12-11T12:30:00Z"}
   alerts: []
@@ -53,4 +53,4 @@ risks:
   - "The estimate-class risk is now 3-for-3: every single-task sprint (S2 TASK-004, S3 TASK-008, S4 TASK-022) was re-sized upward mid-sprint."
 
 created: "2026-12-11T10:40:00Z"
-updated: "2026-12-11T10:40:00Z"
+updated: "2026-12-11T12:55:00Z"
