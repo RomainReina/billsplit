@@ -23,7 +23,7 @@ items:
       derives_from:
       - INT-001
     acceptance_criteria: Add 2 expenses, restart the server and open a second browser -> both expenses and the balances are still there (SQLite under DATA_DIR).
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -31,11 +31,17 @@ items:
     origin_ref: docs/plan.md#T7
     git:
       branch: gse/sprint-06/feat/persistence
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
-      last_commit: null
+      last_commit: 043e3b4
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      timestamp: "2026-12-11T14:30:00Z"
+      pass_rate: 100
+      code_coverage: 98.0
+      summary: "84/84 tests pass; the restart criterion (REQ-004 AC2) covered by TST-062 (file-backed SQLite)."
     github_issue: null
   - id: TASK-009
     title: README and demo script
@@ -319,7 +325,7 @@ items:
       implements: []
       derives_from: [RVW-1419]
     acceptance_criteria: "`npm run dev` renders the page under the dev CSP; the production CSP header is unchanged; the README documents a working dev command."
-    status: planned
+    status: review
     requires_review: false
     delivered_at: null
     completed_at: null
@@ -327,11 +333,17 @@ items:
     origin_ref: RVW-1419
     git:
       branch: gse/sprint-06/fix/dev-csp
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
-      last_commit: null
+      last_commit: 44a3aef
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      timestamp: "2026-12-11T14:30:00Z"
+      pass_rate: 100
+      code_coverage: 98.0
+      summary: "84/84 tests pass; the dev/production CSP split covered by TST-061 (policy)."
     github_issue: null
   - id: TASK-021
     title: "Address the sprint-3 review MEDIUM set (design drift, tests, in-scope UX)"
@@ -422,7 +434,7 @@ items:
       implements: [REQ-003, REQ-007]
       derives_from: [TASK-006, DES-010, DEC-024]
     acceptance_criteria: "The page shows a Settle-up section listing the payments from GET /api/settle-up (from -> to with the amount, one line per payment); an explicit empty state when nothing is owed; the section reflects the current balances after an expense is added."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -430,11 +442,17 @@ items:
     origin_ref: sprint-5 close (demo finale)
     git:
       branch: gse/sprint-06/feat/settle-up-screen
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
-      last_commit: null
+      last_commit: 41a1e7e
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      timestamp: "2026-12-11T14:30:00Z"
+      pass_rate: 100
+      code_coverage: 98.0
+      summary: "84/84 tests pass (18 files); the Settle-up section covered by TST-058/059/060 (jsdom)."
     github_issue: null
   - id: TASK-025
     title: "First deploy — put BillSplit on a public address (advisor #5)"
