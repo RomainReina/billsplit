@@ -7,8 +7,8 @@ current_sprint: 2                      # PLAN promoted sprint 2 at 2026-12-10T13
 current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — LC02 -> LC03 on /gse:deliver closure with plan.yaml.status: completed (both conditions met 2026-12-10T19:46:05Z; sprint 2 transitions to capitalization)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-10-2225.yaml"   # filename of the active checkpoint
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                    # filename of the active checkpoint (cleared by /gse:resume 2026-12-11)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -1545,9 +1545,172 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-10T22:25:55Z"
     sprint: 2
     summarized: false
+  # --- /gse:collect closure (sprint-3 opening sequence) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:collect"
+    decision: disabled
+    observation: "Axis disabled by user choice (config.yaml coach.axes.pedagogy: false, 2026-12-10); no preamble evaluated and no inferred-gap scan run at this close. /gse:learn remains available on explicit request."
+    evidence: "config.yaml coach.axes.pedagogy: false; learning_preambles: 2 entries (1 accepted-quick, 1 not-interested permanent suppress); detected_gaps: []"
+    severity: low
+    timestamp: "2026-12-11T08:11:22Z"
+    closed_at: "2026-12-11T08:11:22Z"
+    sprint: 3
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No new divergence — /gse:collect is a non-interactive inventory that produced no user Gate, so no declared-vs-observed signal could form; the sprint-2 low-ceremony signals were already resolved by /gse:hug --update during PRODUCE."
+    evidence: "profile_drift_signals: {} (empty); profile.yaml updated 2026-12-10; collect produced no Gate"
+    severity: low
+    timestamp: "2026-12-11T08:11:22Z"
+    closed_at: "2026-12-11T08:11:22Z"
+    sprint: 3
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No new signal at the opening — sprint 3 has no plan yet, so there is no estimate or budget to measure against; the sprint-2 throughput reading is preserved in the sprint_velocity condensed summary and deliberately not re-raised, and the sprint-3 sizing is a promotion-time reading belonging to /gse:plan --strategic. The stall trigger sessions_without_progress = 2 is formally met but MOOT (plan.yaml completed)."
+    evidence: "plan.yaml status completed, budget {4/4/0}, workflow.active null; no sprint-3 plan file; sessions_without_progress 2 (MOOT); budget_per_sprint 3"
+    severity: low
+    timestamp: "2026-12-11T08:11:22Z"
+    closed_at: "2026-12-11T08:11:22Z"
+    sprint: 3
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "Flow is canonical at the opening — collect is the first step of the sanctioned collect -> assess -> plan sequence, nothing skipped, and the Sprint-Freeze exemption covers this read-only activity. Noted, not re-advised: the sprint-3 scope exists only out-of-band (LATE-RECORDED scope_changes; risks[2] superseded while docs/plan.md stays stale) — a PLAN-time reconciliation carried from sprint 2."
+    evidence: "activity_history last entry /gse:integrate @21:25:07Z; plan.yaml status completed, workflow.skipped []; sprint-3 seeded folder (3 files); carry (c)"
+    severity: low
+    timestamp: "2026-12-11T08:11:22Z"
+    closed_at: "2026-12-11T08:11:22Z"
+    sprint: 3
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No new measurement — no review pass, test campaign or audit runs at collect, so the archive count stays n=2 against the 3-sprint trend threshold unmet, and the sprint-2 reading stands as recorded at DELIVER."
+    evidence: "review archives: sprint-01, sprint-02 only; test_pass_rate 10 (51/51); health.score 7.1 unchanged since 19:46:05Z"
+    severity: low
+    timestamp: "2026-12-11T08:11:22Z"
+    closed_at: "2026-12-11T08:11:22Z"
+    sprint: 3
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "Carried, not re-advised — the P16 counter-integrity failure escalated to HIGH at the DELIVER close is unchanged and still pending the user's decision; the counter has not moved, so a fresh reading here would add another stale data point rather than a new signal."
+    evidence: "counters_last_write 2026-12-10T14:15:36.336045Z (earlier than every close since); consecutive_acceptances 1 (inferred repair); prior HIGH entry closed_at 2026-12-10T19:46:05Z"
+    severity: high
+    timestamp: "2026-12-11T08:11:22Z"
+    closed_at: "2026-12-11T08:11:22Z"
+    sprint: 3
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No deviation at this close — the opening runs the canonical sequence and no activity was skipped. The recurring resolves_in/TESTS-target routing workaround and the resolved-by-recording sprint-3/4 re-sequencing are preserved in the process_deviation condensed summary and not re-raised."
+    evidence: "decisions.md methodology-deviation [DEC-007, DEC-013, DEC-017]; workflow.skipped []; no new DEC since DEC-017"
+    severity: low
+    timestamp: "2026-12-11T08:11:22Z"
+    closed_at: "2026-12-11T08:11:22Z"
+    sprint: 3
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:collect"
+    decision: skip
+    observation: "No cadence signal yet at this boundary — a fresh session (2026-12-11) has just begun and collect is its first close, so no elapsed-length or absence measurement exists. The sprint-2 ~9h50 session signal advised at /gse:pause is one day old and carried; sprint 3 is not yet opened."
+    evidence: "last close before this: /gse:integrate 2026-12-10T21:25:07Z; /gse:pause 22:25:55Z; sessions_without_progress 2 (MOOT)"
+    severity: low
+    timestamp: "2026-12-11T08:11:22Z"
+    closed_at: "2026-12-11T08:11:22Z"
+    sprint: 3
+    summarized: false
+  # --- /gse:assess closure (sprint-3 opening sequence) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:assess"
+    decision: disabled
+    observation: "Axis disabled by user choice (config.yaml coach.axes.pedagogy: false, 2026-12-10); no preamble evaluated and no inferred-gap scan run at this close. /gse:learn remains available on explicit request."
+    evidence: "config.yaml coach.axes.pedagogy: false; learning_preambles: 2 entries; detected_gaps: []"
+    severity: low
+    timestamp: "2026-12-11T08:13:03Z"
+    closed_at: "2026-12-11T08:13:03Z"
+    sprint: 3
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No new divergence — ASSESS is a gap analysis over goals, not an interaction that produced a user Gate, so no declared-vs-observed signal could form. The one deliberate user statement carried by this close ('I want to do the UI now') is a scope directive consistent with the declared collaborative/engaged profile, not drift."
+    evidence: "profile_drift_signals: {} (empty); ASSESS produced no Gate; profile.yaml updated 2026-12-10 (collaborative / intermediate / abstract-first)"
+    severity: low
+    timestamp: "2026-12-11T08:13:03Z"
+    closed_at: "2026-12-11T08:13:03Z"
+    sprint: 3
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No new sizing signal at the opening — ASSESS created 0 tasks, so the pool (6 must/should pts + 8 could pts) is unchanged since the integrate close; sprint 3 has no plan yet, so its estimate/budget reading belongs to the coming /gse:plan --strategic. The stall trigger sessions_without_progress = 2 is formally met but MOOT (plan.yaml completed)."
+    evidence: "0 tasks created by ASSESS; plan.yaml status completed, budget {4/4/0}; no sprint-3 plan file; sessions_without_progress 2 (MOOT); budget_per_sprint 3"
+    severity: low
+    timestamp: "2026-12-11T08:13:03Z"
+    closed_at: "2026-12-11T08:13:03Z"
+    sprint: 3
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:assess"
+    decision: advise
+    observation: "ASSESS has now supplied the concrete input the sprint-3 reconciliation needs: the gap map over 10 goals (5 covered / 2 partial / 1 at risk — G3 settle-up because REQ-003's capability says exact while its ACs still describe greedy; G9 UI and G10 README uncovered) plus the user's explicit UI priority. It confirms the out-of-band sprint-3 scope (TASK-008 UI + TASK-009 README) while three records still disagree: plan.yaml risks[2] marked SUPERSEDED, docs/plan.md still labelling sprint 3 'Settle-up' and sprint 4 'Product', and the user's decision recorded only LATE in sprint 2. The coming /gse:plan --strategic adopts the seeded sprint-3 folder, so unless it reconciles all three it will write a plan contradicting the decision and the freshly-confirmed priority."
+    evidence: "ASSESS: 10 goals / 0 new tasks; TASK-008/009 traces.implements [] and sprint: null; plan.yaml risks[2] SUPERSEDED + scope_changes 'LATE-RECORDED re-sequencing' (15:04:39Z); docs/plan.md L37-62 'Sprint 3 — Settle-up' / 'Sprint 4 — Product'; user: 'I want to do the UI now'"
+    recommended_action: "At the coming /gse:plan --strategic (situation T06), select TASK-008 + TASK-009 for sprint 3 per the user's stated priority, update docs/plan.md to the new order, and clear risks[2]."
+    severity: medium
+    timestamp: "2026-12-11T08:13:03Z"
+    closed_at: "2026-12-11T08:13:03Z"
+    sprint: 3
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No new measurement — ASSESS runs no review pass, test campaign or audit, so the archive count stays n=2 against the 3-sprint trend threshold unmet and the sprint-2 reading stands. The 'at risk' G3 flag is a requirement-integrity item owned by TASK-013, not a quality-trend data point."
+    evidence: "review archives: sprint-01, sprint-02 only; no new campaign file; test_pass_rate 10 (51/51); health.score 7.1 unchanged since 19:46:05Z"
+    severity: low
+    timestamp: "2026-12-11T08:13:03Z"
+    closed_at: "2026-12-11T08:13:03Z"
+    sprint: 3
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "Carried, not re-advised — the P16 counter-integrity failure escalated to HIGH at the DELIVER close is unchanged and still pending the user's decision; the counter has not moved, so a fresh reading here would add another stale data point. ASSESS ran no Gate, so there is no acceptance run to weigh."
+    evidence: "counters_last_write 2026-12-10T14:15:36.336045Z (earlier than every close since); consecutive_acceptances 1 (inferred repair); prior HIGH entry closed_at 2026-12-10T19:46:05Z; ASSESS produced no Gate"
+    severity: high
+    timestamp: "2026-12-11T08:13:03Z"
+    closed_at: "2026-12-11T08:13:03Z"
+    sprint: 3
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No new DEC-typed deviation — the opening runs the canonical collect -> assess sequence and no activity was skipped. The out-of-band sprint-3/4 re-sequencing is already resolved-by-recording (scope_changes LATE-RECORDED) and its remaining consequences are reported once on workflow_health, not duplicated here; the recurring resolves_in/TESTS-target workaround stays carried."
+    evidence: "decisions.md methodology-deviation [DEC-007, DEC-013, DEC-017]; workflow.skipped []; no new DEC since DEC-017; activity_history: collect -> assess (sprint 3)"
+    severity: low
+    timestamp: "2026-12-11T08:13:03Z"
+    closed_at: "2026-12-11T08:13:03Z"
+    sprint: 3
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:assess"
+    decision: skip
+    observation: "No cadence signal yet — a fresh session (2026-12-11) is two closes in (collect then assess), so no elapsed-length or absence measurement exists. The sprint-2 ~9h50 single-block session advised at /gse:pause is one day old and carried; sessions_without_progress 2 is formally at trigger but MOOT while plan.yaml is completed."
+    evidence: "last pre-session close /gse:integrate 2026-12-10T21:25:07Z; /gse:pause 22:25:55Z; sessions_without_progress 2 (MOOT); sprint 3 not yet opened"
+    severity: low
+    timestamp: "2026-12-11T08:13:03Z"
+    closed_at: "2026-12-11T08:13:03Z"
+    sprint: 3
+    summarized: false
 
-last_activity: "/gse:integrate"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T21:25:07Z"            # ISO 8601 timestamp
+last_activity: "/gse:assess"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:13:03Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1609,10 +1772,19 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T21:25:07Z"
     sprint: 2
     notes: "Sprint 2 integration. Axe 1: TASK-018 (server/errors.ts, RVW-765) + TASK-019 (coverage provider + campaign Environment block, RVW-785/790/809) added to the pool — the could tail went 4 -> 8 pts (flagged: optional debt now half the pool, accruing at ~50% of delivery rate). Axe 2: no-op BY DESIGN — the route chosen was local export only, so no draft exists and nothing was submitted upstream. Axe 3: nothing persisted (LEARN proposal unanswered). DECLINED review.custom_checks: nothing consumes that key, so writing it would be inert config — recorded by the coach as a methodology-doc defect and appended to methodology-feedback.md as theme 7. ORDERING DEVIATION: Axe 1/3 ran BEFORE the compound close (user choice), recorded at both closes. TASK-018 requires_review raised to true on the coach advice (a 1-pt flag default had pre-authorised an unreviewed change to the error contract)."
+  # --- Sprint-3 opening sequence (Full mode) — recorded under the Sprint-Freeze exemption; belongs to sprint 3, not the frozen sprint 2 ---
+  - activity: collect
+    completed_at: "2026-12-11T08:11:22Z"
+    sprint: 3
+    notes: "Sprint-3 opening inventory (no external sources). 68 files, ~35 tracked artefacts; sprint-3 seeded folder present (design/reqs/test-strategy, status: seeded). No gap the pool did not already cover."
+  - activity: assess
+    completed_at: "2026-12-11T08:13:03Z"
+    sprint: 3
+    notes: "Sprint-3 opening gap analysis over 10 goals: 5 covered (add-expense, balances, members, api-errors, balances-perf), 2 partial (persistence, deploy), 1 at risk (settle-up — REQ-003 contradictory + unbuilt), 2 uncovered (UI -> TASK-008, README -> TASK-009). 0 new tasks. User priority: the UI. Coach advise (workflow_health, medium): the coming PLAN --strategic must reconcile plan.yaml risks[2] / docs/plan.md / the user decision (sprint 3 = UI + README)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 1           # /gse:go 2026-12-10T~20:10Z: no TASK status changed vs task_status_snapshot (the snapshot was already refreshed to `delivered` by the COMPOUND run in the same session) -> incremented per the mechanical rule. MOOT: sprint 2 is delivered and plan.yaml.status is completed, so this stale-sprint indicator no longer applies; /gse:plan --strategic will reset it at the next promotion.
-task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open}   # TASK-004/005 corrected done -> delivered (DELIVER set delivered; the snapshot was stale). TASK-001..005 are now archived in .gse/backlog-archive.yaml (/gse:compound Step 5) and no longer in backlog.yaml.
+sessions_without_progress: 3           # /gse:go 2026-12-11: no tracked TASK status changed vs the snapshot (all pool tasks unchanged) -> incremented per the mechanical rule. MOOT: sprint 2 is delivered and plan.yaml.status is completed, so there is no active sprint to be stale; the stale-sprint Gate is suppressed and /gse:plan --strategic will reset this at the next promotion.
+task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open}   # Refreshed at /gse:resume 2026-12-11: TASK-018/019 added (pool tasks from /gse:integrate). TASK-001..005 are archived in .gse/backlog-archive.yaml (/gse:compound Step 5) and no longer in backlog.yaml; kept here as delivered for continuity.
 
 # Review findings counter (used by hooks)
 review_findings_open: 0                # ALL TASK-005 HIGH/MEDIUM resolved at the /gse:fix pass (RVW-941 fixed; RVW-961 dispositioned by decline under DEC-016) — 13 findings closed. The LOW set (RVW-902/904/905/921/944/945/946/963/964/966/983/984/985) stays open as known limits in the release notes and is not counted here. RVW-1005 flagged that this counter read 0 while a HIGH was open — the push hook reads it
