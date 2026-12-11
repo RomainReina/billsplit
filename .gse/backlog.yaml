@@ -17,14 +17,15 @@ items:
     priority: should
     complexity: 1
     traces:
-      implements: []
+      implements:
+      - REQ-009
       derives_from:
       - INT-001
     acceptance_criteria: The README shows the pitch, how to run the app, the live address and the known limits; a 5-7 min demo script lists the steps to show.
-    status: fixing
+    status: done
     requires_review: false
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-11T16:40:00Z"
     origin: plan
     origin_ref: docs/plan.md#T9
     git:
@@ -375,10 +376,10 @@ items:
       implements: [REQ-101]
       derives_from: [REQ-101]
     acceptance_criteria: "The app answers HTTP 200 at a public URL; GET /api/settle-up and the page work there; the deploy is recorded (server, app URL) so it can be re-run."
-    status: fixing
+    status: done
     requires_review: false
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-11T16:40:00Z"
     origin: advisor
     origin_ref: https://github.com/RomainReina/billsplit/issues/5
     git:

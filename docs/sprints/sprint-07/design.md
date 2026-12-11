@@ -48,7 +48,7 @@ _Carried over from sprint 2._
                                         +--> [Validation: typed + bounded]      (DES-003)
                                         +--> [Balances (balances.ts) / Settle-up (settle-up.ts)]    (DES-001, DES-010)
                                         v
-                                  [Persistence (server/db.ts)] --> [SQLite file: DATA_DIR/billsplit.db]
+                                  [Persistence (server/db.ts)] --> [SQLite: DATA_DIR/app.db (laptop) · /data/miniproject.db (container)]
                                   [Config/entry (server/index.ts)]: PORT, DATA_DIR, DB_FILE
 ```
 
@@ -133,10 +133,19 @@ _This sprint's DES- decisions._
 - **Context:** TASK-025 (the first deploy, advisor #5) and TASK-009 (the README's live address, REQ-009 AC3).
 - **Decision:** deploy via **`/gse:deploy` in training mode** (the course server). The **stack's `Dockerfile` is used as-is** — one **ARM64** container, one HTTP port (**3000**), `/` answers 200 within 2 minutes (REQ-101). The SQLite DB lives under **`/data`** (mounted by the course `tutor data` helper), so it **survives redeploys**; everything else in the container resets each deploy.
 - **Secrets:** the course `.env` (server address, key, `DEPLOY_USER`) sits at the project root, **git-ignored**; the deploy reads it **from disk** — it is never committed and never printed.
+- **Token blast radius (RVW-1804):** the deploy's `COOLIFY_API_TOKEN` is the **shared course token** — it grants write access to **every learner app** on the shared server, not just this one. It is a course-dedicated token (revoked at course end); recovery from a damaged/removed app is a re-run of `/gse:deploy`; the instructor clears learner apps with `/gse:deploy --training-reap --all`. The `.env` is git-ignored and excluded from the image (`.dockerignore`), so the token never leaves the machine.
 - **Constraints that shape the delivery:** the repo must be **public** (the server pulls from GitHub); the server **cannot pass environment variables** to the app (fine — BillSplit needs no secrets); **512 MB / half a CPU** per app.
 - **Reversibility:** Low cost — a redeploy or rollback is a command; nothing in the code changes.
 - **Review trigger:** if the server build fails twice, keep the demo on the laptop (the advisor's time-box).
 - **Status:** accepted
+
+## Security Notes
+
+_Security pass (sprint 7 — the deploy). Findings: **2 MEDIUM / 1 LOW**, addressed here; no HIGH._
+
+- **RVW-1804 (MEDIUM) — the shared token's blast radius.** Recorded in DES-012's "Token blast radius" bullet: the token is server-wide, course-dedicated, revoked at course end.
+- **RVW-1803 (MEDIUM) — two live apps.** Resolved by making **`miniproject-v05` canonical** (persistent `/data`); the README documents the deprecated `miniproject-learnerv05` (no `/data`), to be removed by the trainer. *(No per-app delete exists in `deploy.py`; the removal is a trainer/dashboard action.)*
+- **RVW-1813 (LOW) — CSP `base-uri`/`form-action`.** The production CSP is `default-src 'self'; object-src 'none'; frame-ancestors 'none'`. Adding `base-uri 'none'; form-action 'self'` is defense-in-depth; **deferred** (TST-021 already forbids raw-HTML injection, and the CSP has been unchanged since sprint 1 — a dedicated pass would re-verify TST-061's byte-pinning).
 
 ## Open Questions
 
