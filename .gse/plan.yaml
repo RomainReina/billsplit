@@ -5,7 +5,7 @@ version: 1
 id: "PLN-006"
 sprint: 6
 mode: full
-status: draft
+status: active
 goal: "Sprint 6 — make the app work end-to-end: the Settle-up screen on the page, the persistence guarantee, and the dev-server CSP fix that makes UI work visible."
 
 tasks:
@@ -33,8 +33,10 @@ workflow:
     - {activity: collect, completed_at: "2026-12-11T13:20:00Z", notes: "sprint-6 opening inventory — 126 files; sprints 04/05/06(seeded); pool 16 tasks; 0 pending OQ(resolves_in: PLAN); v0.5.0 on main"}
     - {activity: assess, completed_at: "2026-12-11T13:22:00Z", notes: "gap analysis: 8 covered / 2 partial (REQ-004 persistence code exists but unverified; REQ-007 settle-up display deferred) / 2 uncovered (deploy, README); the dev-CSP defect (RVW-1419). Sprint 6 = TASK-024 + TASK-007 + TASK-020 (3/3)"}
     - {activity: plan, completed_at: "2026-12-11T13:25:00Z", notes: "PLN-006; TASK-024 (1 pt, the settle-up button + list) + TASK-007 (1 pt, persistence) + TASK-020 (1 pt, dev CSP); budget 3/3; adopts the seeded sprint-06 folder. TASK-025 (deploy) + TASK-009 (README/demo script) deferred to sprint 7"}
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - {activity: reqs, completed_at: "2026-12-11T13:35:00Z", notes: "REQ-007 modified — AC8 added (the Settle-up button + list); the Deferred note lifted now TASK-006 exists. REQ-103 modified (four -> five sections). REQ-004 unchanged (TASK-007 verifies). TASK-020 traces to RVW-1419 (no REQ). Approved."}
+    - {activity: design, completed_at: "2026-12-11T13:45:00Z", notes: "DES-011 (the page's fifth section: a click-to-reveal Settle-up button via src/api.ts::settleUp(); states; text rendering; the click-time limitation) + DEC-026 (the page is five sections, amending DEC-022). Design security pass: no new threat surface (text rendering, no input)."}
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:

@@ -567,3 +567,24 @@
 - **Traces:** derives_from: [TASK-006] · impacts: [PLN-005, TASK-006] · supersedes: []
 - **Status:** accepted
 - **Decided by:** agent (recorded at PRODUCE; a guardrail gap, not a user choice)
+
+### DEC-026 — The page has FIVE sections now (adds Settle-up) — amends DEC-022
+
+- **Sprint:** 6
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-06/integration
+- **Decision:** the page gains a fifth section — **Settle-up** (below Balances) — a **button** that reveals one line per payment from `GET /api/settle-up`. This amends **DEC-022**, which fixed the page at four sections.
+- **Context:** REQ-007 AC8 (the user's request: *"can we create a button on the page to access to it?"*). The engine shipped in v0.5.0 (TASK-006); REQ-007's `Deferred` note wired the display to TASK-006's completion, so the deferral is now lifted. The page is one scrollable page with no router (DEC-022), so a section (not a route) is the consistent place.
+- **Options considered:** a fifth section with a click-to-reveal button (**chosen** — the user's choice) · an always-visible section like Balances · a separate route/page (rejected — no router by design).
+- **Chosen:** a fifth section, fetched on click via `src/api.ts::settleUp()` (DES-011).
+- **Excluded alternative:** an always-visible section — simpler to test and always fresh, but adds an API call on every load and the user explicitly asked for a button.
+- **Rationale:** matches the user's request and the single-page structure; the click-to-fetch trade-off (the list reflects the balances at click time) is documented in DES-011.
+- **Consequence horizon:** **now** — the page has five sections; REQ-103's "four sections" wording needs the same amendment; **3 months** — the settle-up screen reaches the demo; **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Low cost — a UI section; no API or schema change.
+- **Review trigger:** if the page gains a router, or the click-to-fetch staleness becomes a real annoyance.
+- **Traces:** derives_from: [REQ-007, DES-011] · impacts: [DEC-022, REQ-103, DES-011, TASK-024] · supersedes: [DEC-022 (in part)]
+- **Status:** accepted
+- **Decided by:** user (the button style was the user's explicit choice at the sprint-6 planning Gate)
