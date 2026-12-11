@@ -83,7 +83,7 @@ describe("App", () => {
     await section("Members").findByText("Alice");
     api.fetchMembers.mockResolvedValue(members("Alice", "Bob", "Carol"));
     fireEvent.change(screen.getByLabelText("Add member"), { target: { value: "Carol" } });
-    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add member" }));
     await waitFor(() => expect(api.addMember).toHaveBeenCalledWith("Carol"));
     expect(await section("Members").findByText("Carol")).toBeTruthy();
   });
@@ -129,13 +129,14 @@ describe("App", () => {
   });
 
   it("TST-037 shows the API's message on a refused submission and does not crash", async () => {
-    api.addMember.mockRejectedValue(new Error("name is required"));
+    api.addMember.mockRejectedValue(new Error("name must have 1 to 60 characters"));
     render(<App />);
     await section("Members").findByText("Alice");
-    fireEvent.change(screen.getByLabelText("Add member"), { target: { value: "" } });
-    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    fireEvent.change(screen.getByLabelText("Add member"), { target: { value: "Carol" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add member" }));
     const alert = await screen.findByRole("alert");
-    expect(alert.textContent).toContain("name is required");
+    // RVW-1408/1411: the REAL API literal is exercised, and shown to the user as a friendly sentence.
+    expect(alert.textContent).toContain("Enter a name of 1 to 60 characters.");
     expect(screen.getByRole("heading", { name: "Members" })).toBeTruthy();
   });
 
@@ -188,6 +189,29 @@ describe("App", () => {
     expect(await section("Members").findByText(name)).toBeTruthy();
     expect(container.querySelector("script")).toBeNull();
   });
+
+  it("TST-065 shows a loading status before the first read settles (RVW-1410)", async () => {
+    // hold the first read open so the loading state is observable
+    let resolveMembers!: (value: unknown) => void;
+    api.fetchMembers.mockReturnValue(new Promise((r) => (resolveMembers = r)));
+    render(<App />);
+    expect(screen.getByRole("status").textContent).toContain("Loading");
+    // and no misleading "No members yet" while loading
+    expect(screen.queryByText(/No members yet/)).toBeNull();
+    resolveMembers([{ id: 1, name: "Alice" }]);
+    expect(await section("Members").findByText("Alice")).toBeTruthy();
+  });
+
+  it("TST-066 validates the expense form before calling the server (RVW-1412)", async () => {
+    render(<App />);
+    await section("Members").findByText("Alice");
+    fireEvent.change(screen.getByLabelText("Description"), { target: { value: "Lunch" } });
+    fireEvent.change(screen.getByLabelText("Amount (euros)"), { target: { value: "10.00" } });
+    // no participant selected
+    fireEvent.click(screen.getByRole("button", { name: "Add expense" }));
+    expect(await screen.findByText(/Choose at least one participant/)).toBeTruthy();
+    expect(api.addExpense).not.toHaveBeenCalled();
+  });
 });
 
 // TASK-024 / REQ-007 AC8 (sprint 6) — the Settle-up section: a button that reveals the payments.
@@ -223,7 +247,7 @@ describe("Settle-up section (REQ-007 AC8)", () => {
     const settle = section("Settle-up");
     fireEvent.click(await settle.findByRole("button", { name: /Show settle-up/i }));
     const alert = await settle.findByRole("alert");
-    expect(alert.textContent).toContain("internal error");
+    expect(alert.textContent).toContain("Something went wrong on the server");
     expect(screen.getByRole("heading", { name: "Members" })).toBeTruthy();
   });
 });
