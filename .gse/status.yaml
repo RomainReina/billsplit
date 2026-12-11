@@ -2189,6 +2189,15 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T09:50:00Z"
     sprint: 4
     notes: "PLN-004 promoted sprint 4 (current_sprint 3 -> 4). Scope = TASK-022 (the per-expense split) only, 1 pt (user-shaped); REQ-008 at REQS; the share API at DESIGN; docs/plan.md resequenced (S4=split, S5=settle-up, S6=persistence/README/debt). NEXT: /gse:reqs (REQ-008)."
+  - activity: reqs
+    completed_at: "2026-12-11T09:55:00Z"
+    sprint: 4
+    notes: "REQ-008 added (feature expense-split, Must, 5 ACs); requirements-analyst RVW-1201..1210 (0 HIGH / 5 MEDIUM / 5 LOW) all resolved in-activity; OQ-007 raised -> DESIGN; TASK-022.traces.implements -> [REQ-008]."
+  - activity: design
+    completed_at: "2026-12-11T10:00:00Z"
+    sprint: 4
+    notes: "OQ-007 resolved; DES-009 + DEC-021 — GET /api/expenses gains an additive shares[] field via a splitExpense() helper (the same largest-remainder rule as computeBalances — one source of truth). TASK-022 re-sized 1 -> 2 pts (the coach's estimate-class caveat confirmed at DESIGN). design approved."
+
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 4 promotion, 2026-12-11) per the rule.
 task_status_snapshot: {TASK-001: delivered, TASK-002: delivered, TASK-003: delivered, TASK-004: delivered, TASK-005: delivered, TASK-006: open, TASK-007: open, TASK-008: delivered, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: open, TASK-021: open, TASK-022: planned}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 4): TASK-022 -> planned. TASK-001..005 + TASK-008 archived in backlog-archive.yaml.
