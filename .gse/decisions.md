@@ -588,3 +588,23 @@
 - **Traces:** derives_from: [REQ-007, DES-011] · impacts: [DEC-022, REQ-103, DES-011, TASK-024] · supersedes: [DEC-022 (in part)]
 - **Status:** accepted
 - **Decided by:** user (the button style was the user's explicit choice at the sprint-6 planning Gate)
+
+### DEC-027 — Sprint 6 REVIEW deferred to the next sprint (user's decision)
+
+- **Sprint:** 6
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** session end (before /gse:review)
+- **Branch:** gse/sprint-06/integration
+- **Decision:** Sprint 6 is **produced but not reviewed** — the user chose *"do not review, we will do it next sprint"*. REVIEW (and the FIX it may trigger) is deferred to the next sprint; DELIVER waits on it.
+- **Context:** sprint 6 delivered TASK-024 (the Settle-up section), TASK-007 (persistence verified) and TASK-020 (the dev-CSP fix); 84/84 tests pass on the integration branch; budget 3/3. The normal lifecycle runs REVIEW before DELIVER. The user ended the session at the produce/review boundary.
+- **Options considered:** run REVIEW now · **defer REVIEW to the next sprint (chosen by the user)** · deliver without review (rejected — the Hard guardrail blocks delivery of TASKs not at `reviewed`/`done`).
+- **Chosen:** defer.
+- **Excluded alternative:** delivering without review — DELIVER's Step 1 would Gate on the three tasks still at `status: review`; a review is the sanctioned path.
+- **Consequence horizon:** **now** — the three tasks stay at `review`; the sprint is not delivered; the work is safe on `gse/sprint-06/integration`; **3 months** — a review run a sprint later sees a **stale diff base** if `main` advances first (the diff is `integration...feature`, still valid while the branches exist); **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Low cost — REVIEW can run at any time while the feature branches exist; DELIVER follows.
+- **Review trigger:** at the next sprint's start (or `/gse:resume`), run `/gse:review` on the sprint-6 diff **before** merging `gse/sprint-06/integration` to `main`.
+- **Traces:** derives_from: [TASK-024, TASK-007, TASK-020] · impacts: [PLN-006] · supersedes: []
+- **Status:** accepted
+- **Decided by:** user

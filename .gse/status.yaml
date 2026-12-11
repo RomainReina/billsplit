@@ -2307,8 +2307,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     count_raw_entries: 10
     key_observations: [activity_history; budget_per_sprint 3]
     summary_text: "No cadence drift — sprint 5 ran collect 10:34 -> deliver 12:55 (~2h21) at ~47 min/pt, within the ~1 pt ~= 1h anchor, 3-pt policy. Sprints 3/4/5 ran back-to-back (08:11 -> 12:55, ~4h45) with NO /gse:pause at any boundary; per-sprint totals (3,4,2,2,3) below the spec §8 feature guidance (12) — noted, not escalated."
-last_activity: "/gse:produce"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T14:20:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:pause"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T14:25:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2321,7 +2321,8 @@ activity_history:                      # list of { activity, completed_at, sprin
   - {activity: reqs, completed_at: "2026-12-11T13:35:00Z", sprint: 6, notes: "REQ-007 +AC8 (the Settle-up button + list); REQ-103 four -> five; REQ-004 unchanged. Approved."}
   - {activity: design, completed_at: "2026-12-11T13:45:00Z", sprint: 6, notes: "DES-011 + DEC-026 (five sections); no new threat surface."}
   - {activity: preview, completed_at: "2026-12-11T13:55:00Z", sprint: 6, notes: "Wireframe preview of the Settle-up section; approved."}
-  - {activity: tests, completed_at: "2026-12-11T14:05:00Z", sprint: 6, notes: "5 TSTs (058..062): AC8 jsdom x3, dev-CSP policy, restart persistence. NEXT: /gse:produce (TASK-024, TASK-007, TASK-020)."}
+  - {activity: tests, completed_at: "2026-12-11T14:05:00Z", sprint: 6, notes: "5 TSTs (058..062). NEXT: /gse:produce."}
+  - {activity: produce, completed_at: "2026-12-11T14:25:00Z", sprint: 6, notes: "TASK-024 (the Settle-up section, atdd) + TASK-020 (dev-aware CSP, atdd) + TASK-007 (persistence verified, test-after) -> all review; 84/84 tests; budget 3/3. REVIEW DEFERRED to the next sprint (DEC-027). NEXT: /gse:review then /gse:deliver."}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 6 promotion, 2026-12-11).
