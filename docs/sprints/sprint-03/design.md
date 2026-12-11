@@ -4,14 +4,14 @@ gse:
   sprint: 3
   branch: gse/sprint-03/integration
   traces:
-    derives_from: [TASK-004, TASK-005]
-    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-101, REQ-102]
+    derives_from: [TASK-004, TASK-005, TASK-008]
+    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-101, REQ-102, REQ-103]
     tested_by: []
-    decided_by: [DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-011, DEC-012]
-  status: seeded
+    decided_by: [DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-011, DEC-012, DEC-019]
+  status: approved
   carried_from: 2
   created: "2026-12-10T20:02:46Z"
-  updated: "2026-12-10T20:02:46Z"
+  updated: "2026-12-11"
 ---
 
 # Design — Sprint 3
@@ -121,8 +121,46 @@ _Carried over from sprint 2._
 | Money | integer cents (DEC-001) | exact sums, balances sum to 0 | floats |
 | Tests | Vitest (API with supertest, pages with jsdom) | course stack; runs in the Docker build | Jest, pytest |
 
+## Design Decisions
+
+_Sprint-3 decisions (the front end). Earlier sprints' DES- stay in their own folders._
+
+### DES-006 — The first page is one scrollable page with three stacked sections
+
+- **Responsibility:** present the flat's data and let a flatmate add a member and an expense.
+- **Structure:** a single route (`/`, `src/App.tsx`) rendering three sections in order — **Members** (list + add-member form), **Add expense** (form), **Balances** (list). No router, no separate views.
+- **Why:** the three screens named in advisor ticket #4 map onto one page; the demo reads top-to-bottom and the balances update in place. Resolves OQ-006.
+- **Dependencies:** the Members / Expenses / Balances APIs (read-only contracts above).
+- **Security controls (RVW-1201/1202/1203):**
+  - every ledger field (member names, expense descriptions, balance names) **and** every API `{error}` message is rendered as a **React text node**; `dangerouslySetInnerHTML` / `innerHTML` is forbidden for any API- or user-originated value (REQ-007 AC6). A regression TST (render a `<script>`-bearing name) is added at `/gse:tests`.
+  - styles come from the **served CSS file** only — no inline `style={{…}}` attributes or inline event handlers — so the page renders under the server CSP (`default-src 'self'`); the CSP must **not** be loosened for the UI.
+  - a one-line **demo-data warning** sits next to the member-name and description inputs (DEC-004: fictitious demo data only — the store is public).
+- **Requirements:** REQ-007, REQ-005, REQ-001, REQ-002.
+- **Decision:** DEC-019.
+
+### DES-007 — The page reaches the server only through `src/api.ts`
+
+- **Contract:** `src/api.ts` gains typed functions — `fetchMembers`, `addMember`, `fetchExpenses`, `addExpense`, `fetchBalances` — each returning the API's shape; components never call `fetch` directly.
+- **Why:** keeps the SPA bound to one boundary (the carried architecture rule) and makes the page testable with `src/api.ts` mocked, as `tests/App.test.tsx` already does.
+- **Requirements:** REQ-007.
+- **Errors:** each function surfaces the API's `{error}` message (REQ-007 AC5); transport-level failures stay the function's concern, not the components'.
+
+### DES-008 — After a mutation the page re-reads from the server (no local ledger)
+
+- **Behaviour:** adding a member or an expense re-fetches the affected data (`members` and/or `balances`) from the API; the page keeps no long-lived duplicate of the ledger in component state beyond the last fetch.
+- **Why:** one authoritative shared list (REQ-004, `## Shared State`); with a single user the re-fetch is cheap and makes the balances sum (0.00) always reflect the server.
+- **Requirements:** REQ-007, REQ-004, REQ-002.
+
+## Security Notes
+
+_Design-layer security pass (Step 5.5, security-auditor, 2026-12-11): RVW-1201..1203 — 0 HIGH / 1 MEDIUM / 2 LOW. The trust boundary is unchanged; DEC-019 adds no new dependency, secret, or client-side persistence._
+
+- **RVW-1201 (MEDIUM, resolved):** the sprint-2 output-encoding control (ledger fields rendered as text nodes; `dangerouslySetInnerHTML` forbidden) was not carried, yet sprint 3 introduces the first DOM sink. **Amended into DES-006** (security controls) + a REQ-007 AC6 regression TST at `/gse:tests`.
+- **RVW-1202 (LOW, resolved):** DEC-004's demo-data obligation (fictitious data only, and a one-line warning beside the inputs) restated in DES-006.
+- **RVW-1203 (LOW, resolved):** DES-006 keeps styles in the served CSS file so the page renders under the existing server CSP; the CSP must not be loosened for the UI.
+
 ## Open Questions
 
 _Only `status: pending` design questions are carried to the next sprint._
 
-_None pending._
+OQ-006 (page look/layout) was raised at REQS (REQ-007) and is **resolved here at DESIGN** — see DES-006 / DEC-019. No design question remains pending.
