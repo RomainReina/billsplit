@@ -23,15 +23,15 @@ items:
       derives_from:
       - INT-001
     acceptance_criteria: Add 2 expenses, restart the server and open a second browser -> both expenses and the balances are still there (SQLite under DATA_DIR).
-    status: review
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-11T14:40:00Z"
     completed_at: null
     origin: plan
     origin_ref: docs/plan.md#T7
     git:
       branch: gse/sprint-06/feat/persistence
-      branch_status: active
+      branch_status: deleted
       worktree: null
       worktree_status: null
       last_commit: 043e3b4
@@ -325,15 +325,15 @@ items:
       implements: []
       derives_from: [RVW-1419]
     acceptance_criteria: "`npm run dev` renders the page under the dev CSP; the production CSP header is unchanged; the README documents a working dev command."
-    status: review
+    status: delivered
     requires_review: false
-    delivered_at: null
+    delivered_at: "2026-12-11T14:40:00Z"
     completed_at: null
     origin: review
     origin_ref: RVW-1419
     git:
       branch: gse/sprint-06/fix/dev-csp
-      branch_status: active
+      branch_status: deleted
       worktree: null
       worktree_status: null
       last_commit: 44a3aef
@@ -434,15 +434,15 @@ items:
       implements: [REQ-003, REQ-007]
       derives_from: [TASK-006, DES-010, DEC-024]
     acceptance_criteria: "The page shows a Settle-up section listing the payments from GET /api/settle-up (from -> to with the amount, one line per payment); an explicit empty state when nothing is owed; the section reflects the current balances after an expense is added."
-    status: review
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-11T14:40:00Z"
     completed_at: null
     origin: compound
     origin_ref: sprint-5 close (demo finale)
     git:
       branch: gse/sprint-06/feat/settle-up-screen
-      branch_status: active
+      branch_status: deleted
       worktree: null
       worktree_status: null
       last_commit: 41a1e7e

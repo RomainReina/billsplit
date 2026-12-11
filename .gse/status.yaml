@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # stamped by /gse:hug from VERSION registry at project init
 current_sprint: 6                      # PLAN promoted sprint 6 at 2026-12-11T13:25:00Z (PLN-006)
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — promotion resets to LC01 (sprint 6: collect/assess/plan done; reqs next)
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — sprint 6 delivered (unreviewed) + not compounded
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                    # filename of the active checkpoint (cle
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 6.4                            # /gse:deliver final snapshot (sprint 5). Down slightly from 6.9 — complexity_budget is 0 again at a completed sprint (the flagged metric-design issue) even though the sprint delivered 3/3.
+  score: 6.6                            # /gse:deliver final snapshot (sprint 6). requirements_coverage rose (REQ-004 persistence now verified/delivered); ai_integrity lower — the sprint was DELIVERED UNREVIEWED (DEC-028).
   dimensions:
-    requirements_coverage: 8.2            # 9 of 11 active REQs have delivered code (REQ-003 settle-up NOW delivered; REQ-004 persistence + REQ-101 deploy do not)
-    test_pass_rate: 10                  # 79/79 (17 files)
-    design_debt: 7.5                     # design-wording findings: RVW-1611/1612/1613 (LOW open) + RVW-1622 (MEDIUM, fixed)
-    review_findings: 0                   # 10 - open(HIGH x1.5 + MEDIUM x0.8 + LOW x0.3): 10 LOW this sprint + 16 carried sprint-3 MEDIUM -> floored
+    requirements_coverage: 9.1            # 10 of 11 active REQs have delivered code/verification (REQ-004 persistence NOW verified; REQ-101 deploy does not)
+    test_pass_rate: 10                  # 84/84 (18 files)
+    design_debt: 8.5                     # DES-011 clean; no review ran to add design findings
+    review_findings: 0                   # 10 - open(HIGH x1.5 + MEDIUM x0.8 + LOW x0.3): 16 carried sprint-3 MEDIUM (TASK-021) -> floored
     complexity_budget: 0                 # 3/3 consumed — 0 at every close by construction (flagged metric-design issue)
-    traceability: 8.5                    # TASK-006 <-> REQ-003/REQ-102 + TASK-013 <-> REQ-003 delivered; pool tasks lack `implements`
-    git_hygiene: 10                      # main clean + tagged v0.5.0; feature + integration branches deleted; 0 conflicts
-    ai_integrity: 7                      # the HIGH (RVW-1610) fixed; the failure class migrated (1 HIGH + 2 MEDIUM [AI-INTEGRITY] this sprint); P16 counters still stale (4 sprints)
-  last_computed: "2026-12-11T12:55:00Z"
+    traceability: 9                      # TASK-024/007/020 <-> REQ-007/REQ-004/REQ-103 delivered; pool tasks lack `implements`
+    git_hygiene: 10                      # main clean + tagged v0.6.0; feature + integration branches deleted
+    ai_integrity: 6                      # DELIVERED UNREVIEWED (DEC-028) — the sprint's claims are agent-certified only; the P16 counters still unwritten
+  last_computed: "2026-12-11T14:40:00Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -2307,8 +2307,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     count_raw_entries: 10
     key_observations: [activity_history; budget_per_sprint 3]
     summary_text: "No cadence drift — sprint 5 ran collect 10:34 -> deliver 12:55 (~2h21) at ~47 min/pt, within the ~1 pt ~= 1h anchor, 3-pt policy. Sprints 3/4/5 ran back-to-back (08:11 -> 12:55, ~4h45) with NO /gse:pause at any boundary; per-sprint totals (3,4,2,2,3) below the spec §8 feature guidance (12) — noted, not escalated."
-last_activity: "/gse:pause"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T14:25:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:deliver"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T14:40:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2322,7 +2322,8 @@ activity_history:                      # list of { activity, completed_at, sprin
   - {activity: design, completed_at: "2026-12-11T13:45:00Z", sprint: 6, notes: "DES-011 + DEC-026 (five sections); no new threat surface."}
   - {activity: preview, completed_at: "2026-12-11T13:55:00Z", sprint: 6, notes: "Wireframe preview of the Settle-up section; approved."}
   - {activity: tests, completed_at: "2026-12-11T14:05:00Z", sprint: 6, notes: "5 TSTs (058..062). NEXT: /gse:produce."}
-  - {activity: produce, completed_at: "2026-12-11T14:25:00Z", sprint: 6, notes: "TASK-024 (the Settle-up section, atdd) + TASK-020 (dev-aware CSP, atdd) + TASK-007 (persistence verified, test-after) -> all review; 84/84 tests; budget 3/3. REVIEW DEFERRED to the next sprint (DEC-027). NEXT: /gse:review then /gse:deliver."}
+  - {activity: produce, completed_at: "2026-12-11T14:25:00Z", sprint: 6, notes: "TASK-024 (the Settle-up section, atdd) + TASK-020 (dev-aware CSP, atdd) + TASK-007 (persistence verified, test-after) -> all review; 84/84 tests; budget 3/3. REVIEW DEFERRED (DEC-027)."}
+  - {activity: deliver, completed_at: "2026-12-11T14:40:00Z", sprint: 6, notes: "Delivered UNREVIEWED as v0.6.0 (35abdbe) via the Override (DEC-028); TASK-024/007/020 -> delivered; branches cleaned. NEXT: /gse:compound (or review first)."}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 6 promotion, 2026-12-11).

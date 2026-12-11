@@ -5,7 +5,7 @@ version: 1
 id: "PLN-006"
 sprint: 6
 mode: full
-status: active
+status: completed
 goal: "Sprint 6 — make the app work end-to-end: the Settle-up screen on the page, the persistence guarantee, and the dev-server CSP fix that makes UI work visible."
 
 tasks:
@@ -37,9 +37,11 @@ workflow:
     - {activity: design, completed_at: "2026-12-11T13:45:00Z", notes: "DES-011 (the page's fifth section: a click-to-reveal Settle-up button via src/api.ts::settleUp(); states; text rendering; the click-time limitation) + DEC-026 (the page is five sections, amending DEC-022). Design security pass: no new threat surface (text rendering, no input)."}
     - {activity: preview, completed_at: "2026-12-11T13:55:00Z", notes: "Wireframe preview of the Settle-up section (increment on the existing page): placement below Balances, the button -> Refresh, the explicit empty state, server order + no client arithmetic, the disabled-with-no-members state; 5 edge cases for TESTS. Approved."}
     - {activity: tests, completed_at: "2026-12-11T14:05:00Z", notes: "5 new TSTs (TST-058..062): TST-058/059/060 (AC8 jsdom — list, empty, error), TST-061 (dev-CSP policy — dev allows the preamble, production unchanged), TST-062 (restart persistence). TASK-007 re-uses TST-016/017/024. Review passes not auto-triggered."}
-  active: produce
-  pending: [review, deliver]
-  skipped: []
+    - {activity: deliver, completed_at: "2026-12-11T14:40:00Z", notes: "Sprint 6 delivered UNREVIEWED as v0.6.0 (main 35abdbe) via the review-before-delivery Override (DEC-028). 3 tasks -> delivered; branches cleaned (backup tags); release.md carries the unreviewed caveat."}
+  active: null
+  pending: []
+  skipped:
+    - {activity: review, reason: "DEFERRED to the next sprint (DEC-027) — the user chose not to review; the sprint was then delivered via the review-before-delivery Override (DEC-028). FINDINGS DENSITY NOT MEASURED this sprint."}
 
 coherence:
   last_evaluated: "2026-12-11T13:25:00Z"
@@ -54,4 +56,4 @@ risks:
   - "The estimate-class risk is PARKED: sprint 5 was the first single-task sprint with no mid-sprint re-size; watch TASK-007's 'maybe-already-done' drift."
 
 created: "2026-12-11T13:25:00Z"
-updated: "2026-12-11T13:25:00Z"
+updated: "2026-12-11T14:40:00Z"
