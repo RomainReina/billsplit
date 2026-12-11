@@ -89,3 +89,13 @@ export async function fetchBalances(): Promise<Balance[]> {
   if (!res.ok) throw new Error(await errorMessage(res, `GET /api/balances: ${res.status}`));
   return res.json();
 }
+
+// TASK-024 / REQ-007 AC8 (DES-011): the settle-up payments — one money rule with the balances, so the
+// page renders exactly what the server computed (no client arithmetic). DEC-024 fixes the order.
+export type Payment = { from_member_id: number; to_member_id: number; amount_cents: number };
+
+export async function settleUp(): Promise<Payment[]> {
+  const res = await fetch("/api/settle-up");
+  if (!res.ok) throw new Error(await errorMessage(res, `GET /api/settle-up: ${res.status}`));
+  return res.json();
+}

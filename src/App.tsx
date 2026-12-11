@@ -1,7 +1,7 @@
-// The BillSplit page (TASK-008; extended by TASK-022). One scrollable page with FOUR
-// stacked sections — Members, Add expense, Expenses, Balances (DES-006 / DEC-019;
-// RVW-1510 reconciled to four). The page reaches the server only through src/api.ts
-// (DES-007) and re-reads after each mutation (DES-008). Every displayed value is a
+// The BillSplit page (TASK-008; extended by TASK-022 and TASK-024). One scrollable page with FIVE
+// stacked sections — Members, Add expense, Expenses, Balances, Settle-up (DES-006 / DEC-019;
+// RVW-1510 reconciled to four; DEC-026 added Settle-up). The page reaches the server only through
+// src/api.ts (DES-007) and re-reads after each mutation (DES-008). Every displayed value is a
 // React text node; raw-HTML injection props are forbidden (DES-006 / REQ-007 AC6;
 // enforced by tests/policy.test.ts TST-021).
 import { useCallback, useEffect, useState, type FormEvent } from "react";
@@ -11,9 +11,11 @@ import {
   fetchBalances,
   fetchExpenses,
   fetchMembers,
+  settleUp,
   type Balance,
   type Expense,
   type Member,
+  type Payment,
 } from "./api";
 
 function formatCents(cents: number): string {
@@ -42,6 +44,12 @@ export default function App() {
   const [participantIds, setParticipantIds] = useState<number[]>([]);
   const [expenseError, setExpenseError] = useState("");
   const [expenseBusy, setExpenseBusy] = useState(false);
+
+  // TASK-024 / REQ-007 AC8 (DES-011): the settle-up list is fetched ON CLICK — `null` = not yet shown,
+  // `[]` = shown and nothing owed. The page renders the server's amounts/order (no client arithmetic).
+  const [payments, setPayments] = useState<Payment[] | null>(null);
+  const [settleError, setSettleError] = useState("");
+  const [settleBusy, setSettleBusy] = useState(false);
 
   // DES-008: re-read the authoritative server state after every mutation.
   const reload = useCallback(async () => {
@@ -120,6 +128,21 @@ export default function App() {
     setParticipantIds((current) =>
       current.includes(id) ? current.filter((x) => x !== id) : [...current, id],
     );
+  }
+
+  // REQ-007 AC8: fetch the settle-up answer on click. On error, show the API's message and leave the
+  // list un-shown (the button returns to "Show settle-up") — the page never crashes (REQ-006 pattern).
+  async function onSettleUp() {
+    setSettleError("");
+    setSettleBusy(true);
+    try {
+      setPayments(await settleUp());
+    } catch (error) {
+      setSettleError((error as Error).message);
+      setPayments(null);
+    } finally {
+      setSettleBusy(false);
+    }
   }
 
   return (
@@ -260,6 +283,31 @@ export default function App() {
         ) : (
           <p className="empty">No expenses yet — every balance is 0.00.</p>
         )}
+      </section>
+
+      {/* TASK-024 / REQ-007 AC8 (DES-011 / DEC-026): the fifth section. The list is fetched on click
+          and rendered one line per payment, in the server's order (DEC-024) with the server's amounts. */}
+      <section aria-labelledby="settleup-heading">
+        <h2 id="settleup-heading">Settle-up</h2>
+        <p className="hint">Who pays whom to clear every balance.</p>
+        {!hasMembers && <p className="empty">Add a member first — settle-up needs balances.</p>}
+        <button type="button" onClick={onSettleUp} disabled={!hasMembers || settleBusy}>
+          {payments ? "Refresh settle-up" : "Show settle-up"}
+        </button>
+        {settleError && <p role="alert">{settleError}</p>}
+        {payments &&
+          (payments.length > 0 ? (
+            <ul className="settle-up" role="list" aria-label="settle-up payments">
+              {payments.map((payment) => (
+                <li key={`${payment.from_member_id}-${payment.to_member_id}`}>
+                  {nameOfMember(payment.from_member_id)} → {nameOfMember(payment.to_member_id)}{" "}
+                  <span className="amount">{formatCents(payment.amount_cents)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="empty">Nothing to settle up.</p>
+          ))}
       </section>
     </main>
   );
