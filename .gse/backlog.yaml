@@ -36,6 +36,12 @@ items:
       worktree_status: null
       last_commit: 043e3b4
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      timestamp: "2026-12-11T14:30:00Z"
+      pass_rate: 100
+      code_coverage: 98.0
+      summary: "84/84 tests pass; the restart criterion (REQ-004 AC2) covered by TST-062 (file-backed SQLite)."
     github_issue: null
   - id: TASK-009
     title: README and demo script
@@ -332,6 +338,12 @@ items:
       worktree_status: null
       last_commit: 44a3aef
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      timestamp: "2026-12-11T14:30:00Z"
+      pass_rate: 100
+      code_coverage: 98.0
+      summary: "84/84 tests pass; the dev/production CSP split covered by TST-061 (policy)."
     github_issue: null
   - id: TASK-021
     title: "Address the sprint-3 review MEDIUM set (design drift, tests, in-scope UX)"
@@ -435,6 +447,12 @@ items:
       worktree_status: null
       last_commit: 41a1e7e
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      timestamp: "2026-12-11T14:30:00Z"
+      pass_rate: 100
+      code_coverage: 98.0
+      summary: "84/84 tests pass (18 files); the Settle-up section covered by TST-058/059/060 (jsdom)."
     github_issue: null
   - id: TASK-025
     title: "First deploy — put BillSplit on a public address (advisor #5)"

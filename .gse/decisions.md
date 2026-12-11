@@ -608,3 +608,24 @@
 - **Traces:** derives_from: [TASK-024, TASK-007, TASK-020] · impacts: [PLN-006] · supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-028 — Sprint 6 delivered UNREVIEWED (Override of the review-before-delivery guardrail)
+
+- **Sprint:** 6
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:deliver
+- **Branch:** gse/sprint-06/integration
+- **Decision:** Deliver sprint 6 (TASK-024, TASK-007, TASK-020) **without a `/gse:review` pass**, at the user's explicit choice.
+- **Context:** the DELIVER Step 1 completeness guardrail requires every sprint TASK at `reviewed`/`done`; the three tasks were at **`review`** (produced, unreviewed) because the user deferred REVIEW to the next sprint (DEC-027). The guardrail's sanctioned exit for `review`/`fixing` tasks is **Override — proceed anyway**, with a recorded DEC and the unreviewed tasks listed in the release notes.
+- **User's reason (verbatim):** *"do not review, we will do it next sprint."*
+- **Options considered:** run REVIEW first · **Override and deliver unreviewed (user's choice)** · deliver without a tag.
+- **Chosen:** Override — deliver unreviewed, tagged `v0.6.0`.
+- **Excluded alternative:** running REVIEW first — the normal path, and the one that has caught this project's recurring **self-certification defect** in every prior sprint (RVW-801/941/1401/TST-047/RVW-1610). Excluded by the user's explicit choice.
+- **Consequence horizon:** **now** — the three features reach `main` with **no independent check** (their 84/84 tests are the agent's own); the unreviewed delivery is listed in `release.md`; **3 months** — REVIEW runs on the **already-merged** diff in the next sprint (DEC-027) and can no longer gate the release, only trigger a follow-up fix; **1 year** — n/a (demo lifetime, DEC-004).
+- **Reversibility:** Moderate cost — the review can still be run and any finding fixed post-merge, but the release already shipped without the gate.
+- **Review trigger:** the next sprint's `/gse:review` on the sprint-6 diff (`gse/sprint-06/{feat,fix}/*...`), per DEC-027.
+- **Traces:** derives_from: [DEC-027] · impacts: [PLN-006, TASK-024, TASK-007, TASK-020] · supersedes: []
+- **Status:** accepted
+- **Decided by:** user
