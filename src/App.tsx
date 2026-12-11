@@ -341,10 +341,11 @@ export default function App() {
                   role="list"
                   aria-label={`Shares of ${expense.description}`}
                 >
-                  {/* RVW-1503: tolerate a response without shares rather than crash. */}
+                  {/* RVW-1503: tolerate a response without shares rather than crash.
+                      RVW-1522: the amount is right-aligned via CSS (the text stays "Name 00.00"). */}
                   {(expense.shares ?? []).map((share) => (
                     <li key={share.member_id}>
-                      {nameOfMember(share.member_id)}{" "}
+                      <span>{nameOfMember(share.member_id)}</span>{" "}
                       <span className="shares-amount">{formatCents(share.share_cents)}</span>
                     </li>
                   ))}
