@@ -27,9 +27,9 @@ workflow:
     - {activity: plan, completed_at: "2026-12-11T09:50:00Z", notes: "PLN-004; sprint 4 = TASK-022 (the per-expense split), 1 pt (user-shaped at the sprint-4 planning discussion); REQ-008 will be written at REQS; the share API is a DESIGN decision; docs/plan.md resequenced (S4=split, S5=settle-up, S6=persistence/README/debt)"}
     - {activity: reqs, completed_at: "2026-12-11T09:55:00Z", notes: "REQ-008 added (feature expense-split, Must, 5 ACs); requirements-analyst RVW-1201..1210 (0 HIGH / 5 MEDIUM / 5 LOW) all resolved in-activity; OQ-007 raised -> DESIGN; reqs.md -> approved."}
     - {activity: design, completed_at: "2026-12-11T10:00:00Z", notes: "OQ-007 resolved; DES-009 + DEC-021 — GET /api/expenses gains an additive shares[] field via a splitExpense() helper (the same largest-remainder rule as computeBalances, one source of truth). TASK-022 re-sized 1 -> 2 pts (the coach's estimate-class caveat confirmed at DESIGN: server helper + contract + API tests + page + jsdom tests). design approved."}
-  active: preview
-  pending: [tests, produce, review, deliver]
-  skipped: []
+  active: tests
+  pending: [produce, review, deliver]
+  skipped: [{activity: preview, reason: "user choice — a small change to an already-previewed page (sprint 3's PREVIEW covered it); PRODUCE will show the result on http://localhost:3000"}]
 
 coherence:
   last_evaluated: "2026-12-11T09:50:00Z"
