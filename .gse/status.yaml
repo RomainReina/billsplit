@@ -2610,8 +2610,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 5
     summarized: false
 
-last_activity: "/gse:design"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T11:20:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:tests"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T11:35:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2638,6 +2638,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T11:20:00Z"
     sprint: 5
     notes: "DES-010 written (server/settle-up.ts pure module; exact <=8 via the countNonZero guard; deterministic lexicographically-smallest tie-break; bounded greedy fallback with a stated sum==0 precondition and bounded termination). DEC-024 recorded; OQ-008 resolved (worked example); intent.md line 26 aligned; TASK-006 redefined and held at 1 pt; security pass 0 HIGH/1 MEDIUM/1 LOW, both folded in (## Security Notes). PREVIEW skipped (API-only sprint) -> active: TESTS. NEXT: /gse:tests --strategy."
+  - activity: tests
+    completed_at: "2026-12-11T11:35:00Z"
+    sprint: 5
+    notes: "Test strategy: 9 new TSTs (TST-050..057) derived from the two changed REQs (REQ-003 AC1-AC6 + the DES-010 precondition; REQ-102 perf). TST-053 is the AC4 counterexample that FAILS under greedy (the falsifiability check, first counter-measure written at design time). TST-050/051 supersede the archived TST-007/008. Review passes not auto-triggered. NEXT: /gse:produce (TASK-013 then TASK-006)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # /gse:go 2026-12-11: no TASK status change again (TASK-013/006 still `planned`; REQS+DESIGN work is inside a task, not a status move) -> 2. Threshold 3. The coach `mid_sprint_stall` trigger reads this (>= 2).

@@ -80,7 +80,7 @@ gse:
   4. Given the RVW-211 counterexample, balances -8.00 (Alice), -8.00 (Bob), -7.00 (Carol), +8.00 (Dave), +15.00 (Erin), in member join order, then the app shows exactly **3** payments — the true minimum — e.g. Alice -> Dave 8.00, Bob -> Erin 8.00, Carol -> Erin 7.00. *(This criterion FAILS under the greedy rule, which emits 4 — Carol/Bob/Alice each paying in turn; it is the falsifiability check that the exact branch returns a minimum, not an approximation, per the sprint-4 self-certification lesson.)*
   5. Given the same counterexample, then after applying the shown payments every balance is 0.00 and every payment is creditor-ward and strictly positive (the solution is validated, not just counted).
   6. Given **more than 8** members with a non-zero balance, then the app still clears every balance via the fallback: every payment is creditor-ward and strictly positive, and the number of payments is at most (debtors + creditors - 1) — the greedy guarantee. (Failsafe only: the demo and every ordinary flat stay in AC1-AC5's exact branch.)
-- **Traces:** derives_from (TASK-006) | tested_by (TST-007, TST-008 — archived sprint-1 TSTs, **superseded** this sprint; new settle-up TSTs added at TESTS) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-050, TST-051, TST-052, TST-053, TST-053b, TST-054, TST-055, TST-056 — supersedes the archived TST-007/TST-008) | supersedes (—) | superseded_by (—)
 
 ### REQ-004 — Data survives a reload and is shared across browsers
 
@@ -201,7 +201,7 @@ gse:
 - **Target:** <= 300 ms, p95 over 20 warm sequential requests, single client, on a seeded dataset of 1,000 expenses (settle-up measured on the resulting balances)
 - **Measurement:** timing test on the seeded dataset (file-backed SQLite, TST-048 for balances/expenses; a settle-up timing test added at TESTS)
 - **Priority:** Should
-- **Traces:** derives_from (TASK-005, TASK-022, TASK-006) | tested_by (TST-023, TST-048, + settle-up timing TST at TESTS) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-005, TASK-022, TASK-006) | tested_by (TST-023, TST-048, TST-057) | supersedes (—) | superseded_by (—)
 
 ### REQ-103 — The page works in a current desktop browser
 - **Feature:** ui
@@ -226,14 +226,14 @@ _None yet._
 |---------|-------------|----------|--------|-------|--------|---------------|
 | REQ-001 | add-expense | sprint 1 | DES-003, DES-005 | TST-001, 002, 003, 014, 015, 022, 025, 032 | approved | — |
 | REQ-002 | balances    | sprint 1 | DES-001 | TST-004, 005, 006 | approved | — |
-| REQ-003 | settle-up   | sprint 1 | DES-001, DES-010 | TST-007, 008 (superseded) + new settle-up TSTs (TESTS) | approved | — |
+| REQ-003 | settle-up   | sprint 1 | DES-001, DES-010 | TST-050..056 (supersede TST-007, 008) | approved | — |
 | REQ-004 | persistence | sprint 1 | DES-002 | TST-016, 017, 024 | approved | — |
 | REQ-005 | members     | sprint 1 | DES-003 | TST-010, 011, 012, 013 | approved | — |
 | REQ-006 | api-errors  | sprint 2 | DES-003, DES-004 | TST-026, 027, 028, 029, 030, 031 | approved | — |
 | REQ-007 | ui          | sprint 3 | DES-006, DES-007, DES-008 | TST-033..038, 041 | approved | — |
 | REQ-008 | expense-split | sprint 4 | DES-009 | TST-042..047, 049 | approved | — |
 | REQ-101 | deployment  | sprint 1 | DES-002 | TST-018 | approved | — |
-| REQ-102 | balances    | sprint 1 | DES-001 | TST-023, 048, + settle-up timing TST (TESTS) | approved | — |
+| REQ-102 | balances    | sprint 1 | DES-001 | TST-023, 048, 057 | approved | — |
 | REQ-103 | ui          | sprint 3 | DES-006 | TST-040 | approved | — |
 
 ## Quality Coverage Matrix

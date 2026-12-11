@@ -6,7 +6,7 @@ gse:
   traces:
     derives_from: [PLN-005]
     implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-101, REQ-102, REQ-103]
-    tested_by: []
+    tested_by: [TST-053, TST-053b, TST-054, TST-055, TST-056]
     decided_by: [DEC-023, DEC-024]
   status: approved
   carried_from: 4
