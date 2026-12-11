@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                  # stamped by /gse:hug from VERSION registry at project init
-current_sprint: 6                      # PLAN promoted sprint 6 at 2026-12-11T13:25:00Z (PLN-006)
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — sprint 6 delivered (unreviewed) + not compounded
+current_sprint: 7                      # PLAN promoted sprint 7 at 2026-12-11T15:05:00Z (PLN-007)
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — promotion resets to LC01 (sprint 7: collect/assess/plan done; reqs next)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -2307,27 +2307,21 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     count_raw_entries: 10
     key_observations: [activity_history; budget_per_sprint 3]
     summary_text: "No cadence drift — sprint 5 ran collect 10:34 -> deliver 12:55 (~2h21) at ~47 min/pt, within the ~1 pt ~= 1h anchor, 3-pt policy. Sprints 3/4/5 ran back-to-back (08:11 -> 12:55, ~4h45) with NO /gse:pause at any boundary; per-sprint totals (3,4,2,2,3) below the spec §8 feature guidance (12) — noted, not escalated."
-last_activity: "/gse:integrate"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T14:55:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:plan"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T15:05:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                      # list of { activity, completed_at, sprint, notes } — reset at sprint promotion; sprints 1-5 archived in docs/archive/ + docs/sprints/sprint-0{4,5}/plan-summary.md
-  # --- Sprint 6 (promoted 2026-12-11 by /gse:plan --strategic, PLN-006) ---
-  - {activity: collect, completed_at: "2026-12-11T13:20:00Z", sprint: 6, notes: "sprint-6 opening inventory: 126 files; pool 16 tasks; v0.5.0 on main; 0 pending OQ(resolves_in: PLAN)"}
-  - {activity: assess, completed_at: "2026-12-11T13:22:00Z", sprint: 6, notes: "8 covered / 2 partial (REQ-004 code exists but unverified; REQ-007 display deferred) / 2 uncovered (deploy, README); dev-CSP defect (RVW-1419)"}
-  - {activity: plan, completed_at: "2026-12-11T13:25:00Z", sprint: 6, notes: "PLN-006 promoted sprint 6 (current_sprint 5 -> 6). Scope = TASK-024 + TASK-007 + TASK-020; budget 3/3."}
-  - {activity: reqs, completed_at: "2026-12-11T13:35:00Z", sprint: 6, notes: "REQ-007 +AC8 (the Settle-up button + list); REQ-103 four -> five; REQ-004 unchanged. Approved."}
-  - {activity: design, completed_at: "2026-12-11T13:45:00Z", sprint: 6, notes: "DES-011 + DEC-026 (five sections); no new threat surface."}
-  - {activity: preview, completed_at: "2026-12-11T13:55:00Z", sprint: 6, notes: "Wireframe preview of the Settle-up section; approved."}
-  - {activity: tests, completed_at: "2026-12-11T14:05:00Z", sprint: 6, notes: "5 TSTs (058..062). NEXT: /gse:produce."}
-  - {activity: produce, completed_at: "2026-12-11T14:25:00Z", sprint: 6, notes: "TASK-024 (the Settle-up section, atdd) + TASK-020 (dev-aware CSP, atdd) + TASK-007 (persistence verified, test-after) -> all review; 84/84 tests; budget 3/3. REVIEW DEFERRED (DEC-027)."}
-  - {activity: deliver, completed_at: "2026-12-11T14:40:00Z", sprint: 6, notes: "Delivered UNREVIEWED as v0.6.0 (35abdbe) via the Override (DEC-028); TASK-024/007/020 -> delivered; branches cleaned. NEXT: /gse:compound (or review first)."}
+activity_history:                      # reset at sprint promotion; sprints 1-6 archived in docs/archive/ + docs/sprints/sprint-0{5,6}/plan-summary.md
+  # --- Sprint 7 (promoted 2026-12-11 by /gse:plan --strategic, PLN-007) ---
+  - {activity: collect, completed_at: "2026-12-11T15:00:00Z", sprint: 7, notes: "sprint-7 opening inventory: 136 files; pool 13 tasks; v0.6.0 on main"}
+  - {activity: assess, completed_at: "2026-12-11T15:02:00Z", sprint: 7, notes: "REQ-101 (deploy) + README/demo script uncovered; debt sets + stale TASK-014/015 remain"}
+  - {activity: plan, completed_at: "2026-12-11T15:05:00Z", sprint: 7, notes: "PLN-007 promoted sprint 7 (current_sprint 6 -> 7). Scope = TASK-025 (2 pts, first deploy) + TASK-009 (1 pt, README + demo script); budget 3/3. preview skipped (no UI). NEXT: /gse:reqs."}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 6 promotion, 2026-12-11).
-task_status_snapshot: {TASK-007: planned, TASK-009: open, TASK-010: open, TASK-011: open, TASK-012: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-020: planned, TASK-021: open, TASK-023: open, TASK-024: planned, TASK-025: open}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 6).
+sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 7 promotion, 2026-12-11).
+task_status_snapshot: {TASK-009: planned, TASK-010: open, TASK-011: open, TASK-012: open, TASK-014: deferred, TASK-015: deferred, TASK-016: open, TASK-017: open, TASK-018: open, TASK-019: open, TASK-021: open, TASK-023: open, TASK-025: planned}   # Reset at /gse:plan --strategic 2026-12-11 (sprint 7).
 
 # Review findings counter (used by hooks)
 review_findings_open: 16               # /gse:review sprint 5: 1 HIGH (RVW-1610) + 5 MEDIUM (RVW-1607/1608/1609/1621/1622) open this sprint, plus 16 carried sprint-3 MEDIUMs (TASK-021). Decremented by /gse:fix. (LOW findings are tracked but not counted.)

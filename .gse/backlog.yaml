@@ -13,7 +13,7 @@ items:
     title: README and demo script
     description: Pitch, how to run, live address, known limits; 5-7 min demo script.
     artefact_type: doc
-    sprint: null
+    sprint: 7
     priority: should
     complexity: 1
     traces:
@@ -21,15 +21,15 @@ items:
       derives_from:
       - INT-001
     acceptance_criteria: The README shows the pitch, how to run the app, the live address and the known limits; a 5-7 min demo script lists the steps to show.
-    status: open
+    status: planned
     requires_review: false
     delivered_at: null
     completed_at: null
     origin: plan
     origin_ref: docs/plan.md#T9
     git:
-      branch: null
-      branch_status: null
+      branch: gse/sprint-07/docs/readme-demo
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -362,22 +362,22 @@ items:
     title: "First deploy — put BillSplit on a public address (advisor #5)"
     description: "Advisor ticket #5: the project has no public address yet; a first deploy on the course server fits in one task. Deploy the single container (REQ-101) so the app is reachable by URL (the demo's presentation.html currently points at localhost). Uses /gse:deploy (Hetzner/Coolify)."
     artefact_type: config
-    sprint: null
+    sprint: 7
     priority: should
     complexity: 2
     traces:
       implements: [REQ-101]
       derives_from: [REQ-101]
     acceptance_criteria: "The app answers HTTP 200 at a public URL; GET /api/settle-up and the page work there; the deploy is recorded (server, app URL) so it can be re-run."
-    status: open
+    status: planned
     requires_review: false
     delivered_at: null
     completed_at: null
     origin: advisor
     origin_ref: https://github.com/RomainReina/billsplit/issues/5
     git:
-      branch: null
-      branch_status: null
+      branch: gse/sprint-07/config/deploy
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
