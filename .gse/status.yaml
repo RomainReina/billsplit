@@ -2776,6 +2776,90 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T12:10:00Z"
     sprint: 5
     summarized: false
+  # --- /gse:review closure (sprint-5 TASK-006 + TASK-013) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:review"
+    decision: disabled
+    observation: "Axis disabled by user choice; no preamble evaluated."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-11T12:30:00Z"
+    closed_at: "2026-12-11T12:30:00Z"
+    sprint: 5
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:review"
+    decision: skip
+    observation: "No new divergence — abstraction_capability resolved; REVIEW ran no user Gate."
+    evidence: "profile_drift_signals: {} (empty)"
+    severity: low
+    timestamp: "2026-12-11T12:30:00Z"
+    closed_at: "2026-12-11T12:30:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:review"
+    decision: skip
+    observation: "No new sizing signal — TASK-006 held at 1 pt (first single-task sprint with no mid-sprint re-size)."
+    evidence: "plan budget {total 3, consumed 1}"
+    severity: low
+    timestamp: "2026-12-11T12:30:00Z"
+    closed_at: "2026-12-11T12:30:00Z"
+    sprint: 5
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:review"
+    decision: advise
+    observation: "The failure class is 'actively fought AND migrating', not cured: countered at design time (REQ-003 AC4 + TST-053, falsifiability independently PROVEN — greedy emits 4) yet reappeared twice one level up — HIGH RVW-1610 (DEC-024's 'all minimum solutions' contract false of the code) and MEDIUM RVW-1621 (the 'proven' claim lives in prose, not a committed artefact: the atdd red 20ce43a was a structural 'Cannot find module'). Plus RVW-1622 (over-claimed precondition)."
+    evidence: "RVW-1610 (2a + DA independently); RVW-1621/1622; TST-053 proof (two independent executions); regression clean 77/77"
+    recommended_action: "At FIX, take RVW-1610 option (a) (narrow DEC-024/DES-010/OQ-008 wording + a within-group-ambiguous pinning test) and COMMIT the greedy-mirror probe as a reproducible canary (RVW-1621). Track the class, not the count."
+    severity: medium
+    timestamp: "2026-12-11T12:30:00Z"
+    closed_at: "2026-12-11T12:30:00Z"
+    sprint: 5
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:review"
+    decision: advise
+    observation: "REVIEW's declared execution model (each perspective as an isolated sub-agent) was only partially met: 2a code-reviewer ran inline-degraded (its sub-agent was cancelled, not re-run), weakening the independence of one of the two perspectives that reached this sprint's HIGH. [ORCHESTRATOR: recorded in review.md frontmatter (review_execution) and the inline Inform note; re-running 2a in isolation remains an option before DELIVER.]"
+    evidence: "review.md review_execution: '... inline-degraded (2a code-reviewer — its sub-agent was cancelled)'; RVW-1610 reached by 2a + the DA"
+    recommended_action: "Before DELIVER, either re-run the code-reviewer perspective in isolation or record the reduced independence explicitly — done: recorded in review.md."
+    severity: low
+    timestamp: "2026-12-11T12:30:00Z"
+    closed_at: "2026-12-11T12:30:00Z"
+    sprint: 5
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:review"
+    decision: advise
+    observation: "The review artefact contradicted itself at close: review.md's top Verdict line still reported the pre-DA profile (0 HIGH/4 MEDIUM/9 LOW/1 INFO) while its own Findings + Summary table reported the post-DA profile (1 HIGH/5 MEDIUM/10 LOW/2 INFO) — the header was written before the DA raised RVW-1610 and was not updated. [ORCHESTRATOR FIX at FIX-start: the Verdict line corrected to 1 HIGH/5 MEDIUM/10 LOW/2 INFO.]"
+    evidence: "review.md line 23 vs the Summary table; review_findings_open = 22 computed from the correct profile"
+    recommended_action: "Correct the headline before DELIVER — done."
+    severity: low
+    timestamp: "2026-12-11T12:30:00Z"
+    closed_at: "2026-12-11T12:30:00Z"
+    sprint: 5
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:review"
+    decision: skip
+    observation: "Carried HIGH (P16 counter staleness) not re-advised; no Gate sequence ran."
+    evidence: "counters_last_write 2026-12-10T14:15:36Z"
+    severity: high
+    timestamp: "2026-12-11T12:30:00Z"
+    closed_at: "2026-12-11T12:30:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:review"
+    decision: skip
+    observation: "No cadence drift — sprints 3/4/5 ran back-to-back (08:11 -> 12:30, ~4h20) at ~37 min/pt, within the ~1 pt ~= 1h anchor; no /gse:pause between them, noted without escalating."
+    evidence: "sprint-5 closes 10:34..12:30; budget_per_sprint 3"
+    severity: low
+    timestamp: "2026-12-11T12:30:00Z"
+    closed_at: "2026-12-11T12:30:00Z"
+    sprint: 5
+    summarized: false
 
 last_activity: "/gse:review"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T12:30:00Z"            # ISO 8601 timestamp

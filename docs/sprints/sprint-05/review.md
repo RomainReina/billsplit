@@ -20,7 +20,7 @@ gse:
 > the `GET /api/settle-up` route in `server/app.ts`, and the settle-up tests. Six perspectives; the six
 > reports were collected before any finding was written (no report merged as "no findings").
 >
-> **Verdict: 0 CRITICAL / 0 HIGH / 4 MEDIUM / 9 LOW / 1 INFO.**
+> **Verdict: 0 CRITICAL / 1 HIGH / 5 MEDIUM / 10 LOW / 2 INFO** (the HIGH RVW-1610 and the 2 MEDIUM [AI-INTEGRITY] findings were raised by the devil's-advocate pass — see the Summary table).
 
 ## Highlights (what passed)
 
