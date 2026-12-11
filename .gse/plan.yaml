@@ -5,7 +5,7 @@ version: 1
 id: "PLN-004"
 sprint: 4
 mode: full
-status: active
+status: completed
 goal: "Sprint 4 — show each expense's participants and their shares on the page (the per-expense split)."
 
 tasks:

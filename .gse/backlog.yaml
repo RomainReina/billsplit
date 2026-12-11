@@ -429,15 +429,15 @@ items:
       - REQ-008
       derives_from: [TASK-008, REQ-007, DEC-019]
     acceptance_criteria: "Each expense lists its participants with each one's share (largest remainder, ties by join order); the shares sum exactly to the amount; a jsdom test proves it."
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
-    completed_at: null
+    delivered_at: "2026-12-11T10:25:00Z"
+    completed_at: "2026-12-11T10:20:00Z"
     origin: user
     origin_ref: "sprint-4 planning (2026-12-11)"
     git:
       branch: gse/sprint-04/feat/expense-split
-      branch_status: active
+      branch_status: deleted
       worktree: null
       worktree_status: null
       last_commit: null

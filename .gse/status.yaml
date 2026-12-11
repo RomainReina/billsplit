@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # stamped by /gse:hug from VERSION registry at project init
 current_sprint: 4                      # PLAN promoted sprint 4 at 2026-12-11T09:50:00Z (PLN-004)
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — promotion resets to LC01; sprint 4 opening (collect -> assess -> plan done; reqs next)
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — sprint 4 delivered (plan.yaml completed); LC02 -> LC03 at /gse:deliver
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -2169,8 +2169,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 4
     summarized: false
 
-last_activity: "/gse:fix"                     # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T10:20:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:deliver"                     # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T10:25:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -2213,6 +2213,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T10:20:00Z"
     sprint: 4
     notes: "HIGH + all 11 MEDIUM fixed. RVW-1501 (TST-047 now asserts the page reads expense.shares + flags the largest-remainder fingerprint); 1502 (CreatedExpense type + TST-049); 1503 ((expense.shares ?? [])); 1504 (REQ-008/REQ-102 tested_by + matrix); 1505 (OQ-007 resolved); 1506 (the Expenses contract + H1); 1507 (ExpenseWithShares + withShares); 1508 (dropped ??0); 1509 (file-backed perf + env block); 1510 (DEC-022: four sections); 1511 (role=list + aria-label); 1512 (TST-045 file). 68/68 tests, coverage 63.2%. TASK-022 -> done. review_findings_open 12 -> 0."
+  - activity: deliver
+    completed_at: "2026-12-11T10:25:00Z"
+    sprint: 4
+    notes: "Sprint 4 delivered as v0.4.0 (tag on main 39ecab0). --no-ff throughout (user choice). feat/expense-split + integration merged and cleaned; backup tags kept. docs/plan.md (the S4/S5/S6 resequencing) reached main via the merge. release.md + plan-summary.md written; TASK-022 -> delivered. No advisor ticket for this sprint (issue #1 stays linked to TASK-013)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at /gse:plan --strategic (sprint 4 promotion, 2026-12-11) per the rule.
