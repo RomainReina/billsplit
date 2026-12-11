@@ -2942,6 +2942,90 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     closed_at: "2026-12-11T12:45:00Z"
     sprint: 5
     summarized: false
+  # --- /gse:deliver closure (sprint 5 close, PLN-005) — coach invocation ---
+  - axis: pedagogy
+    moment: "activity_close:/gse:deliver"
+    decision: disabled
+    observation: "Axis disabled by user choice."
+    evidence: "config.yaml coach.axes.pedagogy: false"
+    severity: low
+    timestamp: "2026-12-11T12:55:00Z"
+    closed_at: "2026-12-11T12:55:00Z"
+    sprint: 5
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:deliver"
+    decision: advise
+    observation: "5-sprint archive: density fell a SECOND consecutive time (18.5 -> 12.0 -> 5.3 findings/pt — 16 on 3 pts, the lowest of the series) and the top-severity tail is flat at 1 HIGH, but the failure CLASS is invariant (S5's HIGH RVW-1610 is again a meta-defect about the agent's own evidence; RVW-1621 the same shape). What is new: the class was countered AT DESIGN TIME (REQ-003 AC4 + TST-053, falsifiability independently proven) and FIX committed a reproducible canary."
+    evidence: "density 9.0 -> 17.3 -> 18.5 -> 12.0 -> 5.3; every sprint's highest finding is a self-certification meta-defect; 79/79 green; 1 review + 1 fix round"
+    recommended_action: "At COMPOUND Axe 2, capitalize a first-class review rule: any Gate-tier contract or 'proven' claim must be backed by a committed, reproducible falsification artefact. Track the class, not the count."
+    severity: medium
+    timestamp: "2026-12-11T12:55:00Z"
+    closed_at: "2026-12-11T12:55:00Z"
+    sprint: 5
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:deliver"
+    decision: advise
+    observation: "Cross-sprint recurrence: branch-only PRODUCE (vs the configured git.strategy: worktree) is now recorded in TWO sprints (DEC-020 S3, DEC-025 S5); DEC-025 also records commits-on-main because protect_main had no active hook. Both resolve to one root: the live-server/main-checkout workflow does not fit the configured worktree + main-protected defaults, and the guardrail exists only as configuration."
+    evidence: "DEC-020 + DEC-025; config protect_main: true + git.strategy: worktree, no active hooks; integration 11 behind main at TASK-006 Step 2; last /gse:audit 2026-12-10T15:33Z"
+    recommended_action: "At COMPOUND Axe 2, make branch-only PRODUCE first-class: set git.strategy to match practice, and close the guardrail gap via /gse:audit --auto (T30) + an active protect_main hook. A deviation re-recorded every sprint is a config that no longer matches practice."
+    severity: medium
+    timestamp: "2026-12-11T12:55:00Z"
+    closed_at: "2026-12-11T12:55:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:deliver"
+    decision: advise
+    observation: "Sprints 3/4/5 ran back-to-back (2026-12-11 08:11 -> 12:55, ~4h45) with NO /gse:pause at any of the three boundaries, so no checkpoint exists for them. Per-sprint totals (3,4,2,2,3) sit at ~25-30% of the spec §8 feature guidance (12). Neither is a problem alone (pace ~47 min/pt, within the anchor; no long absence), but together: many small sprints in long unbroken sittings."
+    evidence: "sprint-5 span 10:34->12:55 (~2h21) at 3 pts; block S3+S4+S5 08:11->12:55; per-sprint 3,4,2,2,3 vs §8 12; budget_per_sprint 3"
+    recommended_action: "Consider a /gse:pause at each sprint boundary (the checkpoint is the only machine-local recovery net). If the demo date is fixed, the remaining work — not the pace — is the binding constraint."
+    severity: low
+    timestamp: "2026-12-11T12:55:00Z"
+    closed_at: "2026-12-11T12:55:00Z"
+    sprint: 5
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:deliver"
+    decision: skip
+    observation: "Positive, no action: sprint 5 is the first sprint since sprint 1 to deliver the full 3-pt policy with NO mid-sprint re-size, and the first whose budget was honestly reconciled at close."
+    evidence: "delivered vs policy: 3/3, 4/3, 2/3, 2/3, 3/3; TASK-006 held at 1 pt"
+    severity: low
+    timestamp: "2026-12-11T12:55:00Z"
+    closed_at: "2026-12-11T12:55:00Z"
+    sprint: 5
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:deliver"
+    decision: skip
+    observation: "Flow canonical (collect..deliver; preview content-forced skip). PLN-005 archived clean (completed ends at deliver, active null, skipped [preview])."
+    evidence: "PLN-005 workflow.completed 10 entries; activity_history 10 entries"
+    severity: low
+    timestamp: "2026-12-11T12:55:00Z"
+    closed_at: "2026-12-11T12:55:00Z"
+    sprint: 5
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:deliver"
+    decision: skip
+    observation: "No Gate sequence at this close; the sprint's user interactions were deliberate (DEC-023/024 user-approved)."
+    evidence: "DEC-023/024 Decided by: user"
+    severity: low
+    timestamp: "2026-12-11T12:55:00Z"
+    closed_at: "2026-12-11T12:55:00Z"
+    sprint: 5
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:deliver"
+    decision: skip
+    observation: "No new divergence — abstraction_capability corrected in-flight (concrete-first); profile_drift_signals empty."
+    evidence: "profile.yaml abstraction_capability: concrete-first (2026-12-11)"
+    severity: low
+    timestamp: "2026-12-11T12:55:00Z"
+    closed_at: "2026-12-11T12:55:00Z"
+    sprint: 5
+    summarized: false
 
 last_activity: "/gse:deliver"                     # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T12:55:00Z"            # ISO 8601 timestamp
