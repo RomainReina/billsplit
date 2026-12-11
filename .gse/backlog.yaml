@@ -319,7 +319,7 @@ items:
       implements: []
       derives_from: [RVW-1419]
     acceptance_criteria: "`npm run dev` renders the page under the dev CSP; the production CSP header is unchanged; the README documents a working dev command."
-    status: planned
+    status: review
     requires_review: false
     delivered_at: null
     completed_at: null
@@ -327,10 +327,10 @@ items:
     origin_ref: RVW-1419
     git:
       branch: gse/sprint-06/fix/dev-csp
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
-      last_commit: null
+      last_commit: 44a3aef
       uncommitted_changes: 0
     github_issue: null
   - id: TASK-021

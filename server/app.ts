@@ -20,6 +20,11 @@ import {
 import { validateExpense } from "./validation.js";
 
 const CSP = "default-src 'self'; object-src 'none'; frame-ancestors 'none'";
+// TASK-020 / RVW-1419: `npm run dev` renders blank because Vite's dev server injects an INLINE
+// preamble (React refresh) that the strict production CSP above blocks. Dev needs 'unsafe-inline'
+// for script+style; PRODUCTION keeps the strict header UNCHANGED (asserted by TST-061).
+const CSP_DEV =
+  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'";
 
 // DES-009 / DEC-021 (REQ-008): the wire shape of GET /api/expenses — each expense with its
 // per-participant shares. Named once here rather than assembled inline at the route (RVW-1507).
@@ -116,15 +121,18 @@ function messageForStatus(status: number): string {
   return REQUEST_FAILED;
 }
 
-export function createApp(db: DatabaseSync) {
+export function createApp(db: DatabaseSync, options: { dev?: boolean } = {}) {
   const app = express();
+  // TASK-020 / RVW-1419: `dev: true` (the Vite dev server) relaxes the CSP so the inline preamble
+  // renders; the default (and production) keeps the strict header. See server/index.ts.
+  const csp = options.dev ? CSP_DEV : CSP;
 
   // Security headers (design §Security Notes M1/M5) — registered BEFORE the body
   // parser. A parse failure calls next(err), which SKIPS every non-error
   // middleware, so the 400/413/415 responses would otherwise ship without these
   // headers (RVW-701). Now every response, success or error, carries them.
   app.use((_req, res, next) => {
-    res.setHeader("Content-Security-Policy", CSP);
+    res.setHeader("Content-Security-Policy", csp);
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "no-referrer");
     next();
